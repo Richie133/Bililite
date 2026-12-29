@@ -19,7 +19,7 @@ function card($v,$small=false){
 <div class="item">
 <?php if(!$plain): ?><div class="th">
 <?php if($v['duration']): ?><div class="th_t"><?=duration($v['duration'])?></div><?php endif ?>
-<a href="<?=watch($v)?>"><img class="vid_th" alt="" loading="lazy" src="<?=e($v['pic']?:'img/logo.png')?>" width="<?=$w?>" height="<?=$h?>"></a>
+<a href="<?=watch($v)?>"><img class="vid_th" alt="" loading="lazy" src="<?=e($v['pic']?:$GLOBALS['brandImage'])?>" width="<?=$w?>" height="<?=$h?>"></a>
 </div><?php endif ?>
 <a href="<?=watch($v)?>" title="<?=e($v['title'])?>" class="ba"><?=e(nameOf($v))?></a>
 <?php if($small): ?><div class="s vw"><?=datefmt($v)?></div><?php endif ?>

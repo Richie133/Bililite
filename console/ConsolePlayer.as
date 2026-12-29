@@ -5,6 +5,8 @@ class ConsolePlayer {
  static var stream:NetStream;
  static var connection:NetConnection;
  static var output:Sound;
+ static var bitview:Boolean;
+ static var brand:MovieClip;
  static var movie:Video;
  static var length:Number;
  static var started:Boolean;
@@ -26,7 +28,7 @@ class ConsolePlayer {
   l._x=x;l._y=y;return l;
  }
  static function icon(mc:MovieClip,name:String){
-  mc.attachBitmap(BitmapData.loadBitmap(name),1,"auto",false);
+  mc.attachBitmap(BitmapData.loadBitmap((bitview?"bv":"")+name),1,"auto",false);
  }
  static function label(name:String,depth:Number,x:Number,y:Number,w:Number,size:Number):TextField{
   _root.createTextField(name,depth,x,y,w,30);
@@ -47,11 +49,13 @@ class ConsolePlayer {
  }
  static function idle(note:String){
   started=false;paused=false;message.text=note;
+  if(bitview)brand._visible=true;
   startBtn._visible=true;icon(playBtn,"play");
  }
  static function toggle(){
   if(file==undefined)return;
   if(!started){
+   if(bitview)brand._visible=false;
    waiting=getTimer();started=true;paused=false;startBtn._visible=false;
    message.text="Loading video...";
    stream.play(file);
@@ -79,12 +83,18 @@ class ConsolePlayer {
   stream=new NetStream(connection);stream.setBufferTime(2);
   movie=_root.screen;movie.attachVideo(stream);movie.smoothing=false;
   output=new Sound();
+  bitview=String(_root.skin)=="bv09";
+  if(bitview){
+   brand=layer("wordmark",9,255,34);
+   box(brand,-7,-5,144,60,0xFFFFFF,100);
+   icon(brand,"logo");
+  }
   var bar:MovieClip=layer("bar",10,0,360);
   for(var j:Number=0;j<40;j++)box(bar,0,j,640,1,0xffffff-0x010101*Math.floor(j*1.85),100);
   box(bar,0,0,640,1,0x989898,100);
   box(bar,56,16,335,9,0x424242,100);
   box(bar,402,6,142,28,0x101010,100);
-  progress=layer("progress",11,56,376);box(progress,0,0,335,9,0x208ADA,100);
+  progress=layer("progress",11,56,376);box(progress,0,0,335,9,bitview?0x00A9FF:0x208ADA,100);
   var rail:MovieClip=layer("seek",12,56,360);box(rail,0,0,335,40,0,0);
   rail.onRelease=function(){if(ConsolePlayer.started&&ConsolePlayer.length>0)ConsolePlayer.stream.seek(Math.floor(ConsolePlayer.length*this._xmouse/335));};
   clock=label("counter",13,402,367,142,15);
@@ -108,7 +118,7 @@ class ConsolePlayer {
    if(event.code=="NetStream.Play.Stop")ConsolePlayer.idle("Replay");
    if(event.level=="error")ConsolePlayer.idle("Video unavailable. Check your LAN companion or FLV file.");
   };
-  idle("BiliLite   /   Press Play");refresh();
+  idle(bitview?"Press Play":"BiliLite   /   Press Play");refresh();
   setInterval(refresh,500);
  }
 }

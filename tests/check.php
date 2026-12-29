@@ -50,3 +50,7 @@ check(!validParameters('v=1&v=2')&&!validParameters('p[]=1')&&validParameters('v
 check(!flashEnabled()&&!flashReady('unknown',1),'Flash starts off and requires eligible media');
 $swf=file_get_contents(__DIR__.'/../site/Console8.swf');
 check(substr($swf,0,4)==="CWS\x08"&&strlen(gzuncompress(substr($swf,8)))+8===unpack('V',substr($swf,4,4))[1],'compiled Flash 8 file header and length');
+$movie=gzuncompress(substr($swf,8));
+foreach(['bv09','bvlogo','bvstart','bvplay','bvpause','bvvolume','bvmute','start','play','pause'] as $asset){
+ check(strpos($movie,$asset."\0")!==false,'Flash 8 contains '.$asset);
+}

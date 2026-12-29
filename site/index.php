@@ -42,11 +42,12 @@ $login='https://passport.bilibili.com/login';
 <meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BiliLite - <?=e($nav[$active]??ucfirst($view))?></title>
-<link rel="stylesheet" href="css/m.css"><link rel="stylesheet" href="css/lite.css?v=27"><link rel="stylesheet" href="css/edition.css?v=31"><link rel="stylesheet" href="css/playback.css?v=31"></head>
-<body class="<?=trim(($plain?'plain ':'').($low?'low':''))?>">
+<link rel="stylesheet" href="css/m.css"><link rel="stylesheet" href="css/lite.css?v=27"><link rel="stylesheet" href="css/edition.css?v=32"><link rel="stylesheet" href="css/playback.css?v=31">
+<?php if($bitview):?><link rel="stylesheet" href="css/bitview.css?v=32"><?php endif ?></head>
+<body class="<?=trim(($bitview?('bitview '.($compact?'bvCompact ':'')):'').($plain?'plain ':'').($low?'low':''))?>">
 <div class="wrapper">
-<?php require __DIR__.($compact?'/app/Compact.php':'/app/Header.php');
-if($view==='home'&&($_COOKIE['blny27']??'')!=='hide')require __DIR__.'/app/Banner.php';?>
+<?php require __DIR__.($bitview?'/app/BitViewHeader.php':($compact?'/app/Compact.php':'/app/Header.php'));
+if(!$bitview&&$view==='home'&&($_COOKIE['blny27']??'')!=='hide')require __DIR__.'/app/Banner.php';?>
 <main class="bottom_wrapper">
 <?php require __DIR__.'/app/'.$routes[$view].'.php';?>
 <div class="cl"></div>

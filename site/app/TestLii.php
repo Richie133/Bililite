@@ -9,10 +9,17 @@
 <div class="vc_r experiments">
 <h2><?=tr("What's TestLii?",'什么是 TestLii？')?></h2>
 <p><?=tr('Try experimental features on this browser. You can switch back here at any time.','在此浏览器上试用新功能。你可以随时返回这里切换。')?></p>
-<?php if(arg('saved')==='1'):?><p role="status"><?=tr('Preference saved.','设置已保存。')?> <a href="console.php"><?=tr('Console videos','主机视频')?></a><?php if(empty($tvSettings)):?> · <a href="index.php?view=videos"><?=tr('Videos','视频')?></a><?php endif ?></p><?php endif ?>
-<div class="experiment"><div class="flashIcon"><img src="vlPlayer/skins/2009HD/img/play.png" alt=""></div>
+<?php if(arg('saved')==='1'):?><p role="status"><?=tr('Preference saved.','设置已保存。')?> <a href="console.php"><?=tr('Console videos','主机视频')?></a><?php if(empty($tvSettings)):?> · <a href="index.php"><?=tr('Home','首页')?></a> · <a href="index.php?view=videos"><?=tr('Videos','视频')?></a><?php endif ?></p><?php endif ?>
+<div class="experiment layoutChoice">
+ <div class="layoutPreview"><img src="img/bitlite.png" width="104" height="40" alt="BiliLite"></div>
+ <h3><?=tr('Site layout','网站布局')?> <small><?=$bitview?'BitView 2009':tr('Classic','经典')?></small></h3>
+ <p><?=tr('Try the 2009 BitView design with a new masthead, video lists and matching player controls. Your player selection stays the same.','试用 BitView 2009 页眉、视频列表和播放器外观。切换布局不会更改播放器设置。')?></p>
+ <p class="expNote"><?=tr('BitView source code provided by','BitView 源代码由')?> <a href="https://github.com/AaBb2323" rel="noreferrer">AaBb2323</a><?=tr('.',' 提供。')?></p>
+ <?php experiment('blbitview',$bitview,tr('Switch to BitView 2009','切换到 BitView 2009'),tr('Restore classic layout','恢复经典布局'));?>
+</div>
+<div class="experiment"><div class="flashIcon"><img src="<?=$bitview?'img/bvplay.png':'vlPlayer/skins/2009HD/img/play.png'?>" alt=""></div>
 <h3><?=tr('Flash Player','Flash 播放器')?> <small><?=flashEnabled()?'Flash 8':'HTML5'?></small></h3>
-<p><?=tr('Use the MidLii-style Flash 8 controls for compatible FLV videos on PS3 and Wii. Other videos keep the standard player.','PS3 和 Wii 可使用 MidLii 风格的 Flash 8 控件播放兼容的 FLV 视频。其他视频仍使用默认播放器。')?></p>
+<p><?=tr('Use Flash 8 controls for compatible FLV videos on PS3 and Wii. Other videos keep the standard player.','PS3 和 Wii 可使用 Flash 8 控件播放兼容的 FLV 视频。其他视频仍使用默认播放器。')?></p>
 <p class="expNote"><?=tr('Flash is discontinued. Use an isolated legacy setup. For online video, run the LAN companion on a PC.','Flash 已停止支持。请在隔离的旧设备环境中使用。实时转换需要电脑上的局域网服务。')?></p>
 <?php experiment('blflash',flashEnabled(),tr('Switch to Flash','切换到 Flash'),tr('Switch to HTML5','切换到 HTML5'));?>
 </div>

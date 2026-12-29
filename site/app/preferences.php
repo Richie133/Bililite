@@ -10,7 +10,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!$body||strlen($body)>512||!validParameters($body)||count($_POST)!==3)rejectRequest();
  if(!$prefKey||!is_string($_POST['key']??null)||!hash_equals($prefKey,$_POST['key']))rejectRequest(403,'Please allow cookies and reopen TestLii.');
  $pref=$_POST['pref']??'';$val=$_POST['value']??'';
- if(!in_array($pref,['blflash','blcompact'],true)||!in_array($val,['0','1'],true))rejectRequest();
+ if(!in_array($pref,['blflash','blcompact','blbitview'],true)||!in_array($val,['0','1'],true))rejectRequest();
  setcookie($pref,$val,$cookieOptions+['expires'=>time()+86400*90]);
  header('Location: index.php?view=testlii&saved=1',true,303);exit;
 }

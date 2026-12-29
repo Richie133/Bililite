@@ -6,6 +6,11 @@ $src=original($v['id'],$part);
 $follow=digits($v['mid'])?'https://space.bilibili.com/'.$v['mid']:$src;
 ?>
 <h1 class="watchtitle" id="watching" data-item="<?=packed($v)?>"><?=e(nameOf($v))?></h1>
+<?php if($bitview):?>
+<div class="bvByline"><a href="<?=getchan($v)?>"><b><?=e($v['author'])?></b></a>
+<button class="yel_btn" data-store="subs" data-item="<?=packed($v)?>"><?=tr('Subscribe','订阅')?></button>
+<span><?=datefmt($v)?></span></div>
+<?php endif ?>
 <div id="vtbl"><div id="vtbl_pl">
 <?php $useFlash=flashEnabled()&&flashReady($v['id'],$part);
 if($useFlash)flashFrame($v['id'],$part);
@@ -23,9 +28,9 @@ if(flashEnabled()):?><p class="smallprint"><?=!$useFlash?tr('No FLV for this par
 <p class="smallprint"><?php if(!$useFlash):?><button id="official"><?=tr('Switch to Bilibili player','切换到哔哩哔哩播放器')?></button> · <?php endif ?><a href="<?=e($src)?>" target="_blank" rel="noopener"><?=tr('Open original','打开原视频')?></a></p>
 </div>
 <div id="vtbl_desc">
-<div class="creator"><?=e($v['author'])?></div>
+<?php if(!$bitview):?><div class="creator"><?=e($v['author'])?></div><?php else:?><div class="bvHeading"><?=tr('About this video','视频简介')?></div><?php endif ?>
 <div class="description"><a href="<?=getchan($v)?>"><?=avatar($v,54)?></a>
-<button title="Save a local subscription in this browser" class="yel_btn" data-store="subs" data-item="<?=packed($v)?>"><?=tr('Subscribe','订阅')?></button>
+<?php if(!$bitview):?><button title="Save a local subscription in this browser" class="yel_btn" data-store="subs" data-item="<?=packed($v)?>"><?=tr('Subscribe','订阅')?></button><?php endif ?>
 <a class="ba" href="<?=getchan($v)?>"><?=e($v['author'])?></a><br><?=datefmt($v)?><br><a class="s" target="_blank" rel="noopener" href="<?=e($follow)?>"><?=tr('Follow on Bilibili','在哔哩哔哩关注')?></a>
 <div class="cl"></div><p id="description"><?=nl2br(e($v['desc']))?></p><button data-more="description"><?=tr('More / less','展开或收起')?></button><hr>
 <a href="#embedPanel" id="embedShortcut"><?=tr('Embed this video','嵌入视频')?></a>

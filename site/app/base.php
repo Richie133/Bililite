@@ -94,6 +94,9 @@ function avatar($v,$size=64){
  return $pic&&!$GLOBALS['plain']?'<img class="portrait" alt="" src="'.e($pic).'" width="'.$size.'" height="'.$size.'">':'<span class="anon" style="width:'.$size.'px;height:'.$size.'px;line-height:'.$size.'px">BL</span>';
 }
 function tr($a,$b){return $GLOBALS['cn']?$b:$a;}
+// Preferences select fixed, local templates only.
+$bitview=($_COOKIE['blbitview']??'')==='1';
+$brandImage=$bitview?'img/bitlite.png':'img/logo.png';
 $low=($_COOKIE['blcpu']??'')==='1';
 $plain=($_COOKIE['blplain']??'')==='1';$cn=($_COOKIE['blcn']??'')==='1';
 $catalog=json_decode(file_get_contents(__DIR__.'/catalog.json'),true);$byid=[];

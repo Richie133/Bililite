@@ -8,8 +8,10 @@ moduleBox('featured',tr('Featured Videos','精选视频'),'ft','#dceaff',array_s
 moduleBox('popular',tr('More Videos','更多视频'),'pop','#f9dbd5',array_slice($catalog,16,8));?>
 </div></section>
 <aside class="h_r">
+<?php if($bitview):?><div class="bvHeading"><?=tr('Spotlight','精选推荐')?></div><?php endif ?>
 <div class="spot"><?php player($feat,'mini');?><div class="spotinfo"><?=avatar($feat,49)?><a class="ba" href="<?=watch($feat)?>"><?=e(nameOf($feat))?></a><br><?php stars($feat)?></div></div>
-<?php sidebox(tr('My Library','我的收藏'),'<div class="links"><a href="?view=library"><img src="img/heart0.png" alt=""> Favorites</a><a href="?view=library&amp;tab=subs"><img src="img/afr0.png" alt=""> Subscriptions</a><a href="?view=library&amp;tab=history"><img src="img/arsp0.png" alt=""> Watch history</a><a href="?view=library&amp;tab=later"><img src="img/pl0.png" alt=""> Watch later</a><a href="https://message.bilibili.com/"><img src="img/amsg0.png" alt=""> Bilibili inbox</a><a class="center" href="?view=login">Sign in with Bilibili</a></div>');
+<?php if($bitview&&($_COOKIE['blny27']??'')!=='hide')require __DIR__.'/Banner.php';
+sidebox(tr('My Library','我的收藏'),'<div class="links"><a href="?view=library"><img src="img/heart0.png" alt=""> Favorites</a><a href="?view=library&amp;tab=subs"><img src="img/afr0.png" alt=""> Subscriptions</a><a href="?view=library&amp;tab=history"><img src="img/arsp0.png" alt=""> Watch history</a><a href="?view=library&amp;tab=later"><img src="img/pl0.png" alt=""> Watch later</a><a href="https://message.bilibili.com/"><img src="img/amsg0.png" alt=""> Bilibili inbox</a><a class="center" href="?view=login">Sign in with Bilibili</a></div>');
 sidebox(tr('Popular Searches','热门搜索'),'<div id="hot"><a href="?view=videos&amp;q=Minecraft">Minecraft</a> · <a href="?view=videos&amp;q=初音未来">初音未来</a> · <a href="?view=videos&amp;q=动画">动画</a></div><p><button id="trending">Load trending searches</button></p>');
 sidebox(tr('Quick Links','快捷方式'),'<a href="?view=videos&amp;live=1">Discover live videos</a><br><a href="#" data-pref="blplain">'.($plain?'Show thumbnails':'Text only').'</a>');?>
 </aside>

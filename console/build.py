@@ -28,5 +28,11 @@ with tempfile.TemporaryDirectory() as tmp:
     stage+=bitmap(10,'start','play.png',['-resize','106x79!'],106,79)
     for i,(name,x,y) in enumerate([('play',0,0),('pause',30,0),('volume',90,0),('mute',120,25)]):
         stage+=bitmap(11+i,name,'buttonshd.png',['-crop',f'120x100+{x*4}+{y*4}','+repage','-resize','42x35!'],42,35)
+    # BitView 2009 uses a separate set of small, embedded bitmaps.
+    assets=root/'site/img'
+    stage+=bitmap(20,'bvstart','bvplay.png',['-resize','106x84!'],106,84)
+    stage+=bitmap(25,'bvlogo','bitlite.png',['-resize','130x50!'],130,50)
+    for i,(name,x,y) in enumerate([('play',0,0),('pause',30,0),('volume',90,0),('mute',120,25)]):
+        stage+=bitmap(21+i,'bv'+name,'bvbuttons.png',['-crop',f'60x50+{x*2}+{y*2}','+repage','-resize','42x35!'],42,35)
     body=body[:offset]+stage+body[offset:]
     (root/'site/Console8.swf').write_bytes(b'CWS\x08'+struct.pack('<I',len(body)+8)+zlib.compress(body,9))

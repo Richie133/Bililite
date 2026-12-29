@@ -97,3 +97,12 @@ Low CPU mode omits jQuery, the custom player controls and the profile
 canvas fallback. It uses the HTML video element and no scrolling timer.
 The original player remains the default. Downloads, authorization and
 account permissions are controlled by the provider.
+
+## BitView 2009
+
+BitView source code provided by [AaBb2323](https://github.com/AaBb2323).
+The optional layout adapts the masthead, home, listings and watch design
+from the supplied BitView archive. The BiliLite wordmark is a new design
+based on the original logo. The player uses the 2009BV skin's play artwork
+and a resized button sheet in both the HTML5 and Flash 8 players.
+The supplied database dumps and backend are excluded.

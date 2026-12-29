@@ -39,15 +39,16 @@ if($id!==''){
 <html><head><title>BiliLite - PS3 / Wii</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=640">
-<link rel="stylesheet" href="css/console.css"></head>
-<body><div id="tv">
-<div class="head"><a href="console.php"><img src="img/logo.png" alt="BiliLite" width="130" height="44"></a>
+<link rel="stylesheet" href="css/console.css?v=32"></head>
+<body class="<?=$bitview?'tvBit':'tvClassic'?>"><div id="tv">
+<div class="head"><a href="console.php"><img src="<?=$brandImage?>" alt="BiliLite" width="130" height="44"></a>
 <a class="tab" href="console.php">Videos</a>
 <a class="tab" href="testlii.php">TestLii</a>
 <span>PS3 / Wii</span></div>
 <form method="get" action="console.php"><input name="q" type="text" size="22" maxlength="100" value="<?=e($q)?>"> <input type="submit" value="Search"></form>
 <?php if($v):?>
 <h1><?=e(nameOf($v))?></h1>
+<?php if($bitview):?><div class="tvByline"><?=e($v['author'])?> &middot; <?=num($v['views'])?> views</div><?php endif ?>
 <?php if(arg('play')==='1'):?>
 <?php if(!empty($stream)):?>
 <p><a class="btn" href="<?=e($stream)?>">Open MP4</a> Use your device's video player.</p>
@@ -57,7 +58,7 @@ if($id!==''){
 <?php else:?>
 <?php if(flashEnabled()):?><p>Flash needs the PC companion or a prepared FLV. <a href="testlii.php">TestLii</a></p><?php endif ?>
 <?php if($v['pic']&&!$plain):?><img class="poster" width="240" height="135" alt="" src="<?=e($v['pic'])?>"><?php endif ?>
-<p><?=e($v['author'])?><br><?=duration($v['duration'])?> &middot; <?=num($v['views'])?> views</p>
+<?php if(!$bitview):?><p><?=e($v['author'])?><br><?=duration($v['duration'])?> &middot; <?=num($v['views'])?> views</p><?php endif ?>
 <?php endif ?>
 <div class="clear"></div>
 <?php $args=['v'=>$id,'p'=>$part]; ?>

@@ -26,3 +26,16 @@ h1{font-size:21px;margin:12px 0}
 .expToggle:focus,.expToggle:hover{background:#fff1a4}
 .experiments h3 small{background:#d9eeff;border:1px solid #aec6dc;padding:2px 6px;margin-left:6px;font:15px Arial;color:#193969}
 .experiments form{clear:both}
+.layoutPreview{float:left;margin:0 12px 6px 0;border:1px solid #aaa;background:white;padding:6px}
+.experiments .layoutPreview img{margin:0;float:none}
+.tvBit #tv{font-family:Arial,sans-serif;color:#222}
+.tvBit .head{border-bottom:1px solid #ccc;margin-bottom:7px}
+.tvBit .head img{width:116px;height:45px;margin-right:10px}
+.tvBit .tab{border:0;border-left:1px solid #ccc;color:#03c;background:white;padding:4px 12px}
+.tvBit form,.tvBit .bar,.tvBit .foot{border:1px solid #ccc;background:#f3f3f3}
+.tvBit .bar a{background:#fafafa;border:1px solid #aaa;padding:7px;margin:0 2px}
+.tvBit .row{font-size:17px;color:#03c;padding:8px 4px;border-bottom:1px solid #ddd}
+.tvBit .row img{border:1px solid #bbb;padding:2px}
+.tvBit a:focus,.tvBit a:hover{background:#d2e3fb}
+.tvByline{font-size:15px;color:#444;background:#eee;border-top:1px solid #ccc;padding:6px}
+.tvBit .flashFrame{height:370px}

@@ -9,7 +9,7 @@ $feedback=['expired'=>'This authorization request has expired. Start again in th
 <p><b>Sign in by QR code</b><br>Open Bilibili’s login page and scan the code with the Bilibili app. This signs you in on Bilibili. You can then comment, like or follow on the original pages.</p>
 <p><b>Your library</b><br>Stars, favorites, subscriptions and history stay in this browser. People sharing this browser profile can see the same library.</p>
 </div>
-<div class="loginR"><div><div><img src="img/logo.png" width="108" height="42" alt="BiliLite">
+<div class="loginR"><div><div><img src="<?=$brandImage?>" width="108" height="42" alt="BiliLite">
 <?php if($identity):?>
 <p><?=avatar($identity,48)?><br><strong><?=e($identity['name'])?></strong></p>
 <p><a href="?view=library">Open My Account</a></p>

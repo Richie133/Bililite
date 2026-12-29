@@ -1,0 +1,133 @@
+/* Adapted from the uploaded 2009 BitView masthead, home and watch layout.
+   No custom fonts, external dependencies or browser-side theme boot required. */
+.bitview{font:12px Arial,sans-serif;color:#222}
+.bitview .wrapper{width:960px;max-width:97%;margin:0 auto}
+.bitview a,.bitview .actions button{color:#03c}
+.bitview a:hover{text-decoration:underline}
+#bvMasthead{font:13px Arial,sans-serif;margin:9px auto 11px;border-bottom:1px solid #ccc}
+.bvMark{float:left;display:block;margin:0 18px 0 0;line-height:0}
+.bvSearch{float:left;white-space:nowrap;padding:7px 0 0}
+.bvSearch .bvTerm{width:248px;padding:3px 4px;border:1px solid #999;border-top-color:#666;font:14px Arial;vertical-align:middle}
+.bvSearch .bvTerm:focus{border-color:#4276b9;outline:1px solid #b9d8ff}
+.bvSearch button,.bvSearch select,.bitview .actions button,.bitview .actions>a,.bitview #embedPanel select{
+ border:1px solid #bbb;border-radius:3px;background:#eee;background:linear-gradient(white,#e5e5e5);
+ font:13px Arial;color:#111;height:25px;vertical-align:middle;box-sizing:border-box}
+.bvSearch select{width:64px}
+.bvSearch button{padding:0 12px;font-weight:bold}
+.bvSearch button:hover,.bitview .actions button:hover,.bitview .actions a:hover{border-color:#777;color:#000;background:#e6e6e6}
+.bvBrowse{float:left;margin-left:10px}
+.bvBrowse,.bvUser{line-height:40px;white-space:nowrap}
+.bvUser{text-align:right}
+.bvBrowse a,.bvUser a{border-left:1px solid #ccc;padding:0 10px}
+.bvBrowse a:first-child,.bvUser a:first-child{border:0}
+.bvUser a:last-child{padding-right:0}
+.bvNav{clear:both;margin:6px 0 0;font:bold 13px/30px Arial;border-top:1px solid #eee}
+.bvNav>a{margin-right:19px}
+.bvNav a.selected{color:#111}
+.bvPrefs{float:right;font:12px/30px Arial}
+.bvPrefs #theme,.bvPrefs #cpu,.bvPrefs a{display:inline-block;position:static;margin:0 0 0 9px;padding:0 0 0 10px;background:none;color:#03c;border:none;border-radius:0;border-left:1px solid #ccc;font:12px Arial;height:auto}
+.bvPrefs #cpu[aria-pressed=true]{color:#306720;font-weight:bold}
+.bvPrefs a:first-child{border:0;padding:0}
+.bvPrefs button:hover{text-decoration:underline}
+.bvCompact #bvMasthead{margin:4px 0 7px}
+.bvCompact .bvMark img{width:78px;height:30px}
+.bvCompact .bvSearch{padding-top:2px}
+.bvCompact .bvBrowse,.bvCompact .bvUser{line-height:30px}
+.bvCompact .bvNav,.bvCompact .bvPrefs{margin-top:1px;line-height:22px}
+.bitview .bottom_wrapper{font:12px Arial,sans-serif}
+.bitview .h_l,.bitview #vtbl_pl{width:66.666%;margin-right:0}
+.bitview .h_r,.bitview #vtbl_desc{width:31.25%}
+.bitview .h_r{float:right}
+.bitview .custom{margin:0 0 8px;font-size:13px}
+.bitview .custom img{width:13px;height:13px}
+.bitview .wdg{margin:0 0 15px;border:0;border-radius:0}
+.bitview .wdg>div:first-child,.bitview .bvHeading,.bitview .sectionhead,.bitview #vtbl_desc h3{
+ font:bold 16px/22px Arial;color:#222;border:0;border-bottom:1px solid #ccc;border-radius:0;background:white!important;padding:3px 0;margin:0 0 7px}
+.bitview .wdg>div:first-child>a>img{display:none}
+.bitview .wdg>div:first-child>a>span,.bitview .wdg>div:first-child>span{font:bold 16px/22px Arial;color:#222}
+.bitview .wdg>div:last-child{border:0;border-radius:0;padding:3px 0 0}
+.bitview .wdg.module>div:first-child{background:#e8e8e8!important;padding:4px 8px;border-radius:4px 4px 0 0}
+.bitview #featured>div:first-child{background:#d2e3fb!important}
+.bitview .moves{margin:3px 0 0}
+.bitview .item .th{padding-bottom:56.25%;margin:0 0 4px;border-radius:0;background:#eee}
+.bitview .item .th .vid_th{border:1px solid #bbb;padding:2px;background:white;border-radius:0}
+.bitview .item .th .vid_th:hover{border-color:#03c}
+.bitview .item .th_t{bottom:4px;right:4px;font:bold 11px/15px Arial;border-radius:0}
+.bitview .item .ba{font:bold 13px/16px Arial;height:32px}
+.bitview .item .ch_l,.bitview .item .vw{font:11px/14px Arial}
+.bitview .item .stars img{width:12px;height:11px}
+.bitview .spot,.bitview .spotinfo,.bitview .viewport{border-radius:0}
+.bitview .spotinfo{background:white;border:0;padding:6px 0 0}
+.bitview .viewport.mini{padding-bottom:67%}
+.bitview.low .viewport.mini{padding-bottom:56.25%}
+.bitview .newyear{height:68px;margin:9px auto;border-radius:2px;background-size:cover}
+.bitview .holiday{font-size:17px;letter-spacing:0;line-height:59px}
+.bitview .holiday b{font-size:28px;letter-spacing:-1px;vertical-align:-2px}
+.bitview #dismiss{height:18px;width:18px;line-height:16px;font-size:15px}
+.bitview .vc_cats,.bitview .vc_hd,.bitview .vc_cats>div,.bitview .vc_hd li .current{
+ background:#f3f3f3;border:0;border-radius:0;box-shadow:none}
+.bitview .vc_cats{padding:0 0 10px}
+.bitview .vc_cats>div{font:bold 15px/24px Arial;padding:5px 10px;margin-bottom:5px;background:#e6e6e6;border-bottom:1px solid #ccc}
+.bitview .vc_cats li a{font-size:13px;color:#03c}
+.bitview .vc_cats li a b,.bitview .vc_hd li .current{color:#111}
+.bitview .vc_hd{border-bottom:1px solid #bbb}
+.bitview .vc_hd li a{font:bold 13px/19px Arial;padding:8px 12px}
+.bitview .vc_hd li .current{background:#d2e3fb;margin:0}
+.bitview .vc_nav{font-size:12px}
+.bitview .watchtitle{font:normal 24px/29px Arial;margin-bottom:3px}
+.bvByline{margin:0 0 9px;font:13px/26px Arial}
+.bvByline .yel_btn{float:none;margin:0 8px;padding:2px 10px;font-size:12px;height:24px}
+.bvByline span{color:#666}
+.bitview .description,.bitview #related,.bitview .actionbox,.bitview .share,.bitview .comtabs,.bitview #dmBar,.bitview #dmPane{border-radius:0}
+.bitview .description{padding:3px 0 8px;border:none;background:white}
+.bitview .actionbox{border:0}
+.bitview .actions{padding:5px 0;clear:both}
+.bitview .actions a,.bitview .actions button{float:none;display:inline-block;width:24%;line-height:26px;height:28px;font-weight:bold;text-align:center;padding:0}
+.bitview #vtbl_desc h3{font-size:14px;background:#eee!important;padding:4px 6px}
+.bitview .flashFrame{height:400px}
+.bitview .vlPlayer2009 .vlPlay{background-image:url(../img/bvplay.png)}
+.bitview .vlPlayer2009 .vlHdIcon,.bitview .vlPlayer2009 .vlcBtn>s,.bitview .vlPlayer2009 .vlcBtn>s>i{background-image:url(../img/bvbuttons.png)}
+.bitview footer{border:0;border-top:1px solid #ccc;background:#f7f7f7;border-radius:0}
+.bitview .pagehead{font:bold 19px/24px Arial}
+.bitview .experiments{font-size:15px}
+.bitview .experiments h2{font-size:17px}
+.dark .bitview{color:#eee}
+.dark .bitview .bvMark,.dark .bitview .loginR img[alt=BiliLite]{background:#fff;border-radius:4px;padding:0 4px}
+.dark .bitview .bvPrefs #theme,.dark .bitview .bvPrefs #cpu,.dark .bitview a{color:#9fc8ff}
+.dark .bitview .bvByline span{color:#bdcce1}
+.dark .bitview .bvNav,.dark .bitview #bvMasthead{border-color:#415372}
+.dark .bitview .wdg>div:first-child,.dark .bitview .bvHeading,.dark .bitview .wdg.module>div:first-child,.dark .bitview #featured>div:first-child,.dark .bitview #vtbl_desc h3,.dark .bitview .vc_cats>div,.dark .bitview .vc_hd .current{background:#304662!important;color:#fff;border-color:#566b84}
+.dark .bitview .wdg>div:first-child>a>span,.dark .bitview .wdg>div:first-child>span,.dark .bitview .vc_cats li a b,.dark .bitview .bvNav a.selected{color:white}
+.dark .bitview .actions>a,.dark .bitview .actions button,.dark .bitview .description,.dark .bitview .spotinfo,.dark .bitview .vc_cats,.dark .bitview .vc_hd,.dark .bitview footer{background:#1d2939;color:#def}
+@media(max-width:940px){
+ .bvSearch .bvTerm{width:185px}
+ .bvUser a,.bvBrowse a{padding:0 6px}
+ .bvMark{margin-right:9px}
+ .bvBrowse{margin-left:4px}
+ .bitview .flashFrame{height:40vw}
+}
+@media(max-width:800px){
+ .bvUser{clear:both;line-height:26px;text-align:left}
+ .bvUser a:first-child{padding-left:0}
+ .bvNav>a{margin-right:10px}
+ .bitview .h_l,.bitview .h_r,.bitview #vtbl_pl,.bitview #vtbl_desc{float:none;width:100%}
+ .bitview .flashFrame{height:60vw}
+ .bitview .viewport.mini{padding-bottom:63%}
+}
+@media(max-width:620px){
+ .bvMark{float:none;display:inline-block}
+ .bvUser{position:absolute;top:15px;right:2%;font-size:12px}
+ .bvBrowse{display:none}
+ .bvSearch{float:none;width:100%;padding:8px 0}
+ .bvSearch .bvTerm{width:54%;width:calc(100% - 151px)}
+ .bvSearch button{padding:0 6px}
+ .bvPrefs{float:none;line-height:26px;border-bottom:1px dotted #ddd}
+ .bvPrefs a:first-child{margin-left:0}
+ .bvNav{margin:0}
+ .bvNav>a{display:inline-block;margin-right:14px}
+ .bitview .vc_hd li a{font-size:12px;padding:6px 3px}
+ .bitview .actions a,.bitview .actions button{font-size:11px}
+ .bitview .actions img{display:none}
+ .bitview .watchtitle{font-size:19px;line-height:23px}
+}
+@media(max-width:340px){.bvUser{position:static}.bvNav>a{margin-right:7px}}

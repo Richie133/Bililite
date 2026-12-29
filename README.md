@@ -4,11 +4,20 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
+## BitView 2009
+
+Open **TestLii → Switch to BitView 2009** for the BiliLite wordmark, 2009 header, video lists and player artwork. Choose **Restore classic layout** to switch back. Each browser remembers its layout and player separately for 90 days.
+
+![BitView 2009 home page](screenshots/bitview-home.jpg)
+![TestLii layout and player settings](screenshots/bitview-testlii.jpg)
+
+Choose **Switch to Flash** to use the matching Flash 8 controls with compatible FLV files. This screenshot shows the SWF in an emulator.
+
+![BiliLite Flash 8 start screen with the BitView skin](screenshots/bitview-flash.png)
+
 ## TestLii, console mode and embedding
 
 Open **TestLii** in the footer or visit `testlii.php`. Switch between Flash and HTML5, or try the compact header. HTML5 is the default. The [PS3 and Wii guide](console/README.md) explains the console layout, optional PC companion and Flash 8 limitations.
-
-![TestLii player settings](screenshots/testlii.png)
 
 Open a video and choose **Share → Embed**. Choose BiliLite or Bilibili, then **Copy code**. The iframe keeps the selected part. The BiliLite player waits for a click before making a media request. It uses no account session or watch history. The official option is preselected on bililite.gt.tc because [InfinityFree browser checks](https://forum.infinityfree.com/t/browser-security-system-features-and-limitations/49353) can block third-party frames.
 
@@ -78,5 +87,7 @@ Navigation, saved preferences and QR generation were checked in Chromium 64. Its
 <img src="screenshots/mobile.png" alt="Mobile layout in Low CPU mode" width="350">
 
 ## Credits and limitations
+
+Thanks to [AaBb2323](https://github.com/AaBb2323) for providing the BitView source code.
 
 BiliLite is independent of Bilibili and VidLii. See [source notes](site/SOURCE.md) for the MidLii, Syugen, jQuery and QR generator credits. MidLii describes the project as intended for personal use. The upstream projects and creators retain the rights to their work. Public endpoints can change, require login or vary by region. BiliLite distributes no videos.
