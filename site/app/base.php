@@ -8,7 +8,7 @@ function num($n){return number_format((int)$n);}
 function url($a){return '?'.http_build_query($a,'','&',PHP_QUERY_RFC3986);}
 function linkto($a){return e(url($a));}
 function vid($s){return is_string($s)&&preg_match('/^(?:BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,17})$/D',$s);}
-function digits($s){return preg_match('/^[1-9][0-9]{0,17}$/D',(string)$s);}
+function digits($s){return (is_int($s)||is_string($s))&&preg_match('/^[1-9][0-9]{0,17}$/D',(string)$s);}
 function refid($id){return substr($id,0,2)==='BV'?'bvid='.$id:'aid='.substr($id,2);}
 function original($id,$p=1){return 'https://www.bilibili.com/video/'.$id.'/?p='.(int)$p;}
 function embed($id,$p=1){return 'https://player.bilibili.com/player.html?'.refid($id).'&p='.(int)$p.'&danmaku=0&autoplay=0';}
@@ -64,6 +64,23 @@ function feed($p){
 function searchapi($q,$p=1,$channel=false){
  return api('web-interface/search/type?search_type='.($channel?'bili_user':'video').'&keyword='.rawurlencode($q).($p>1?'&page='.$p:''));
 }
+function consoleBrowser($agent){
+ return preg_match('/\b(?:PLAYSTATION\s*3|PS3|Nintendo Wii(?!\s*U)|Wii(?!\s*U))\b/i',substr($agent,0,512))===1;
+}
+function partNumber($s){
+ return is_string($s)&&preg_match('/^[1-9][0-9]{0,3}$/D',$s)?(int)$s:0;
+}
+function videoCid($v,$part){
+ $cid=$v['pages'][$part-1]['cid']??($part===1?($v['cid']??''):'');
+ return digits($cid)?(string)$cid:'';
+}
+function mediaURL($id,$cid){
+ if(!vid($id)||!digits($cid))return '';
+ $d=api('player/playurl?'.refid($id).'&cid='.$cid.'&qn=16&fnval=1&platform=html5');
+ $src=$d['durl'][0]['url']??'';
+ if(($d['format']??'')!=='mp4'||!is_array($d['durl']??null)||count($d['durl'])!==1||!empty($d['is_preview'])||!allowedStream($src))return '';
+ return $src;
+}
 function getvideo($id){
  $d=api('web-interface/view?'.refid($id));$v=$d?normalized($d):null;
  if($v&&((substr($id,0,2)==='BV'&&$v['id']!==$id)||(substr($id,0,2)==='av'&&$v['aid']!==substr($id,2))))$v=null;
@@ -86,3 +103,10 @@ foreach($catalog as &$v){
 }
 unset($v);
 $categories=[1=>'Film & Animation',223=>'Autos & Vehicles',3=>'Music',217=>'Pets & Animals',234=>'Sports',160=>'Travel & Events',4=>'Gaming',21=>'People & Blogs',138=>'Comedy',5=>'Entertainment',202=>'News & Politics',155=>'Howto & Style',36=>'Education',188=>'Science & Technology',250=>'Nonprofits & Activism',211=>'Food'];
+function flashEnabled(){return ($_COOKIE['blflash']??'')==='1';}
+function flashReady($id,$part){
+ return vid($id)&&partNumber((string)$part)&&(defined('BL_LAN')||is_file(__DIR__.'/../media/'.$id.'-'.$part.'.flv'));
+}
+function flashFrame($id,$part){
+ echo '<iframe class="flashFrame" title="BiliLite Flash 8" frameborder="0" scrolling="no" src="flash.php'.linkto(['v'=>$id,'p'=>$part]).'"></iframe>';
+}

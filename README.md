@@ -4,6 +4,16 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
+## TestLii, console mode and embedding
+
+Open **TestLii** in the footer or visit `testlii.php`. Switch between Flash and HTML5, or try the compact header. HTML5 is the default. The [PS3 and Wii guide](console/README.md) explains the console layout, optional PC companion and Flash 8 limitations.
+
+![TestLii player settings](screenshots/testlii.png)
+
+Open a video and choose **Share → Embed**. Choose BiliLite or Bilibili, then **Copy code**. The iframe keeps the selected part. The BiliLite player waits for a click before making a media request. It uses no account session or watch history. The official option is preselected on bililite.gt.tc because [InfinityFree browser checks](https://forum.infinityfree.com/t/browser-security-system-features-and-limitations/49353) can block third-party frames.
+
+Only `embed.php` permits external framing. The opt-in Flash container restricts framing to the same origin. Account and browsing pages deny framing. The PHP entry points reject ambiguous request parameters. Data lookups require the site AJAX header. Login checks include callback directory, POST origin when present, form token and single-use state. These checks are not a complete security audit.
+
 ## Watch with danmu
 
 1. Open a watch page. Set **Danmu** below the video to **Scrolling**, **Fixed** or **List only**. It starts off, so opening a page makes no comment request.
@@ -55,6 +65,11 @@ In clean local browser sessions at 1024 × 768, Low CPU mode reduced homepage Ja
 Navigation, saved preferences and QR generation were checked in Chromium 64. Its Linux build lacked MP4 support. Both players, public timed comments and timestamp seeking were checked with the PC troubleshooting video in Chromium 92. Physical Atom, Celeron and Pentium Gold machines were unavailable. Login tests used a simulated provider.
 
 ## More screenshots
+
+![Console catalog](screenshots/console.png)
+![TestLii on a console-sized screen](screenshots/console-settings.png)
+![MidLii-style Flash 8 controls in an emulator with a test pattern](screenshots/flash.png)
+
 
 ![Home and the New Year banner](screenshots/home.jpg)
 ![Videos in dark mode](screenshots/videos.jpg)

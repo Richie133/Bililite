@@ -16,6 +16,7 @@ function appSettings(){
  $ok=preg_match('/^[A-Za-z0-9_-]{4,128}$/D',$id)&&strlen($secret)>=12&&strlen($secret)<=512&&
      preg_match('~^https://[a-z0-9][a-z0-9.-]+\.[a-z]{2,63}/(?:[a-z0-9_-]+/)*auth\.php$~iD',$callback)&&
      strtolower((string)parse_url($callback,PHP_URL_HOST))===strtolower((string)($_SERVER['HTTP_HOST']??''))&&
+     dirname((string)parse_url($callback,PHP_URL_PATH))===dirname((string)($_SERVER['SCRIPT_NAME']??''))&&
      function_exists('curl_init')&&secureRequest();
  return $settings=['id'=>$id,'secret'=>$secret,'callback'=>$callback,'ready'=>(bool)$ok];
 }

@@ -40,3 +40,13 @@ foreach([false,true] as $low){
  check((strpos($html,'id="simpleVideo"')!==false)===$low,'correct player');
  check((strpos($html,'value="scroll"')!==false)===!$low,'appropriate danmu options');
 }
+check(consoleBrowser('Opera/9.30 (Nintendo Wii; U; en)')&&consoleBrowser('Mozilla/5.0 (PLAYSTATION 3 4.21)'),'console layouts detected');
+check(!consoleBrowser('Nintendo WiiU')&&!consoleBrowser('PlayStation 4'),'other consoles keep their current layout');
+check(!partNumber('-1')&&!partNumber('3x')&&!partNumber('0')&&partNumber('23')===23,'bounded part selector');
+check(videoCid($v,3)===''&&videoCid($v,2)==='222','never substitute part 1 for missing parts');
+check(allowedStream('https://upos-hz-mirrorakam.akamaized.net/path/file.mp4?x=1')&&allowedStream('https://example.bilivideo.com/foo.mp4'),'video CDN allowlist');
+check(!allowedStream('https://example.akamaized.net/file.mp4')&&!allowedStream('http://video.bilivideo.com/file.mp4'),'unrelated and insecure streams excluded');
+check(!validParameters('v=1&v=2')&&!validParameters('p[]=1')&&validParameters('v=av1&p=1'),'unambiguous query keys');
+check(!flashEnabled()&&!flashReady('unknown',1),'Flash starts off and requires eligible media');
+$swf=file_get_contents(__DIR__.'/../site/Console8.swf');
+check(substr($swf,0,4)==="CWS\x08"&&strlen(gzuncompress(substr($swf,8)))+8===unpack('V',substr($swf,4,4))[1],'compiled Flash 8 file header and length');

@@ -38,14 +38,14 @@ function moduleBox($key,$label,$icon,$color,$rows){
 }
 function player($v,$size,$part=1){
  global $plain,$low,$view;
- $id=$v['id'];$p=$v['pages'][$part-1]??[];$cid=$p['cid']??($part===1?$v['cid']:'');
- $config=['low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
+ $id=$v['id'];$p=$v['pages'][$part-1]??[];$cid=videoCid($v,$part);
+ $config=['part'=>$part,'low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
  ?><div class="viewport <?=$size?>" id="screen" data-video="<?=e(json_encode($config))?>">
  <?php if($low):?>
  <video id="simpleVideo" preload="none" playsinline webkit-playsinline<?=!empty($config['preview'])?' poster="'.e($config['preview']).'"':''?>></video>
  <button id="simpleStart" type="button" aria-label="<?=tr('Play video','播放视频')?>"><span></span></button>
  <?php else:?><div class="vlPlayer"></div><?php endif ?>
- <noscript><a href="<?=e(embed($id,$part))?>">Play on Bilibili</a></noscript></div>
+ <noscript><a target="_blank" rel="noopener noreferrer" href="<?=e(original($id,$part))?>">Play on Bilibili</a></noscript></div>
  <?php if($view==='watch'):?>
  <div id="dmBar">
  <label for="dmMode"><?=tr('Danmu','弹幕')?></label>

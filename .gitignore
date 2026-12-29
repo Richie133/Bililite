@@ -7,3 +7,6 @@
 *.zip
 .DS_Store
 Thumbs.db
+
+/console/input/
+/site/media/

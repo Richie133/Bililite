@@ -5,6 +5,31 @@
  function by(id){return d.getElementById(id);}
  var btn=by('wechat'),panel=by('wxPanel'),more=by('moreApps'),phone=by('wxPhone');
  var status=by('shareStatus'),link=by('videoURL').value,loading=false;
+ var panelCode=by('embedPanel'),picker=by('embedSource'),toggle=by('embedToggle');
+ if(location.hostname==='bililite.gt.tc')picker.selectedIndex=1;
+ function buildCode(){
+  // Let the browser resolve the deployment subdirectory and escape the URL.
+  var holder=d.createElement('div'),frame=d.createElement('iframe'),preview=by('embedPreview');
+  preview.href=picker.value;
+  frame.src=preview.href;
+  frame.title=picker.selectedIndex?'Bilibili':'BiliLite';
+  frame.width='640';frame.height='360';
+  frame.setAttribute('style','border:0;max-width:100%');
+  frame.setAttribute('allowfullscreen','');
+  frame.setAttribute('referrerpolicy','no-referrer');
+  frame.setAttribute('loading','lazy');
+  holder.appendChild(frame);
+  by('embedCode').value=holder.innerHTML;
+  panelCode.querySelector('button').textContent=zh?'复制代码':'Copy code';
+ }
+ function showCode(show){
+  panelCode.className=show?'':'hidden';toggle.setAttribute('aria-expanded',show?'true':'false');
+  if(show){buildCode();by('embedCode').focus();by('embedCode').select();}
+ }
+ picker.onchange=buildCode;
+ toggle.onclick=function(){showCode(panelCode.className==='hidden');};
+ by('showShare').onclick=function(){by('share').className='share';return true;};
+ by('embedShortcut').onclick=function(){by('share').className='share';showCode(true);return true;};
  function fallback(){status.textContent=zh?'请复制上方链接，在应用中粘贴。':'Copy the link above and paste it into your app.';}
  function share(){
   status.textContent='';

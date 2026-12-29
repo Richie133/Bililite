@@ -1,0 +1,32 @@
+"""Build the Flash 8 player with MTASC 1.14, Python and ImageMagick."""
+import os, struct, subprocess, tempfile, zlib
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+player=root/'site/vlPlayer'
+assets=player/'skins/2009HD/img'
+def tag(n,data):
+    return struct.pack('<HI',(n<<6)|63,len(data))+data
+def ui(*a): return struct.pack('<'+'H'*len(a),*a)
+def bitmap(num,name,file,args,width,height):
+    pixels=bytearray(subprocess.check_output(['convert',str(assets/file),*args,'-depth','8','rgba:-']))
+    assert len(pixels)==width*height*4
+    for i in range(0,len(pixels),4):
+        r,g,b,a=pixels[i:i+4]
+        pixels[i:i+4]=bytes([a,r*a//255,g*a//255,b*a//255])
+    return tag(36,ui(num)+bytes([5])+ui(width,height)+zlib.compress(pixels,9))+tag(56,ui(1,num)+name.encode()+b'\0')
+with tempfile.TemporaryDirectory() as tmp:
+    target=Path(tmp)/'player.swf'
+    subprocess.run([os.environ.get('MTASC','mtasc'),'-version','8','-main','-swf',str(target),'-header','640:400:15:000000',str(root/'console/ConsolePlayer.as')],check=True)
+    data=target.read_bytes()
+    assert data[3]==8
+    body=zlib.decompress(data[8:]) if data[:3]==b'CWS' else data[8:]
+    offset=(5+4*(body[0]>>3)+7)//8+4
+    # Preserve FileAttributes as the first tag. Place a blank streaming Video on stage.
+    if int.from_bytes(body[offset:offset+2],'little')>>6==69:
+        offset+=6 if body[offset]&63!=63 else 10
+    stage=tag(60,ui(1,0,640,360)+bytes([0,0]))+tag(26,bytes([38])+ui(1,1)+b'\x00screen\x00')
+    stage+=bitmap(10,'start','play.png',['-resize','106x79!'],106,79)
+    for i,(name,x,y) in enumerate([('play',0,0),('pause',30,0),('volume',90,0),('mute',120,25)]):
+        stage+=bitmap(11+i,name,'buttonshd.png',['-crop',f'120x100+{x*4}+{y*4}','+repage','-resize','42x35!'],42,35)
+    body=body[:offset]+stage+body[offset:]
+    (root/'site/Console8.swf').write_bytes(b'CWS\x08'+struct.pack('<I',len(body)+8)+zlib.compress(body,9))

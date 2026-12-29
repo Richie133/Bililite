@@ -10,7 +10,19 @@ $payload=http_build_query(['url'=>$src,'title'=>nameOf($v)],'','&',PHP_QUERY_RFC
 <button type="button" id="wechat" aria-expanded="false" aria-controls="wxPanel"><i></i><?=tr('WeChat','微信')?></button>
 <a class="zone" href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?<?=e($payload)?>" target="_blank" rel="noopener noreferrer"><i></i><?=tr('Qzone','QQ空间')?></a>
 <a class="weibo" href="https://service.weibo.com/share/share.php?<?=e($payload)?>" target="_blank" rel="noopener noreferrer"><i></i><?=tr('Weibo','微博')?></a>
+<button type="button" id="embedToggle" aria-controls="embedPanel" aria-expanded="false"><?=tr('Embed','嵌入')?></button>
 <button class="hidden" type="button" id="moreApps"><?=tr('More apps…','更多应用…')?></button>
+</div>
+<div id="embedPanel" class="hidden">
+<label for="embedSource"><?=tr('Player','播放器')?></label>
+<select id="embedSource">
+<option value="embed.php<?=linkto(['v'=>$v['id'],'p'=>$part])?>">BiliLite</option>
+<option value="<?=e(embed($v['id'],$part))?>">Bilibili</option>
+</select>
+<button type="button" data-copy="embedCode"><?=tr('Copy code','复制代码')?></button>
+<a id="embedPreview" target="_blank" rel="noopener noreferrer"><?=tr('Preview','预览')?></a><br>
+<input readonly id="embedCode" aria-label="<?=tr('Embed code','嵌入代码')?>">
+<div id="embedHint"><?=tr('Paste into your site’s HTML. If the host blocks frames, choose Bilibili.','复制到网页 HTML 中。若主机禁止嵌入，请选择 Bilibili。')?></div>
 </div>
 <div id="wxPanel" class="hidden">
 <div id="wxCode"></div>

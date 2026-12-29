@@ -8,7 +8,7 @@
  function originalLink(){
   box.innerHTML='';
   var link=d.createElement('a');link.className='externalVideo';
-  link.href=data.url;link.textContent=zh?'在哔哩哔哩观看':'Watch on Bilibili';box.appendChild(link);
+  link.href=data.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=zh?'在哔哩哔哩观看':'Watch on Bilibili';box.appendChild(link);
  }
  function official(){
   if(switched)return;
@@ -16,9 +16,9 @@
   if(dm)dm.stop();
   if(video){video.onerror=null;try{video.pause();video.removeAttribute('src');video.load();}catch(ignore){}}
   box.innerHTML='';
-  frame=d.createElement('iframe');frame.title='Bilibili';
+  box.className+=' playing';frame=d.createElement('iframe');frame.title='Bilibili';
   frame.src=data.embed.replace('danmaku=0',mode&&mode.value!=='off'&&mode.value!=='list'?'danmaku=1':'danmaku=0');
-  frame.setAttribute('allowfullscreen','');frame.frameBorder='0';frame.scrolling='no';
+  frame.setAttribute('allowfullscreen','');frame.setAttribute('referrerpolicy','no-referrer');frame.frameBorder='0';frame.scrolling='no';
   box.appendChild(frame);
   if(button)button.style.display='none';
   if(bar){
@@ -47,13 +47,25 @@
    if(pending!==null&&video.readyState){video.currentTime=pending;pending=null;}
    play();return;
   }
-  if(!data.cid||!video.canPlayType||!video.canPlayType('video/mp4')){official();return;}
+  if(!video.canPlayType||!video.canPlayType('video/mp4')){official();return;}
+  // Unknown videos and later parts resolve only after the user presses play.
+  if(!data.cid&&d.getElementById('embedPlayer')){
+   loading=true;simple.className='busy';simple.firstChild.textContent='…';
+   window.blLookup('kind=part&v='+encodeURIComponent(data.id)+'&p='+data.part,function(r){
+    loading=false;
+    if(switched)return;
+    if(!r||!r.cid){official();return;}
+    data.cid=r.cid;start();
+   });
+   return;
+  }
+  if(!data.cid){official();return;}
   loading=true;
   if(simple){simple.className='busy';simple.firstChild.textContent='…';}else inst.obj.addClass('loadingMedia');
   window.blLookup('kind=media&v='+encodeURIComponent(data.id)+'&cid='+encodeURIComponent(data.cid),function(res){
    if(switched)return;
    loading=false;
-   if(!res||!res.src){official();return;}
+   if(!res||typeof res.src!=='string'||res.src.indexOf('https://')!==0){official();return;}
    started=true;
    video.onerror=official;
    if(simple){simple.firstChild.textContent='';video.src=res.src;}
@@ -75,6 +87,10 @@
    setTimeout(function(){if(!switched&&!inst.obj.hasClass('initialized'))official();},11000);
   }
   video.setAttribute('playsinline','');
+  if(d.getElementById('embedPlayer')){
+   video.addEventListener('playing',function(){box.className='viewport embedded playing';},false);
+   video.addEventListener('pause',function(){if(!switched)box.className='viewport embedded';},false);
+  }
   video.addEventListener('loadedmetadata',function(){
    if(pending!==null){video.currentTime=Math.min(pending,video.duration||pending);pending=null;}
   },false);

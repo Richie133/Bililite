@@ -97,3 +97,21 @@
 .dark .shareSites a:hover{color:#c4e4ff}
 .ratingrow>a.s{display:inline-block;white-space:nowrap}
 @media(max-width:560px){.ratingrow>a.s{display:block;margin-top:2px}.ratingrow{padding-bottom:2px}}
+.experiments{margin-bottom:0;font:17px Arial,sans-serif}
+.experiments h2,.experiments h3{font:bold 19px Arial;margin:2px 0 5px}
+.experiments h3{font-size:16px}
+.experiments h3 small{font:12px Arial;padding:2px 6px;background:#dcecff;color:#143e74;border-radius:3px}
+.experiments p{margin:3px 0;line-height:1.32}
+.experiment{margin:22px 0 4px 6px}
+.experiment .expNote{font-size:14px}
+.experiment .expToggle,.dark .experiment .expToggle{padding:9px 0;font:bold 14px Arial;background:none!important;color:#0000cc;border:0}
+.dark .experiment .expToggle{color:#9ccbff}
+.expToggle:hover,.expToggle:focus{text-decoration:underline}
+.flashIcon{background:#1f3455;background:linear-gradient(#7fbee5,#12407a);width:97px;height:65px;border:2px solid #377fae;border-radius:5px;text-align:center;margin-bottom:7px}
+.flashIcon img{width:60px;height:44px;margin-top:10px}
+.compactBar{padding:5px 9px;background:#e8eff6;border:1px solid #bdccd9;margin:6px 0 12px}
+.compactBar a,.compactBar form{display:inline-block;vertical-align:middle;margin:3px 5px;font:bold 14px Arial}
+.compactBar input[type=search]{max-width:55%;width:190px}
+.dark .compactBar{background:#1a2e47;border-color:#334562}
+.flashFrame{border:0;background:#000;display:block;width:100%;height:398px;max-width:100%}
+@media(max-width:650px){.flashFrame{height:60vw}.experiments{font-size:16px}}

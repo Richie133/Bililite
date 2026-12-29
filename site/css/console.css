@@ -1,0 +1,28 @@
+body{margin:0;padding:0;background:white;font:18px Arial,sans-serif;color:#182441}
+#tv{max-width:604px;width:95%;margin:6px auto;word-wrap:break-word}
+img{border:0;vertical-align:middle}
+.head{line-height:48px;color:#466795;font-weight:bold}
+a{color:#0000bc;text-decoration:none}
+a:focus,a:hover,.row:focus,.row:hover{background:#fff1a4;color:#071b4c;outline:2px solid #edab26}
+.tab,.bar a,.btn{background:#d9eeff;border:1px solid #a4c2d7;padding:9px;margin:0 5px;font-weight:bold;display:inline-block;line-height:22px}
+form,.bar,.foot{margin:2px 0;background:#edede6;padding:6px 2px;text-align:center;border:1px solid #cbcbc8}
+input{font:19px Arial;padding:4px;max-width:65%}
+.row{display:block;border-bottom:1px solid #ccc;min-height:61px;padding:6px 3px;overflow:hidden;line-height:21px}
+.row img,.poster{float:left;margin-right:12px}
+.row small,.foot{font-size:16px;color:#485065}
+.foot a{display:inline-block;padding:8px}
+.clear{clear:both;height:7px}
+h1{font-size:21px;margin:12px 0}
+#phone{text-align:center;padding:12px 0}
+#notes p{padding:6px;border-bottom:1px solid #ccc}
+.flashFrame{display:block;width:100%;height:373px;border:0}
+.experiments h2,.experiments h3{margin:4px 0;font-size:20px}
+.experiments p{margin:4px 0 10px}
+.experiments .experiment{margin-top:14px;clear:both}
+.experiments .flashIcon,.experiment img[width]{float:left;margin:0 14px 6px 0}
+.flashIcon{background:#2671b8;padding:10px}
+.flashIcon img{width:78px;height:55px}
+.expToggle{font:bold 19px Arial;color:#0000bc;padding:8px}
+.expToggle:focus,.expToggle:hover{background:#fff1a4}
+.experiments h3 small{background:#d9eeff;border:1px solid #aec6dc;padding:2px 6px;margin-left:6px;font:15px Arial;color:#193969}
+.experiments form{clear:both}

@@ -5,7 +5,7 @@ checkMethod(['GET','HEAD']);
 require __DIR__.'/app/base.php';
 header('Content-Type: application/json; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
-sameSiteAction();
+requireLookup();
 header('Cache-Control: private, max-age=120');
 header('Vary: Cookie');
 function send($x){echo json_encode($x,JSON_INVALID_UTF8_SUBSTITUTE);exit;}
@@ -28,7 +28,14 @@ if($kind==='comments'&&digits(arg('aid'))){
  }
  send(['rows'=>$out,'more'=>$page*($d['page']['size']??20)<($d['page']['count']??0)]);
 }
-if(!vid($id))send([]);
+if(!vid($id))rejectRequest();
+if($kind==='part'){
+ $part=partNumber(arg('p','1'));
+ if(!$part)rejectRequest();
+ $v=getvideo($id);
+ $cid=videoCid($v,$part);
+ send(['cid'=>$cid]);
+}
 if($kind==='related'){
  $d=api('web-interface/archive/related?'.refid($id));$out=[];
  foreach(many($d,8) as $x)$out[]=['id'=>$x['id'],'pic'=>$plain?'':$x['pic'],'title'=>nameOf($x),'views'=>num($x['views']),'author'=>$x['author']];
@@ -36,8 +43,7 @@ if($kind==='related'){
 }
 if($kind==='media'&&digits(arg('cid'))){
  header('Cache-Control: no-store');
- $d=api('player/playurl?'.refid($id).'&cid='.arg('cid').'&qn=16&fnval=1&platform=html5');
- $src=$d['durl'][0]['url']??'';
- if(($d['format']??'')==='mp4'&&count($d['durl']??[])===1&&empty($d['is_preview'])&&allowedStream($src))send(['src'=>$src]);
+ $src=mediaURL($id,arg('cid'));
+ send($src?['src'=>$src]:[]);
 }
-send([]);
+rejectRequest();

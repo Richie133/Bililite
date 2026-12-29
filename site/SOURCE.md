@@ -26,8 +26,10 @@ thumbnails, profile images and videos belong to their respective owners.
 | _layout/player.php, vlPlayer/main19.js, skins/2009HD | app/render.php, js/watch.js, vlPlayer/main19.js, vlPlayer/skins/2009HD |
 
 The original account database, moderation backend, video uploads, conversion
-service, view counters and Flash runtime are omitted. Only compatible public
-pages and the HTML5 portion of the original player are served. No upstream
+service, view counters and Adobe runtime are omitted. TestLii reuses
+the MidLii experiments layout and testlii1.png. Console8.swf is an optional
+ActionScript 2 port with MidLii play and toolbar artwork. Its build source
+and the separate private LAN companion are in the repository console folder. No upstream
 database or administrator configuration should be uploaded.
 
 [Syugen/bilibili-api](https://github.com/Syugen/bilibili-api) informed video
