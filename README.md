@@ -1,2 +1,67 @@
-# Bililite
-Billibilli for older pcs, based on vidlii 
+# BiliLite
+
+A lightweight PHP front end for Bilibili on older computers, based on the classic VidLii layout. Includes a low-CPU player, timed comments (弹幕), dark mode, creator colors and a small offline browsing catalog.
+
+![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
+
+## Watch with danmu
+
+1. Open a watch page. Set **Danmu** below the video to **Scrolling**, **Fixed** or **List only**. It starts off, so opening a page makes no comment request.
+2. Click a comment in the list to jump to its timestamp. **Current time** takes the list back to the current position. Use **Danmu list** to hide the panel.
+3. Choose **Off** to clear the overlay and stop drawing. Use Bilibili to post a comment.
+
+The classic player draws up to seven comments at once. It follows video time through pauses, buffering and seeks. Reduced-motion browsers get fixed text. The list shows a bounded sample of public comments for the selected video part. Some videos have no public comment feed. The official embedded player controls its own overlays.
+
+## Older PCs
+
+Click **Low CPU** beside the search box on an Atom, Celeron or Pentium Gold system. The page reloads and remembers the choice in a cookie. Try **List only** on particularly slow hardware. The separate **Text only** setting hides thumbnails.
+
+| Watch feature | Classic | Low CPU |
+| --- | --- | --- |
+| Player | VidLii 2009HD controls | Browser video controls |
+| Overlay | Scrolling or fixed | Fixed |
+| Comments on screen | Up to 7 | Up to 2 |
+| Comments loaded on demand | Up to 2,400 | Up to 600 |
+| List rows per page | 24 | 12 |
+| Background related-video lookup | Yes | No |
+
+Both players request a low-resolution MP4 on play. A browser with working HTTPS, cookies, JavaScript and H.264/AAC playback is recommended. If Bilibili declines direct playback the page tries its official embed. The embed can require a newer browser and a second click. On devices that use system fullscreen for video, the browser may hide HTML overlays.
+
+![Low CPU mode with fixed comments and native controls](screenshots/low-cpu.png)
+
+## Install on InfinityFree
+
+Download the repository ZIP and extract it locally. Back up your existing site, then upload the **contents of `site/`** into the domain’s existing `htdocs`. Check that `htdocs/index.php` and `htdocs/app/` exist directly there. Keep the case of `vlPlayer`. Leave screenshots, readme files, tests and your Git metadata out of the web root. Use PHP 8 with cURL and outbound HTTPS. GD is optional for sampling live profile images. No database, Node or build step is needed.
+
+For a local preview, run these commands in the repository root.
+
+```sh
+php tests/check.php
+php -S 127.0.0.1:8080 -t site
+```
+
+Open [the local homepage](http://127.0.0.1:8080/). The built-in server is for development. A single worker can queue concurrent API requests.
+
+## Accounts and sharing
+
+QR login opens Bilibili’s own sign-in page. Optional mobile and desktop profile authorization use an approved Bilibili web application. See [account setup](SETUP.md). Never commit credentials. Likes, posting and following take place on Bilibili. The private star ratings, history, saved channels and favorites use browser storage and remain on a shared device after logout.
+
+Share an original video link through QQ, WeChat, Qzone or Weibo. WeChat QR codes are generated locally. On a supported phone, choose an installed app from the share sheet.
+
+## Test notes
+
+In clean local browser sessions at 1024 × 768, Low CPU mode reduced homepage JavaScript from about 125 KB to 13 KB and the number of HTML elements from 634 to 436. These figures measure page weight and structure. CPU usage and playback depend on the machine and its decoder.
+
+Navigation, saved preferences and QR generation were checked in Chromium 64. Its Linux build lacked MP4 support. Both players, public timed comments and timestamp seeking were checked with the PC troubleshooting video in Chromium 92. Physical Atom, Celeron and Pentium Gold machines were unavailable. Login tests used a simulated provider.
+
+## More screenshots
+
+![Home and the New Year banner](screenshots/home.jpg)
+![Videos in dark mode](screenshots/videos.jpg)
+![A creator channel with avatar colors](screenshots/channel.png)
+
+<img src="screenshots/mobile.png" alt="Mobile layout in Low CPU mode" width="350">
+
+## Credits and limitations
+
+BiliLite is independent of Bilibili and VidLii. See [source notes](site/SOURCE.md) for the MidLii, Syugen, jQuery and QR generator credits. MidLii describes the project as intended for personal use. The upstream projects and creators retain the rights to their work. Public endpoints can change, require login or vary by region. BiliLite distributes no videos.

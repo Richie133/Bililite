@@ -1,0 +1,9 @@
+/site/app/private.php
+/bililite-settings.php
+.env
+.env.*
+*.log
+*.bak
+*.zip
+.DS_Store
+Thumbs.db

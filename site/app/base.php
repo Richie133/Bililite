@@ -1,0 +1,88 @@
+<?php
+// BiliLite. Adapted from the MidLii page structure and Syugen's lookup model.
+defined('BL') or exit;
+date_default_timezone_set('Asia/Shanghai');
+function arg($k,$default=''){return isset($_GET[$k])&&is_string($_GET[$k])?trim($_GET[$k]):$default;}
+function e($s){return htmlspecialchars((string)$s, ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+function num($n){return number_format((int)$n);}
+function url($a){return '?'.http_build_query($a,'','&',PHP_QUERY_RFC3986);}
+function linkto($a){return e(url($a));}
+function vid($s){return is_string($s)&&preg_match('/^(?:BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,17})$/D',$s);}
+function digits($s){return preg_match('/^[1-9][0-9]{0,17}$/D',(string)$s);}
+function refid($id){return substr($id,0,2)==='BV'?'bvid='.$id:'aid='.substr($id,2);}
+function original($id,$p=1){return 'https://www.bilibili.com/video/'.$id.'/?p='.(int)$p;}
+function embed($id,$p=1){return 'https://player.bilibili.com/player.html?'.refid($id).'&p='.(int)$p.'&danmaku=0&autoplay=0';}
+function watch($v){return linkto(['view'=>'watch','v'=>$v['id']]);}
+function thumb($path,$face=false){
+ $path=preg_replace('~^(?:http:)?//~','https://',(string)$path);
+ if(!publicImage($path))return '';
+ return $path.($face?'@96w_96h_1c.jpg':'@320w_180h_1c.jpg');
+}
+function api($path){
+ static $end;
+ if(!isset($end))$end=microtime(true)+9;
+ $remaining=(int)(1000*($end-microtime(true)));
+ if($remaining<500)return null;
+ if(!preg_match('~^(?:web-interface/(?:view|search/type|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/playurl|v2/reply)\?[^\s#]+$~D',$path))return null;
+ if(!function_exists('curl_init')||!empty($GLOBALS['offline']))return null;
+ $c=curl_init('https://api.bilibili.com/x/'.$path);
+ $s='';
+ curl_setopt_array($c,[CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT_MS=>min(3500,$remaining),CURLOPT_TIMEOUT_MS=>min(7500,$remaining),
+ CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_ENCODING=>'',
+ CURLOPT_USERAGENT=>'BiliLite/3.0 (public video viewer)',CURLOPT_HTTPHEADER=>['Accept: application/json'],
+ CURLOPT_WRITEFUNCTION=>function($c,$x)use(&$s){if(strlen($s)+strlen($x)>2097152)return 0;$s.=$x;return strlen($x);}]);
+ $ok=curl_exec($c)&&curl_getinfo($c,CURLINFO_RESPONSE_CODE)==200;
+ curl_close($c);
+ $d=$ok?json_decode($s,true,64,JSON_BIGINT_AS_STRING):null;
+ return ($d['code']??-1)===0&&is_array($d['data']??null)?$d['data']:null;
+}
+function clean($s){return html_entity_decode(strip_tags((string)$s),ENT_QUOTES|ENT_HTML5,'UTF-8');}
+function seconds($v){$n=0;foreach(explode(':',(string)$v) as $t)$n=$n*60+(int)$t;return max(0,$n);}
+function duration($n){$n=seconds($n);return ($n>=3600?floor($n/3600).':':'').sprintf('%02d:%02d',floor($n/60)%60,$n%60);}
+function normalized($v){
+ $id=$v['bvid']??'';if(!vid($id)||empty($v['title']))return null;
+ $s=$v['stat']??[];$o=$v['owner']??[];
+ $x=['id'=>$id,'aid'=>(string)($v['aid']??$v['id']??''),'title'=>clean($v['title']),
+ 'mid'=>(string)($o['mid']??$v['mid']??''),'author'=>clean($o['name']??$v['author']??'Bilibili'),
+ 'pic'=>thumb($v['pic']??''),'face'=>thumb($o['face']??$v['upic']??'',true),
+ 'views'=>(int)($s['view']??$v['play']??0),'replies'=>(int)($s['reply']??$v['review']??0),
+ 'likes'=>(int)($s['like']??$v['like']??0),'duration'=>$v['duration']??0,
+ 'date'=>(int)($v['pubdate']??strtotime($v['create']??'')),'desc'=>(string)($v['desc']??$v['description']??''),
+ 'cid'=>(string)($v['cid']??''),'pages'=>$v['pages']??[]];
+ if(isset($GLOBALS['byid'][$id])){
+ $a=$GLOBALS['byid'][$id];$x['en']=$a['en'];$x['pic']=$a['pic'];$x['face']=$a['face']?:$x['face'];
+ }
+ return $x;
+}
+function many($rows,$limit=20){
+ $out=[];foreach((array)$rows as $r){if(!is_array($r))continue;$v=normalized($r);if($v)$out[$v['id']]=$v;if(count($out)>=$limit)break;}return array_values($out);
+}
+function feed($p){
+ $d=api('web-interface/index/top/feed/rcmd?ps=16'.($p>1?'&fresh_idx='.$p:''));
+ return many($d['item']??[],16);
+}
+function searchapi($q,$p=1,$channel=false){
+ return api('web-interface/search/type?search_type='.($channel?'bili_user':'video').'&keyword='.rawurlencode($q).($p>1?'&page='.$p:''));
+}
+function getvideo($id){
+ $d=api('web-interface/view?'.refid($id));$v=$d?normalized($d):null;
+ if($v&&((substr($id,0,2)==='BV'&&$v['id']!==$id)||(substr($id,0,2)==='av'&&$v['aid']!==substr($id,2))))$v=null;
+ return $v?:($GLOBALS['byid'][$id]??['id'=>$id,'aid'=>substr($id,0,2)==='av'?substr($id,2):'','cid'=>'','mid'=>'','title'=>$id,'author'=>'Bilibili','desc'=>'Video details unavailable. Try the official player.','views'=>0,'likes'=>0,'replies'=>0,'duration'=>0,'date'=>0,'pic'=>'','face'=>'']);
+}
+function getchan($v){return linkto(['view'=>'channel','mid'=>$v['mid'],'name'=>$v['author'],'v'=>$v['id']]);}
+function datefmt($v){return $v['date']?date('M j, Y',$v['date']):'Bilibili';}
+function nameOf($v){return !$GLOBALS['cn']&&!empty($v['en'])?$v['en']:$v['title'];}
+function avatar($v,$size=64){
+ $pic=$v['face']??'';
+ return $pic&&!$GLOBALS['plain']?'<img class="portrait" alt="" src="'.e($pic).'" width="'.$size.'" height="'.$size.'">':'<span class="anon" style="width:'.$size.'px;height:'.$size.'px;line-height:'.$size.'px">BL</span>';
+}
+function tr($a,$b){return $GLOBALS['cn']?$b:$a;}
+$low=($_COOKIE['blcpu']??'')==='1';
+$plain=($_COOKIE['blplain']??'')==='1';$cn=($_COOKIE['blcn']??'')==='1';
+$catalog=json_decode(file_get_contents(__DIR__.'/catalog.json'),true);$byid=[];
+foreach($catalog as &$v){
+ $v['pic']='covers/'.$v['id'].'.jpg';$f='faces/'.$v['mid'].'.jpg';$v['face']=is_file(__DIR__.'/../'.$f)?$f:'';
+ $byid[$v['id']]=$v;
+}
+unset($v);
+$categories=[1=>'Film & Animation',223=>'Autos & Vehicles',3=>'Music',217=>'Pets & Animals',234=>'Sports',160=>'Travel & Events',4=>'Gaming',21=>'People & Blogs',138=>'Comedy',5=>'Entertainment',202=>'News & Politics',155=>'Howto & Style',36=>'Education',188=>'Science & Technology',250=>'Nonprofits & Activism',211=>'Food'];

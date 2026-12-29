@@ -1,0 +1,97 @@
+# BiliLite 2027 source notes
+
+This directory contains the deployable source. There is no build step. For
+local testing with PHP 8 and cURL run this from the site directory.
+
+    php -S 127.0.0.1:8080 -t .
+
+Visit http://127.0.0.1:8080/index.php in a browser.
+
+## Upstream
+
+The starting tree was [MidLii/MidLii](https://github.com/MidLii/MidLii/tree/d2597b578847f374ea56e919ed603430a11133f4)
+at d2597b578847f374ea56e919ed603430a11133f4. The upstream README specifies
+personal use. Check permissions with the authors before public distribution.
+The included BiliLite logo is adapted from the upstream Vidlii6.png wordmark.
+The UI is an adaptation of the supplied reference screens. Brand names,
+thumbnails, profile images and videos belong to their respective owners.
+
+| MidLii source | BiliLite source |
+| --- | --- |
+| src/css/m.css and src/img | css/m.css, selected original icons and stars in img, new responsive overrides in css/lite.css |
+| src/_templates/page_structure.php and _layout/header.php | index.php and app/Header.php |
+| _pages/Home.php and home_widgets | app/Home.php and app/render.php |
+| _pages/Videos.php and Channels.php | app/Browse.php |
+| _pages/Watch.php, Community.php and channel layouts | app/Watch.php, app/Community.php and app/Channel.php |
+| _layout/player.php, vlPlayer/main19.js, skins/2009HD | app/render.php, js/watch.js, vlPlayer/main19.js, vlPlayer/skins/2009HD |
+
+The original account database, moderation backend, video uploads, conversion
+service, view counters and Flash runtime are omitted. Only compatible public
+pages and the HTML5 portion of the original player are served. No upstream
+database or administrator configuration should be uploaded.
+
+[Syugen/bilibili-api](https://github.com/Syugen/bilibili-api) informed video
+and user lookup. Its license is included. The old Node server has been
+replaced by a small PHP adapter. jQuery 3.7.1 is included for VLPlayer under
+its MIT license. It is loaded only on classic player pages.
+
+## Data and playback
+
+app/base.php normalizes the catalog, video details, homepage feed and
+keyword searches. Browse and Channel use regional rankings, creator search
+and profile cards. data.php supplies related videos, public comments,
+trending terms and a low-resolution MP4 link to the client. These endpoints
+may change. These public requests carry no user credentials. Only a single
+public MP4 is accepted for the classic player, subject to the service's
+normal delivery checks. The browser requests media directly from the CDN.
+If no compatible MP4 is returned or playback fails, the site loads the
+[official player](https://player.bilibili.com/) with comments and autoplay
+requested off. Some videos need another press of Play.
+
+The 24 bundled catalog entries and their covers are snapshots from public
+Bilibili listings. View and like counts are not live on these entries.
+Channel rankings reflect the current selection, not comprehensive creator
+statistics. Creator profiles use live follower counts when available.
+
+## BiliLite 2027 changes
+
+app/Banner.php uses the channel banner and link structure in MidLii
+src/_templates/_layout/banner.php. The seasonal illustration is img/newyear.svg.
+css/edition.css adds the theme, banners and profile variants. The interface
+preserves the classic header, modules, navigation and HTML5 player.
+
+app/colors.php groups avatar pixels by hue, favoring stronger color and
+discounting near-neutral pixels. app/colors.json covers the 24 bundled
+profiles. For new profile images, PHP can sample a small JPEG using GD.
+js/palette.js can sample the same public image in a browser if the CDN
+permits it. Unavailable images fall back to a saved palette or a stable
+UID-based color. Legacy browsers without CSS variables get default colors.
+
+app/security.php applies shared request checks and headers. auth.php and
+app/account.php implement optional Bilibili web authorization. BiliLite
+retrieves the public profile only. See the separate setup guide before
+enabling this on a host. The unconfigured upload contains no client keys.
+
+## Video sharing
+
+app/Share.php links to QQ, Qzone and Weibo. js/share.js opens the native
+share sheet on supported devices or displays a local WeChat QR code with
+the original Bilibili video URL and part. Copy link is available in both
+cases. Browser support and each service's login rules may vary.
+
+The QR script is loaded only on demand. js/qrcode.js is qrcode-generator
+1.4.4 by Kazuhiko Arase, https://github.com/kazuhikoarase/qrcode-generator
+under the MIT license. See QR-LICENSE.txt.
+
+## Timed comments and reduced CPU mode
+
+app/danmu.php reads ordinary public timed text from the Bilibili XML feed.
+It keeps only time, display mode, color and message. Fixed numeric content IDs,
+response limits, disabled redirects and restricted comment modes keep the
+reader bounded. The browser only loads js/danmu.js when requested.
+See [XML comment format](https://lxb007981.github.io/bilibili-API-collect/danmaku/danmaku_xml.html).
+
+Low CPU mode omits jQuery, the custom player controls and the profile
+canvas fallback. It uses the HTML video element and no scrolling timer.
+The original player remains the default. Downloads, authorization and
+account permissions are controlled by the provider.

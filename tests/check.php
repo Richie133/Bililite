@@ -1,0 +1,42 @@
+<?php
+// Run with php tests/check.php. No credentials or Internet access needed.
+if(PHP_SAPI!=='cli')exit;
+define('BL',1);
+require __DIR__.'/../site/app/security.php';
+require __DIR__.'/../site/app/base.php';
+require __DIR__.'/../site/app/danmu.php';
+require __DIR__.'/../site/app/render.php';
+function check($ok,$name) {
+ if(!$ok)throw new RuntimeException($name);
+ echo 'PASS  '.$name.PHP_EOL;
+}
+function item($time,$mode,$text) {
+ return '<d p="'.$time.','.$mode.',25,16777215,0,0,0,0">'.$text.'</d>';
+}
+$head='<i><chatid>111</chatid>';
+$xml=$head.item(2.345,1,'second').item(0,5,'first &amp; only').item(1,7,'unsupported').item(4,4,'last').'</i>';
+$rows=dmRows($xml,'111',600);
+check($rows===[[0,5,16777215,'first & only'],[2345,1,16777215,'second'],[4000,4,16777215,'last']],'sorted timestamps, entities and mode filtering');
+check(dmRows($xml,'222',600)===null,'mismatched video rejected');
+check(dmRows('<!DOCTYPE i>'.$xml,'111',600)===null,'document types rejected');
+check(dmRows(substr($xml,0,-5),'111',600)===null,'incomplete response rejected');
+check(dmRows($head.'</i>','111',600)===[],'valid empty list');
+check(danmu('not-a-cid',false)===null,'non-numeric ID rejected');
+$long=$head;
+for($i=0;$i<3000;++$i)$long.=item($i,1,'hello');
+foreach([600,2400] as $n){
+ $r=dmRows($long.'</i>','111',$n);
+ check(count($r)===$n&&$r[0][0]===0&&$r[$n-1][0]===2999000,'whole timeline sampled at '.$n.' comments');
+}
+check(count($catalog)===24,'offline catalog');
+foreach($catalog as $entry){
+ if(!vid($entry['id'])||!digits($entry['cid'])||!is_file(__DIR__.'/../site/'.$entry['pic']))throw new RuntimeException('catalog data');
+}
+$view='watch';
+$v=$catalog[0];$v['pages']=[['cid'=>'111'],['cid'=>'222']];
+foreach([false,true] as $low){
+ ob_start();player($v,'full',2);$html=ob_get_clean();
+ check(strpos($html,'&quot;cid&quot;:&quot;222&quot;')!==false,'second part selects correct comment ID');
+ check((strpos($html,'id="simpleVideo"')!==false)===$low,'correct player');
+ check((strpos($html,'value="scroll"')!==false)===!$low,'appropriate danmu options');
+}
