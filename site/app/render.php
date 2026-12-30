@@ -17,10 +17,10 @@ function stars($v,$action=false){
 function card($v,$small=false){
  global $plain;$w=$small?140:176;$h=$small?88:107;?>
 <div class="item">
-<?php if(!$plain): ?><div class="th">
+<?php if(!$plain): ?><div class="th" data-queue="<?=packed($v)?>">
 <?php if($v['duration']): ?><div class="th_t"><?=duration($v['duration'])?></div><?php endif ?>
 <a href="<?=watch($v)?>"><img class="vid_th" alt="" loading="lazy" src="<?=e($v['pic']?:$GLOBALS['brandImage'])?>" width="<?=$w?>" height="<?=$h?>"></a>
-</div><?php endif ?>
+</div><?php else:?><span class="qlInline" data-queue="<?=packed($v)?>"></span><?php endif ?>
 <a href="<?=watch($v)?>" title="<?=e($v['title'])?>" class="ba"><?=e(nameOf($v))?></a>
 <?php if($small): ?><div class="s vw"><?=datefmt($v)?></div><?php endif ?>
 <div class="vw s"><?=num($v['views'])?> views</div>
@@ -61,8 +61,8 @@ function player($v,$size,$part=1){
  <?php endif ?><?php
 }
 function describe($v){echo '<div class="caption"><a class="ba" href="'.watch($v).'">'.e(nameOf($v)).'</a><div>From: <a href="'.getchan($v).'">'.e($v['author']).'</a></div><div>Uploaded: '.datefmt($v).'</div></div>';}
-function packed($v){
- return e(json_encode(['title'=>nameOf($v),'id'=>$v['id'],'author'=>$v['author'],'mid'=>$v['mid'],'pic'=>$v['pic']],JSON_INVALID_UTF8_SUBSTITUTE));
+function packed($v,$part=1){
+ return e(json_encode(['part'=>(int)$part,'title'=>nameOf($v),'id'=>$v['id'],'author'=>$v['author'],'mid'=>$v['mid'],'pic'=>$v['pic']],JSON_INVALID_UTF8_SUBSTITUTE));
 }
 function sidebox($title,$html,$color='#edede9'){
  echo '<div class="wdg"><div style="background:'.$color.'"><span>'.e($title).'</span></div><div>'.$html.'</div></div>';

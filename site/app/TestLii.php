@@ -10,6 +10,12 @@
 <h2><?=tr("What's TestLii?",'什么是 TestLii？')?></h2>
 <p><?=tr('Try experimental features on this browser. You can switch back here at any time.','在此浏览器上试用新功能。你可以随时返回这里切换。')?></p>
 <?php if(arg('saved')==='1'):?><p role="status"><?=tr('Preference saved.','设置已保存。')?> <a href="console.php"><?=tr('Console videos','主机视频')?></a><?php if(empty($tvSettings)):?> · <a href="index.php"><?=tr('Home','首页')?></a> · <a href="index.php?view=videos"><?=tr('Videos','视频')?></a><?php endif ?></p><?php endif ?>
+<div class="experiment" id="xlSetting">
+ <div class="xlPreview"><a href="xl.php"><img src="img/xl.png" width="110" height="37" alt="BiliLite XL"></a></div>
+ <h3>BiliLite XL <small><?=$xl?tr('On','开'):tr('Off','关')?></small></h3>
+ <p><?=tr('Use the TV layout with arrow keys and Enter. Choose HTML5 or Flash 8 under Flash Player.','电视布局支持方向键和回车键。在下方选择 HTML5 或 Flash 8。')?> <a href="xl.php"><?=tr('Preview XL','预览 XL')?></a></p>
+ <?php experiment('blxl',$xl,tr('Switch to BiliLite XL','切换到 BiliLite XL'),tr('Turn off BiliLite XL','关闭 BiliLite XL'));?>
+</div>
 <div class="experiment layoutChoice">
  <div class="layoutPreview"><img src="img/bitlite.png" width="104" height="40" alt="BiliLite"></div>
  <h3><?=tr('Site layout','网站布局')?> <small><?=$bitview?'BitView 2009':tr('Classic','经典')?></small></h3>

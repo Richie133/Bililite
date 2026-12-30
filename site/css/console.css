@@ -39,3 +39,5 @@ h1{font-size:21px;margin:12px 0}
 .tvBit a:focus,.tvBit a:hover{background:#d2e3fb}
 .tvByline{font-size:15px;color:#444;background:#eee;border-top:1px solid #ccc;padding:6px}
 .tvBit .flashFrame{height:370px}
+
+.xlPreview{display:inline-block;padding:7px;background:#0d233b;border-radius:5px;line-height:0}.xlPreview img{border:0}

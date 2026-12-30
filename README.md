@@ -4,12 +4,33 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
+## QuickList
+
+Click **+** on a thumbnail. Both Classic and BitView show the same QuickList in this browser, separate from Watch Later. Open QuickList to reorder up to 100 entries, sort by title, copy selections to Favorites, remove entries or use **Play all**. The watch sidebar also has Previous and Next. Automatic advance depends on the local HTML5 player receiving the video end event. Official frames and Flash need manual navigation. Browsers can require a click to start playback.
+
+![QuickList in the classic layout](screenshots/quicklist-classic.png)
+![BitView queue management](screenshots/quicklist-bitview.png)
+
+## BiliLite XL
+
+Choose **TestLii → Switch to BiliLite XL** to make the TV layout your default. It uses the layout from [ftde0/yt2009](https://github.com/ftde0/yt2009) with BiliLite colors, five items per page, search and remote navigation. Flash 8 and HTML5 remain independent player settings.
+
+![TV browser](screenshots/xl.jpg)
+
+## Link previews and older browsers
+
+[Share card setup](SHARE-PAGES.md) covers the optional static pages for Discord. They are prepared separately from the InfinityFree ZIP. [Account setup](SETUP.md) covers Bilibili authorization and phone pairing.
+
+Chrome 6 uses a native basic player. IE 1–4 and Firefox 1.5–2 receive a simple HTML catalog and media links. The [PC companion](console/README.md) can provide WebM over a trusted LAN. These modes cannot add TLS or codecs to an old browser. Tests used Chromium with legacy browser identifiers, a local clip and an older Chromium 64 build. Physical consoles and the original IE, Firefox and Chrome 6 binaries were unavailable.
+
+![Basic player with the salt video thumbnail](screenshots/basic-player.jpg)
+
 ## BitView 2009
 
 Open **TestLii → Switch to BitView 2009** for the BiliLite wordmark, 2009 header, video lists and player artwork. Choose **Restore classic layout** to switch back. Each browser remembers its layout and player separately for 90 days.
 
 ![BitView 2009 home page](screenshots/bitview-home.jpg)
-![TestLii layout and player settings](screenshots/bitview-testlii.jpg)
+![TestLii layout and player settings](screenshots/testlii.png)
 
 Choose **Switch to Flash** to use the matching Flash 8 controls with compatible FLV files. This screenshot shows the SWF in an emulator.
 
@@ -63,7 +84,7 @@ Open [the local homepage](http://127.0.0.1:8080/). The built-in server is for de
 
 ## Accounts and sharing
 
-QR login opens Bilibili’s own sign-in page. Optional mobile and desktop profile authorization use an approved Bilibili web application. See [account setup](SETUP.md). Never commit credentials. Likes, posting and following take place on Bilibili. The private star ratings, history, saved channels and favorites use browser storage and remain on a shared device after logout.
+Phone pairing and desktop profile authorization use an approved Bilibili web application. See [account setup](SETUP.md). Never commit credentials. Likes, posting and following take place on Bilibili. The private star ratings, history, saved channels and favorites use browser storage and remain on a shared device after logout.
 
 Share an original video link through QQ, WeChat, Qzone or Weibo. WeChat QR codes are generated locally. On a supported phone, choose an installed app from the share sheet.
 

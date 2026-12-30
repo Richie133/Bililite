@@ -21,13 +21,14 @@ function thumb($path,$face=false){
 function api($path){
  static $end;
  if(!isset($end))$end=microtime(true)+9;
- $remaining=(int)(1000*($end-microtime(true)));
+ $isMedia=strpos($path,'player/playurl?')===0;
+ $remaining=$isMedia?12000:(int)(1000*($end-microtime(true)));
  if($remaining<500)return null;
  if(!preg_match('~^(?:web-interface/(?:view|search/type|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/playurl|v2/reply)\?[^\s#]+$~D',$path))return null;
  if(!function_exists('curl_init')||!empty($GLOBALS['offline']))return null;
  $c=curl_init('https://api.bilibili.com/x/'.$path);
  $s='';
- curl_setopt_array($c,[CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT_MS=>min(3500,$remaining),CURLOPT_TIMEOUT_MS=>min(7500,$remaining),
+ curl_setopt_array($c,[CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT_MS=>min($isMedia?6000:3500,$remaining),CURLOPT_TIMEOUT_MS=>min($isMedia?11500:7500,$remaining),
  CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_ENCODING=>'',
  CURLOPT_USERAGENT=>'BiliLite/3.0 (public video viewer)',CURLOPT_HTTPHEADER=>['Accept: application/json'],
  CURLOPT_WRITEFUNCTION=>function($c,$x)use(&$s){if(strlen($s)+strlen($x)>2097152)return 0;$s.=$x;return strlen($x);}]);
@@ -95,8 +96,25 @@ function avatar($v,$size=64){
 }
 function tr($a,$b){return $GLOBALS['cn']?$b:$a;}
 // Preferences select fixed, local templates only.
+$xl=($_COOKIE['blxl']??'')==='1';
+function earlyBrowser(){
+ return preg_match('~(?:MSIE[ /][1-4](?:\.|;|$)|Microsoft Internet Explorer [1-4]|Firefox/[12]\.|^Mozilla/1\.0 .*Windows)~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512))===1;
+}
 $bitview=($_COOKIE['blbitview']??'')==='1';
 $brandImage=$bitview?'img/bitlite.png':'img/logo.png';
+function oldChrome(){
+ return (bool)preg_match('~\b(?:Chrome|Chromium)/([1-9]|1[0-9]|2[0-5])\.~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512));
+}
+function preparedVideo($id,$part){
+ if(!vid($id)||!partNumber((string)$part))return '';
+ $path='media/'.$id.'-'.$part;
+ if(defined('BL_LAN'))return $path.'.webm';
+ foreach(['.webm','.mp4'] as $ext){
+  $local=dirname(__DIR__).'/'.$path.$ext;
+  if(is_file($local)&&!is_link($local))return $path.$ext;
+ }
+ return '';
+}
 $low=($_COOKIE['blcpu']??'')==='1';
 $plain=($_COOKIE['blplain']??'')==='1';$cn=($_COOKIE['blcn']??'')==='1';
 $catalog=json_decode(file_get_contents(__DIR__.'/catalog.json'),true);$byid=[];

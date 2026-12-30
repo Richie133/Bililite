@@ -95,6 +95,11 @@
    if(pending!==null){video.currentTime=Math.min(pending,video.duration||pending);pending=null;}
   },false);
  }catch(err){official();return;}
+ if(d.getElementById('watching')&&/(?:^|[?&])queue=1(?:&|$)/.test(location.search)){
+  try{var queue=JSON.parse(localStorage.getItem('bl2.quicklist')||'[]');
+   if(Array.isArray(queue)&&queue.some(function(v){return v&&v.id===data.id;}))start();
+  }catch(ignore){}
+ }
  if(!mode)return;
  if(!data.cid){
   mode.disabled=true;d.getElementById('dmListToggle').disabled=true;

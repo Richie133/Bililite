@@ -131,3 +131,67 @@
  .bitview .watchtitle{font-size:19px;line-height:23px}
 }
 @media(max-width:340px){.bvUser{position:static}.bvNav>a{margin-right:7px}}
+/* BitView main.css and home_modules, with local assets and small-screen overrides. */
+#homepage-main-content{float:left;width:66.666%}
+#homepage-side-content{float:right;width:31.25%}
+.homepage-content-block{margin-bottom:10px}
+.homepage-side-block{margin-bottom:15px}
+.homepage-block-heading{font:700 16px/20px Arial;height:23px;padding:6px 0 0;border-bottom:1px solid #ccc;margin-bottom:8px}
+.bitview .homepage-block-heading>a{color:inherit}
+.feedmodule-updown{float:right;font:11px Arial}
+.feedmodule-updown a{margin-right:10px;border-bottom:1px dotted}
+.feedmodule-updown button{font:9px Arial;line-height:13px;background:#eee;color:#666;border:1px solid #bbb;border-radius:2px;margin-left:1px;padding:0 3px}
+.homepage-sponsored-video{float:left;width:25%;text-align:left;padding:0;margin-bottom:10px;position:relative;height:162px}
+.videoIconWrapperOuter{float:left;width:128px;max-width:92%;padding:4px;background:#fff;overflow:hidden;border:1px solid #d3d3d3;border-radius:3px;margin:0 10px 2px 0}
+.videoIconWrapperInner{overflow:hidden;position:relative}
+.videoIconWrapperInner img{display:block;object-fit:cover;width:100%;height:auto;aspect-ratio:16/9}
+.videoIconWrapperOuter .video-time{position:absolute;right:2px;bottom:2px;font:700 11px/14px Arial;color:white;background:#111;padding:0 3px;border-radius:2px}
+.homepage-sponsored-video .feedmodule-singleform-info,.super-large-video .feedmodule-singleform-info{clear:both}
+.homepage-sponsored-video .vtitle{width:128px;max-width:95%}
+.bitview .vtitle{font:bold 12px/14px Arial;height:28px;overflow:hidden}
+.bitview .vfacets{margin:3px 0;color:#666;line-height:13px;font-size:11px}
+.super-large-video{width:229px;max-width:37%;float:left;position:relative}
+.super-large-video .videoIconWrapperOuter{width:219px}
+.normal-size-video{width:60.5%;float:right;margin-right:5px;margin-bottom:13px;position:relative}
+.normal-size-video .feedmodule-singleform-info{overflow:hidden}
+.normal-size-video .vtitle,.super-large-video .vtitle{font:bold 13px/16px Arial;height:32px}
+.most-popular-block{width:49%;float:left;font-size:11px}
+.most-popular-block .normal-size-video{width:98%}
+.mp-title{font:bold 13px Arial;margin:3px 0 5px}
+.signInBoxBorder{border:1px solid #999;padding:5px;margin-bottom:8px}
+.signInBoxContent{border:1px solid #ccc;padding:5px;background:#eee;text-align:center;line-height:17px}
+.bvNews img{background:#102039;padding:6px;float:left;margin:0 9px 5px 0}
+.bvNews{min-height:46px;line-height:17px}
+.dark .signInBoxContent{background:#1d2939}.dark .bitview .vfacets{color:#bcc8d7}
+.bitview.plain .homepage-sponsored-video{height:84px}
+#masthead-search{padding:2px 3px;margin:3px 0 0;line-height:27px;background:#eaeaea;border:1px solid #ccc;border-radius:3px}
+#masthead-search .bvTerm{width:22em;font-size:13px}
+#masthead-search select{display:none}
+#masthead-nav{padding-left:1em;margin-left:0}
+#masthead-nav a,#masthead-utility a{padding:.1em .8em}
+#bvMasthead{border-color:#f3f3f3}
+.dark #masthead-search{background:#243448;border-color:#455874}
+.bvCompact #masthead-search{padding:0;margin:0}
+@media(min-width:801px){
+ .bitview .bvNav{display:none}
+ .bitview .bvUser{float:right}
+ .bitview .bvMark{width:110px;margin-right:18px}
+}
+@media(max-width:960px){#masthead-search .bvTerm{width:16em}}
+@media(max-width:800px){
+ #homepage-main-content,#homepage-side-content{width:100%;float:none}
+ .homepage-sponsored-video{width:25%;height:auto;min-height:160px}
+}
+@media(max-width:620px){
+ #masthead-search{box-sizing:border-box}
+ #masthead-search .bvTerm{width:73%;width:calc(100% - 81px)}
+ .homepage-sponsored-video{width:50%;min-height:0;height:166px}
+ .homepage-block-heading{font-size:14px}
+ .most-popular-block,.normal-size-video,.super-large-video{float:none;max-width:none;width:100%;clear:both;min-height:90px}
+ .super-large-video .videoIconWrapperOuter{width:128px}
+ .super-large-video .feedmodule-singleform-info{clear:none;overflow:hidden}
+}
+#bvExtras{font:11px/22px Arial;text-align:right;margin:-9px 0 6px}
+#bvExtras .bvPrefs{line-height:22px}
+#bvExtras .bvPrefs a,#bvExtras #cpu,#bvExtras #theme{font-size:11px}
+@media(max-width:800px){#bvExtras{text-align:left;font-size:0}#bvExtras .bvPrefs{float:none}#bvExtras>a{display:none}}

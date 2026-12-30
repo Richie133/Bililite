@@ -54,3 +54,22 @@ $movie=gzuncompress(substr($swf,8));
 foreach(['bv09','bvlogo','bvstart','bvplay','bvpause','bvvolume','bvmute','start','play','pause'] as $asset){
  check(strpos($movie,$asset."\0")!==false,'Flash 8 contains '.$asset);
 }
+require __DIR__.'/../site/app/previews.php';
+foreach(['MSIE 1.0','MSIE 2.0','MSIE 3.0','MSIE 4.0','Firefox/1.5.0.1','Firefox/2.0'] as $agent){
+ $_SERVER['HTTP_USER_AGENT']='Mozilla/4.0 (compatible; '.$agent.'; Windows)';
+ check(earlyBrowser(),'basic HTML for '.$agent);
+}
+$_SERVER['HTTP_USER_AGENT']='Mozilla/5.0 Chrome/6.0.472.63 Safari/534.3';
+check(oldChrome()&&!earlyBrowser(),'Chrome 6 receives native controls');
+$_SERVER['HTTP_USER_AGENT']='Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36';
+check(!oldChrome(),'current Chrome keeps standard player');
+check(!preparedVideo('../other',1)&&!preparedVideo($catalog[0]['id'],'../1'),'prepared video path validation');
+$clip=$catalog[0];$clip['en']='Title <b> & "test"';
+$cn=false;ob_start();pageCard($clip,2);$og=ob_get_clean();
+check(strpos($og,'Title &lt;b&gt; &amp; &quot;test&quot;')!==false&&strpos($og,'&amp;p=2')!==false,'preview titles escaped and preserve selected part');
+foreach($catalog as $clip){
+ $path=__DIR__.'/../docs/'.$clip['id'].'.html';
+ $body=file_get_contents($path);
+ if(strpos($body,'og:image')===false||strpos($body,e(publicWatch($clip['id'],1)))===false||!is_file(__DIR__.'/../docs/'.$clip['pic']))throw new RuntimeException('missing share card');
+}
+check(true,'all catalog share cards and covers');

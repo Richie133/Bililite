@@ -39,7 +39,7 @@ function lookup(url,cb){
  try{req.open('GET','data.php?'+url,true);req.setRequestHeader('X-Requested-With','XMLHttpRequest');}catch(ignore){finish();return;}
  req.onreadystatechange=function(){if(req.readyState===4)finish();};
  req.onerror=finish;try{req.send(null);}catch(ignore){finish();return;}
- deadline=setTimeout(function(){if(!done){req.abort();finish();}},url.indexOf('kind=danmu')===0?16500:12000);
+ deadline=setTimeout(function(){if(!done){req.abort();finish();}},url.indexOf('kind=danmu')===0?16500:(url.indexOf('kind=media')===0?14500:12000));
 }
 window.blLookup=lookup;
 // A public iframe does not use preferences, history, ratings or the library.
@@ -103,7 +103,7 @@ on('#trending',function(b){txt(b,'Loading…');lookup('kind=hot',function(a){if(
 if(by('related')&&!/(^| )low( |$)/.test(d.body.className))lookup('kind=related&v='+attr(by('related'),'id'),function(a){
  if(!a||!a.length)return;
  var parent=by('related');parent.innerHTML='';
- a.forEach(function(v){var row=add(parent,'a');row.href='?view=watch&v='+encodeURIComponent(v.id);if(safeImage(v.pic))add(row,'img').src=v.pic;add(row,'b',v.title);add(row,'small',v.views+' views');});
+ a.forEach(function(v){var wrap=add(parent,'div'),row=add(wrap,'a');wrap.className='qlRelated';wrap.setAttribute('data-queue',JSON.stringify(v));row.href='?view=watch&v='+encodeURIComponent(v.id);if(safeImage(v.pic))add(row,'img').src=v.pic;add(row,'b',v.title);add(row,'small',v.views+' views');});if(window.blQueueBind)window.blQueueBind(parent);
 });
 var page=1;
 on('#loadReplies',function(b){

@@ -1,0 +1,42 @@
+.qlButton,.qlBar button,.qlTools button,.qlBar a{background:#eee;background:linear-gradient(#fff,#e3e3e3);border:1px solid #aaa;border-radius:3px;color:#222;font:bold 12px Arial;cursor:pointer;padding:4px 7px;vertical-align:middle}
+.qlButton.qlThumb{position:absolute;z-index:4;right:4px;top:4px;padding:0;width:22px;height:21px;line-height:17px;font-size:17px;box-shadow:0 1px 2px #555}
+[data-queue]{position:relative}
+.qlButton[aria-pressed=true]{background:#a0cd5b;color:#132800}
+.qlNote,.bitview .qlNote,.dark .qlNote{position:absolute;top:38%;left:0;width:100%;padding:4px 0;line-height:19px;background:#a0cd5b;color:black!important;z-index:5;text-align:center;font:bold 12px/19px Arial}
+.qlHead,.qlBar{background:#eee;padding:6px;border-bottom:1px solid #ccc;line-height:27px;overflow:hidden}
+.qlHead a{font-weight:bold}.qlHead button,.qlTools{float:right}
+.qlBar a,.qlBar button,.qlBar input,.qlTools button{margin:2px 4px 2px 0;display:inline-block}
+.qlBar a.qlPlay{background:#ffd866;color:#502800}
+.qlBar a,.dark .bitview .qlBar a{color:#222}
+.qlRow{overflow:hidden;padding:8px 3px;line-height:17px;border-bottom:1px solid #ddd;font-size:13px}
+.qlRow img,.qlRow input{float:left;margin-right:7px}
+.qlRow img{width:108px}.qlRow small{display:block;color:#777}
+.qlCurrent{background:#e1efff}
+#qlWatch{clear:both;margin:8px 0;border:1px solid #ccc}
+#qlWatch .qlRows{max-height:200px;overflow:auto}
+#qlWatch .qlRow img{width:62px}
+.dark .qlBar,.dark .qlHead,.dark .qlCurrent{background:#243447}
+.dark .qlRow small{color:#abc}
+.qlRelated{position:relative}.qlRelated .qlThumb{right:auto;left:2px}
+.qlRelated .qlNote{width:105px!important}
+.qlRelated>a:first-child{padding-left:24px}
+#related .qlRelated>a.qlNote{line-height:24px}
+@media(max-width:600px){.qlTools button{padding:5px}.qlRow img{width:66px}.qlRow{font-size:12px}.qlButton.qlThumb{height:24px;width:25px}.qlBar button{font-size:11px}}
+@media(max-width:600px){
+ #sm_nav a.qlNav{display:none}
+ .n_head .pr_hd_wrapper #hd_vidlii{max-width:26%;height:auto}
+ .bvUser a.qlNav{display:none}
+ #bvExtras{line-height:0}
+ .qlMobile{display:block;margin:4px 0 6px;font:12px Arial;text-align:right}
+ .qlRow small{overflow:hidden}
+}
+@media(min-width:601px){.qlMobile{display:none}}
+#pairQR img{max-width:94%;height:auto;margin:8px auto}
+.loginR .authform input[name=pair]{width:158px;padding:4px}
+.qlHead button[aria-expanded]{background:none;color:inherit;border:none;margin:0 4px;font-size:16px}
+#watch-passive-QL-body.qlRows{max-height:307px}
+.bitview #vm-video-actions-inner{padding:10px;background:#fafafa;border-top:1px solid #ccc}
+.dark .bitview #vm-video-actions-inner{background:#1d2939}
+.bitview #vm-layout-right .qlRow{min-height:68px;padding-top:10px;padding-bottom:10px;line-height:1.2}
+.bitview #vm-layout-right .qlRow img{width:94px;margin:0 10px}
+.bitview #vm-layout-right .qlRow small{margin-top:6px;font-size:11px}

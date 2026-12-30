@@ -28,25 +28,44 @@ if($path==='/'||$path==='/index.php'){
  }else require $site.'/console.php';
  exit;
 }
-if(in_array($path,['/flash.php','/console.php','/testlii.php'],true)){
+if(in_array($path,['/xl.php','/legacy.php','/flash.php','/console.php','/testlii.php'],true)){
  require $site.$path;
  exit;
 }
 if($_SERVER['REQUEST_METHOD']==='POST')stopLan(405);
-if(preg_match('~^/(?:img/[A-Za-z0-9_-]+\.(?:png|gif|svg)|covers/BV[A-Za-z0-9]{10}\.jpg|css/[a-z]+\.css|js/(?:qrcode|phone|site)\.js|Console8\.swf|vlPlayer/skins/2009HD/img/play\.png)$~D',$path)&&is_file($site.$path)){
+if(preg_match('~^/(?:img/[A-Za-z0-9_-]+\.(?:png|gif|svg)|covers/BV[A-Za-z0-9]{10}\.jpg|css/[a-z]+\.css|js/(?:qrcode|phone|site|xl|basic)\.js|Console8\.swf|vlPlayer/skins/2009HD/img/play\.png)$~D',$path)&&is_file($site.$path)){
  $types=['swf'=>'application/x-shockwave-flash','css'=>'text/css','png'=>'image/png','jpg'=>'image/jpeg','gif'=>'image/gif','svg'=>'image/svg+xml','js'=>'text/javascript'];
  header('Content-Type: '.$types[pathinfo($path,PATHINFO_EXTENSION)]);
  header('X-Content-Type-Options: nosniff');
  readfile($site.$path);exit;
 }
-if(!preg_match('~^/(?:vlPlayer/)?media/(BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,17})-([1-9][0-9]{0,3})\.flv$~D',$path,$matches))stopLan(404);
-if(($_COOKIE['blflash']??'')!=='1')stopLan();
+// Serve only a prepared local MP4 with a validated public video identifier.
+if(preg_match('~^/media/((?:BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,17})-[1-9][0-9]{0,3}\.mp4)$~D',$path,$match)){
+ $input=__DIR__.'/input/'.$match[1];
+ if(!is_file($input)||is_link($input)||filesize($input)>134217728)stopLan(404);
+ $length=filesize($input);$first=0;$last=$length-1;
+ if(isset($_SERVER['HTTP_RANGE'])){
+  if(!preg_match('/^bytes=(\d{1,10})-(\d{0,10})$/D',$_SERVER['HTTP_RANGE'],$m))stopLan(416);
+  $first=(int)$m[1];if($m[2]!=='')$last=min($last,(int)$m[2]);
+  if($first>$last)stopLan(416);
+  http_response_code(206);header("Content-Range: bytes $first-$last/$length");
+ }
+ header('Content-Type: video/mp4');header('Accept-Ranges: bytes');header('X-Content-Type-Options: nosniff');
+ header('Content-Length: '.($last-$first+1));
+ if($_SERVER['REQUEST_METHOD']!=='HEAD'){
+  $file=fopen($input,'rb');fseek($file,$first);stream_copy_to_stream($file,fopen('php://output','wb'),$last-$first+1);fclose($file);
+ }
+ exit;
+}
+if(!preg_match('~^/(?:vlPlayer/)?media/(BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,17})-([1-9][0-9]{0,3})\.(flv|webm)$~D',$path,$matches))stopLan(404);
+$webm=$matches[3]==='webm';
+if(!$webm&&($_COOKIE['blflash']??'')!=='1')stopLan();
 define('BL',1);
 require $site.'/app/security.php';
 require $site.'/app/base.php';
 $id=$matches[1];$part=(int)$matches[2];
-header('Content-Type: video/x-flv');
-$file=$site.'/media/'.$id.'-'.$part.'.flv';
+header($webm?'Content-Type: video/webm':'Content-Type: video/x-flv');
+$file=$site.'/media/'.$id.'-'.$part.'.'.$matches[3];
 if(is_file($file)&&!is_link($file)){
  header('Content-Length: '.filesize($file));readfile($file);exit;
 }
@@ -82,13 +101,17 @@ set_time_limit(0);
 $command=['ffmpeg','-nostdin','-v','error','-threads','2','-protocol_whitelist','file','-f','mov','-enable_drefs','0','-use_absolute_path','0','-i',$input,
  '-map','0:v:0','-map','0:a:0?','-map_metadata','-1','-sn','-dn','-t','3600',
  '-vf','fps=15,scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:(ow-iw)/2:(oh-ih)/2',
- '-pix_fmt','yuv420p','-c:v','flv','-b:v','340k','-g','30','-threads','2',
- '-c:a','libmp3lame','-ar','22050','-ac','1','-b:a','48k','-flvflags','no_duration_filesize','-f','flv','pipe:1'];
+ '-pix_fmt','yuv420p'];
+$command=array_merge($command,$webm?
+ ['-c:v','libvpx','-deadline','realtime','-cpu-used','6','-b:v','300k','-g','30','-threads','2',
+ '-c:a','libvorbis','-ar','22050','-ac','1','-b:a','40k','-f','webm','-live','1','pipe:1']:
+ ['-c:v','flv','-b:v','340k','-g','30','-threads','2',
+ '-c:a','libmp3lame','-ar','22050','-ac','1','-b:a','48k','-flvflags','no_duration_filesize','-f','flv','pipe:1']);
 $proc=proc_open($command,[0=>$tmp,1=>['pipe','w'],2=>['file',PHP_OS_FAMILY==='Windows'?'NUL':'/dev/null','w']],$pipes,null,null,['bypass_shell'=>true]);
 if(!is_resource($proc))stopLan(503);
 try{
  $lead=fread($pipes[1],3);
- if($lead!=='FLV')stopLan(502);
+ if($lead!==($webm?"\x1A\x45\xDF":'FLV'))stopLan(502);
  echo $lead;
  while(!feof($pipes[1])&&!connection_aborted()){
   $buf=fread($pipes[1],32768);

@@ -39,7 +39,7 @@ if($id!==''){
 <html><head><title>BiliLite - PS3 / Wii</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=640">
-<link rel="stylesheet" href="css/console.css?v=32"></head>
+<link rel="stylesheet" href="css/console.css?v=33"><link rel="stylesheet" href="css/basic.css"></head>
 <body class="<?=$bitview?'tvBit':'tvClassic'?>"><div id="tv">
 <div class="head"><a href="console.php"><img src="<?=$brandImage?>" alt="BiliLite" width="130" height="44"></a>
 <a class="tab" href="console.php">Videos</a>
@@ -49,7 +49,8 @@ if($id!==''){
 <?php if($v):?>
 <h1><?=e(nameOf($v))?></h1>
 <?php if($bitview):?><div class="tvByline"><?=e($v['author'])?> &middot; <?=num($v['views'])?> views</div><?php endif ?>
-<?php if(arg('play')==='1'):?>
+<?php if(arg('compat')==='1'||(oldChrome()&&arg('play')!=='1'&&!flashEnabled())):require __DIR__.'/BasicPlayer.php';?>
+<?php elseif(arg('play')==='1'):?>
 <?php if(!empty($stream)):?>
 <p><a class="btn" href="<?=e($stream)?>">Open MP4</a> Use your device's video player.</p>
 <?php else:?><p>A public MP4 is unavailable. Try the phone link.</p><?php endif ?>
@@ -63,6 +64,7 @@ if($id!==''){
 <div class="clear"></div>
 <?php $args=['v'=>$id,'p'=>$part]; ?>
 <div class="bar">
+<a href="console.php<?=linkto($args+['compat'=>1])?>">Basic player</a>
 <a href="console.php<?=linkto($args+['play'=>1])?>">Try MP4</a>
 <a href="console.php<?=linkto($args+['qr'=>1])?>#phone">Phone QR</a>
 <a href="console.php<?=linkto($args+['dm'=>1])?>#notes">Danmu</a>
@@ -91,6 +93,6 @@ if($id!==''){
 Page <?=$page?> &middot; <?=$live?'Live':'Catalog'?>
 <?php if($next&&$page<100):?><a href="console.php<?=linkto(['q'=>$q,'page'=>$page+1])?>">Next</a><?php endif ?>
 </div><?php endif ?>
-<p class="foot">Player: <?=flashEnabled()?'Flash 8':'Standard'?> &middot; <a href="testlii.php">TestLii settings</a>
+<p class="foot">Player: <?=arg('compat')==='1'?'Basic':(flashEnabled()?'Flash 8':'Standard')?> &middot; <a href="testlii.php">TestLii settings</a>
 <?php if(!defined('BL_LAN')):?><a href="index.php?layout=standard">Main site</a><?php endif ?></p>
 </div></body></html>

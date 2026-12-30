@@ -20,7 +20,7 @@ $forms=$playerOnly?"'none'":"'self' https://account.bilibili.com";
 header('Referrer-Policy: no-referrer');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
 $nested=$playerOnly?'':"'self' ";
-header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.hdslb.com; media-src https://*.bilivideo.com https://*.bilivideo.cn https://upos-hz-mirrorakam.akamaized.net; frame-src {$nested}https://player.bilibili.com; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors $ancestors; form-action $forms");
+header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.hdslb.com; media-src 'self' https://*.bilivideo.com https://*.bilivideo.cn https://upos-hz-mirrorakam.akamaized.net; frame-src {$nested}https://player.bilibili.com; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors $ancestors; form-action $forms");
 if($flashOnly)header("Content-Security-Policy: default-src 'none'; object-src 'self'; style-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
 header('Cache-Control: private, no-store');
 function secureRequest(){

@@ -5,6 +5,7 @@ $payload=http_build_query(['url'=>$src,'title'=>nameOf($v)],'','&',PHP_QUERY_RFC
 ?>
 <div class="share" id="share">
 <div class="shareLink"><button data-copy="videoURL"><?=tr('Copy link','复制链接')?></button><input readonly id="videoURL" value="<?=e($src)?>" aria-label="<?=tr('Video URL','视频链接')?>"></div>
+<div class="shareLink"><button type="button" data-copy="blVideoURL"><?=sharePagesReady()&&isset($byid[$v['id']])&&$part===1?tr('Copy preview link','复制预览链接'):tr('Copy BiliLite link','复制 BiliLite 链接')?></button> <input readonly id="blVideoURL" value="<?=e(shareLink($v['id'],$part))?>" aria-label="BiliLite link"></div>
 <div class="shareSites">
 <a class="qq" href="https://connect.qq.com/widget/shareqq/index.html?<?=e($payload)?>" target="_blank" rel="noopener noreferrer"><i></i>QQ</a>
 <button type="button" id="wechat" aria-expanded="false" aria-controls="wxPanel"><i></i><?=tr('WeChat','微信')?></button>

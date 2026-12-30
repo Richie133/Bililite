@@ -120,3 +120,5 @@
 .layoutChoice .expToggle{font-size:15px}
 .experiments p[role=status]{background:#ebf7e1;color:#205818;padding:7px 10px;border:1px solid #b8d7a0}
 .dark .experiments p[role=status]{background:#153832;color:#ceffcc;border-color:#467457}
+
+.xlPreview{display:inline-block;padding:7px;background:#0d233b;border-radius:5px;line-height:0}.xlPreview img{border:0}

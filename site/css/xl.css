@@ -1,0 +1,53 @@
+/* Adapted from ftde0/yt2009 xl-base, xl-default and xl-button (Apache 2.0).
+   Local controls, BiliLite colors, keyboard focus and small-screen layout. */
+html,body{margin:0;width:100%;height:100%;background:#081628;color:white;font:20px Arial,sans-serif;font-size:2.05vw}
+body{background:radial-gradient(ellipse at 60% 35%,#103651,#0a1a30 58%,#050d19)}
+a{color:white;text-decoration:none}img{border:0}h1,form{margin:0}
+.xl-view-site-browse_site{position:absolute;z-index:20;width:90%;height:90%;top:5%;left:5%}
+.xl-view-default-logo{position:absolute;height:10.3%;left:0;top:2%;width:22%}
+.xl-view-default-logo img{width:100%;max-height:100%;object-fit:contain}
+.xl-view-default-browse-buttons{position:absolute;top:16%;width:24%;height:80%;right:76%}
+.xl-view-menuitem{display:block;width:91.666666%;height:9.5%;text-align:left;position:relative;float:left;clear:both;margin-bottom:3%;box-sizing:border-box;padding:4% 2% 0 6%;border:1px solid #315373;border-radius:5px;background:#143451;background:linear-gradient(#20456a,#122d49);font-size:85%;white-space:nowrap}
+.xl-view-menuitem.active{background:#b73368;background:linear-gradient(#f36193,#c93971);border-color:#fe95b6;font-weight:bold;text-shadow:0 1px #ac2850}
+.xl-view-menuitem.special{margin-top:5%}
+.xl-view-default-video-container{position:absolute;left:24%;top:1%;width:74%;height:95%;z-index:99}
+.xl-view-default-title{font-size:121%;line-height:1.55;width:54%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xlSearch{float:right;text-align:right;width:45%;white-space:nowrap}
+.xlSearch input,.xlSearch button{font:80% Arial;height:1.9em;vertical-align:middle;padding:0 3%;border:1px solid #398cbb;box-sizing:border-box}
+.xlSearch input{width:67%;border-radius:5px 0 0 5px;background:#051527;color:white}
+.xlSearch button{width:32%;border-radius:0 5px 5px 0;color:white;background:#007ca7;cursor:pointer}
+.xl-view-default-videos,.xlStage{position:absolute;border:3px solid #245679;top:8%;background:#040c17;height:92%;width:100%;z-index:99;box-sizing:border-box;border-radius:6px}
+.xl-view-default-videolist{position:absolute;display:block;width:97.5%;height:16%;border:2px solid #182e46;background:#101f34;box-sizing:border-box;border-radius:4px;overflow:hidden;left:1.25%}
+.index-1{top:5.5%}.index-2{top:23.5%}.index-3{top:41.5%}.index-4{top:59.5%}.index-5{top:77.5%}
+.xl-view-default-videolist img{position:absolute;left:0;top:0;height:100%;width:18%;object-fit:cover}
+.xl-view-browsethumb-title,.xl-view-default-videolist small{display:block;position:absolute;left:20%;top:14%;width:78%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:88%;font-weight:bold}
+.xl-view-default-videolist small{top:58%;font-size:70%;color:#9bd8ed;font-weight:normal;width:60%}
+.xl-view-default-videolist b{position:absolute;right:2%;top:58%;font-size:70%;color:#ffacc7}
+.paddle{display:block;text-align:center;position:absolute;width:100%;line-height:1.6;font-size:65%;color:#a1eaff;background:#173958}
+.down{bottom:0}.up{top:0}
+.xlFoot{position:absolute;bottom:-1%;left:24%;width:74%;color:#86b5ce;font-size:65%}
+.xlFoot span{float:right;max-width:45%;overflow:hidden;white-space:nowrap}
+.xlStage{height:79%;text-align:center;background:#000}
+.xlStage iframe,.xlStage video,.xlStage img,.xlPlay{width:100%;height:100%;display:block;border:0;object-fit:contain}
+.xlPlay strong,.fail{position:absolute;top:41%;left:37%;width:26%;line-height:2.5;border-radius:6px;background:#d73f76}
+.xlControls{position:absolute;top:89%;width:100%;text-align:center}
+.xlControls a{display:inline-block;background:#164162;padding:1% 2%;font-size:77%;border-radius:5px}
+.xlHint{position:absolute;top:84%;font-size:60%;z-index:100;background:#000}
+a:focus,a:hover,button:focus,input:focus,.xl-view-menuitem:focus,.xl-view-menuitem:hover{outline:3px solid #39dbff;background-color:#0e4769;border-color:#49dfff;z-index:100}
+.xlPlay:focus strong{background:#f45992}
+@media(max-aspect-ratio:6/5){
+ html,body{font-size:2.65vw}.xl-view-site-browse_site{width:96%;left:2%;top:3%;height:94%}
+ .xl-view-menuitem{font-size:72%;padding:8% 1% 0 3%;height:8%}
+ .xl-view-browsethumb-title{font-size:95%;white-space:normal;line-height:1.1;max-height:46%;top:7%}
+ .xl-view-default-videolist small,.xl-view-default-videolist b{top:70%}
+ .xl-view-default-videolist img{object-fit:contain}
+}
+@media(max-width:550px) and (orientation:portrait){
+ html,body{font-size:16px}.xl-view-default-logo{width:35%;height:8%;top:0}
+ .xl-view-default-browse-buttons{left:0;top:9%;height:14%;width:100%}
+ .xl-view-menuitem,.xl-view-menuitem.special{float:left;clear:none;text-align:center;font-size:11px;margin:0 1% 3px 0;padding:9px 0 0;width:24%;height:36px}
+ .xl-view-default-video-container{top:24%;height:72%;left:0;width:100%}
+ .xl-view-default-title{font-size:16px}.xlFoot{width:100%;left:0}.xlSearch button{font-size:11px}
+ .xl-view-default-videolist small,.xl-view-default-videolist b{font-size:10px}.xl-view-browsethumb-title{font-size:13px}
+ .xlControls a{font-size:12px}
+}

@@ -64,5 +64,7 @@ function authorizeProfile($cfg,$code){
 }
 function authForm($action,$text){
  global $formKey;
- echo '<form action="auth.php" method="post" class="authform"><input type="hidden" name="csrf" value="'.e($formKey).'"><button class="search_button" name="action" value="'.e($action).'">'.e($text).'</button></form>';
+ $attr=$action==='desktop'?' id="desktopAuth" target="_blank" rel="noopener"':'';
+ if($action==='mobile'&&arg('phone')==='1')$action='phone';
+ echo '<form'.$attr.' action="auth.php" method="post" class="authform"><input type="hidden" name="csrf" value="'.e($formKey).'"><button class="search_button" name="action" value="'.e($action).'">'.e($text).'</button></form>';
 }

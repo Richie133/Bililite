@@ -38,3 +38,13 @@ The router accepts private IPv4 clients and a matching Host. Use a firewall to l
 The compiled `site/Console8.swf` ships in the project. To rebuild it, install MTASC 1.14 with its Flash 8 libraries, ImageMagick and Python 3. Run `python3 console/build.py`. MTASC can be set to a compiler wrapper path. The build reuses the MidLii play art and toolbar sprites.
 
 Play, pause and mute were checked in a Flash emulator with a local test clip. Layout and navigation were checked with console user agents and site JavaScript disabled. Physical PS3 and Wii hardware was unavailable.
+
+## BiliLite XL and Chrome 6
+
+Open **TestLii → Switch to BiliLite XL** or preview `xl.php`. Use the arrows, Enter, and the page buttons. **TestLii → Turn off BiliLite XL** restores the previous site layout. Switch player separately in TestLii. XL plays prepared MP4 or WebM files, public MP4 streams and eligible Flash 8 FLV videos. The official iframe fallback needs a newer browser.
+
+For older Chrome, choose **Basic player** below the video or open `console.php?v=BV1wFZ8YBEt4&compat=1` on the companion. FFmpeg needs libvpx and libvorbis for WebM. It converts a permitted local MP4 in `console/input/` or an available public stream to 320 × 180 VP8 and Vorbis on the PC. The companion serves one viewer at a time. Seeking in converted streams can be limited. A local file for a single part would be named `BV1wFZ8YBEt4-1.mp4`. Files in this directory are available to clients on the trusted network by video ID. Do not place private material there.
+
+The public basic player tries a prepared same-origin WebM or MP4 and then a permitted public MP4. There is no server transcoding on InfinityFree. Modern TLS, blocked CDNs and codecs can still prevent playback. `legacy.php` offers simple HTML navigation and external player links for older browsers that can reach the host. Try the private companion when TLS or the hosting challenge prevents access. Keep obsolete browsers isolated from untrusted sites.
+
+For the Chrome 6 report, the HTML fallback and the public video's ID were checked in Chromium with a Chrome 6 user agent. A separate local video played via FFmpeg WebM in Chromium 64. The original Chrome 6 build and live playback of that specific title remain unverified.

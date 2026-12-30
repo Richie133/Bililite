@@ -14,9 +14,11 @@ if(!vid($id)||!$part||array_diff(array_keys($_GET),['v','p','i']))rejectRequest(
 $view='embed';$low=true;$plain=false;$cn=false;
 // Never contact the upstream video API on an iframe impression.
 $v=$byid[$id]??['id'=>$id,'pic'=>'','duration'=>0,'cid'=>''];
+require __DIR__.'/app/previews.php';
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BiliLite player</title>
+<?php if(isset($byid[$id]))pageCard($v,$part);?>
 <link rel="stylesheet" href="css/playback.css?v=31"></head>
 <body id="embedPlayer" class="low">
 <?php player($v,'embedded',$part); ?>
