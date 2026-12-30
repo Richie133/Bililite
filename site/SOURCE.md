@@ -121,7 +121,7 @@ The shared experiments adapt features from [ftde0/yt2009](https://github.com/ftd
 
 The 2010 toolbar, expander, byline, related videos and homepage grid/list switch adapt the supplied BitView watch and homepage modules. Local sprite sheets watch2010.png, master2010.png and home2010.png come from master_watch5-vfl155666, master-vflHTXKF3 and iyt-vfl105649 respectively. Thanks to [AaBb2323](https://github.com/AaBb2323) for the BitView source. The 2010 thumbs map the source rating threshold to BiliLite's private browser ratings. Public Bilibili statistics remain separate.
 
-## Niconico references for BiliLite 3.6
+## Niconico references for BiliLite 3.7
 
 The Niconico choices are independent BiliLite implementations. They use VLPlayer and the existing Flash 8 media path. No archived SWF, account client or remote executable is bundled. The following are Wayback capture dates.
 
@@ -129,4 +129,12 @@ The Niconico choices are independent BiliLite implementations. They use VLPlayer
 - [June 19, 2011](https://web.archive.org/web/20110619035812/http://www.nicovideo.jp/swf/player/nicoplayer.swf) · SWF 10, Flex metadata dated June 15.
 - [Zero](https://web.archive.org/web/20221112120229/https://www.nicovideo.jp/swf/player_zero/nicoplayer.swf) · SWF 11, captured November 12, 2022.
 
-Both 2011 loaders refer to external view and controller files, including `nicoplayer_template.swf` and `nicoplayer_view_controller.swf`. I could not recover the matching visual templates. The controls use the [Harajuku and Zero screenshots](https://www.itmedia.co.jp/news/articles/1311/27/news127.html) as references. The shared 2011 transport, June seek readout and player sizing are approximations. The HTML5 composer previews text on the viewer's device. Posting to Niconico is unsupported.
+Both 2011 loaders refer to external resources. The [Harajuku template captured on October 10, 2013](https://web.archive.org/web/20131010150944id_/http://res.nimg.jp/swf/player/nicoplayer_template.swf) supplies the 976 × 504 reference frame, the 674 × 26 transport, and the 288-pixel right pane. Its SHA-256 is `51225bd0375d30e44237b79a6ccca44beed84076d205a22a4112cf0bfcb1e248`. Niconico artwork belongs to its original owners.
+
+The local files in `vlPlayer/skins/nico11` include decoded bitmap symbols. The 50 × 21 cells of `panel.png` follow symbols 541, 543, 545, 588, 590, 592, 548, 550, 552, 568, 564, 572, 576, 628, 641, 555, 560, 595, 599, 580, 584, 663, 520, 522, 500, 502, 504, 606, 608 and 610. The magenta masks render in white. The marquee in `trim.png` uses symbol 702. The Flash build reads the same cells. The original executable and its network services are excluded.
+
+The [Harajuku and Zero screenshots](https://www.itmedia.co.jp/news/articles/1311/27/news127.html) guide the remaining details. Neither the original March and June templates nor the complete Zero UI could be verified. The two classic styles share the recovered layout, with a lighter played segment and an HTML5 hover timestamp in June. Zero's title, controls and playlist are reconstructed. The data, language, local preview, phone layout, and bounded comment pages are BiliLite adaptations. Flash 8 uses a reduced 640 × 400 transport. On the standard desktop page the surrounding HTML supplies the timeline. The console and XL views keep the compact player.
+
+## Trending
+
+The public [Bilibili popular list](https://api.bilibili.com/x/web-interface/popular?pn=1&ps=20) supplies the first 20 entries. The fallback in `app/popular.json` stores selected metadata, short English labels and BiliLite category mappings from December 30, 2026. Its 320 × 180 covers are supplied by Bilibili and the respective creators. This package contains no video streams.

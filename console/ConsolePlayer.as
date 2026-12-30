@@ -12,8 +12,7 @@ class ConsolePlayer {
  static var june:Boolean;
  static var hideNotes:Boolean;
  static var scrolling:Boolean;
- static var dmText:TextField;
- static var readout:TextField;
+ static var focusVideo:Boolean;
  static var knob:MovieClip;
  static var buffer:MovieClip;
  static var volumeBar:MovieClip;
@@ -42,21 +41,19 @@ class ConsolePlayer {
  static function icon(mc:MovieClip,name:String){
   if(nico){
    mc.clear();
+   if(name!="start"&&(!zero||mc!=playBtn)){
+    glyph(mc,name);return;
+   }
    if(name=="start"){
     box(mc,16,9,80,56,0x111111,80);
     box(mc,17,10,78,1,0xffffff,85);
     mc.beginFill(0xffffff);mc.moveTo(48,22);mc.lineTo(70,37);mc.lineTo(48,52);mc.endFill();
    }else{
-    box(mc,0,0,32,27,zero&&mc==playBtn?0xAA510D:0x222222,80);
+    box(mc,0,0,32,21,0xAA510D,95);
     if(name=="play"){
-     mc.beginFill(0xffffff);mc.moveTo(10,6);mc.lineTo(23,13);mc.lineTo(10,21);mc.endFill();
+     mc.beginFill(0xffffff);mc.moveTo(10,3);mc.lineTo(23,10);mc.lineTo(10,18);mc.endFill();
     }else if(name=="pause"){
-     box(mc,10,6,4,15,0xffffff,100);box(mc,18,6,4,15,0xffffff,100);
-    }else{
-     box(mc,5,10,6,7,0xffffff,100);
-     mc.beginFill(0xffffff);mc.moveTo(9,13);mc.lineTo(17,5);mc.lineTo(17,22);mc.endFill();
-     box(mc,20,10,2,7,0xffffff,100);
-     if(name=="mute")box(mc,4,12,23,3,0xff6600,100);else box(mc,24,7,2,13,0xffffff,100);
+     box(mc,10,3,4,15,0xffffff,100);box(mc,18,3,4,15,0xffffff,100);
     }
    }
    return;
@@ -99,68 +96,137 @@ class ConsolePlayer {
     break;
    }
   }
+  if(ngWord.length>0&&text.toLowerCase().indexOf(ngWord)>=0)text="";
   if(noteText.text!=text)noteText.text=text;
   if(scrolling&&text.length>0){
    noteText._x=320-(620+noteText.textWidth)*age/3.5;
   }
-  if(readout!=undefined&&readout.text!=text)readout.text=text;
   shade._visible=text.length>0;
  }
+ static var ngWord:String;
+ static var repeat:Boolean;
+ static var narrow:Boolean;
+ static var localText:TextField;
+ static var localUntil:Number;
+ static function glyph(mc:MovieClip,name:String){
+  mc.attachBitmap(BitmapData.loadBitmap("nc"+name),1,"auto",false);
+ }
+ static function preview(){
+  if(localText.text.length==0)return;
+  message.text=localText.text;
+  localText.text="";
+  localUntil=getTimer()+4000;
+ }
  static function nicoBar(bar:MovieClip){
-  // The full-size clip stays 640 x 360. Restrict all controls to the last 40 px.
-  for(var k:Number=0;k<40;k++)box(bar,0,k,640,1,0x191919+0x010101*Math.max(0,70-4*k),100);
-  var x:Number=zero?0:61, y:Number=zero?361:372, width:Number=zero?640:270;
-  box(bar,x,y-360,width,6,0xCCCCCC,100);
+  // Reserve space for both rows, preserving the video's original aspect.
+  movie._width=624;movie._height=351;movie._x=8;
+  for(var k:Number=0;k<26;k++)box(bar,0,k-9,640,1,0x101010+0x010101*Math.max(0,75-4*k),100);
+  var x:Number=zero?0:65,y:Number=zero?351:361,width:Number=zero?640:298;
+  box(bar,x,y-360,width,7,zero?0xdddddd:0x777777,100);
   progress=layer("progress",11,x,y);
-  box(progress,0,0,width,6,zero?0x108ECA:(june?0xFFFFFF:0x888888),100);
-  knob=layer("handle",22,x,y-4);
-  box(knob,-3,0,6,14,0,100);box(knob,-2,1,4,12,0xEEEEEE,100);
-  var seek:MovieClip=layer("timeline",23,x,y-4);
-  box(seek,0,0,width,14,0,0);
+  box(progress,0,0,width,7,zero?0x108ECA:(june?0xFFFFFF:0xCCCCCC),100);
+  knob=layer("handle",22,x,zero?351:354);
+  if(zero)box(knob,0,0,6,7,0xAAAAAA,100);else glyph(knob,"handle");
+  var seek:MovieClip=layer("timeline",23,x,zero?351:354);
+  box(seek,0,0,width,zero?7:21,0,0);
   seek.onRelease=function(){
-   if(ConsolePlayer.started&&ConsolePlayer.length>0)ConsolePlayer.stream.seek(ConsolePlayer.length*this._xmouse/(ConsolePlayer.zero?640:270));
+   if(ConsolePlayer.started&&ConsolePlayer.length>0)ConsolePlayer.stream.seek(ConsolePlayer.length*this._xmouse/(ConsolePlayer.zero?640:298));
   };
-  var line:Number=zero?370:360;
-  playBtn=layer("transport",15,0,line);
-  var back:MovieClip=layer("restart",17,33,line);
-  box(back,0,0,22,27,0x222222,90);box(back,4,8,2,11,0xFFFFFF,100);
-  back.beginFill(0xffffff);back.moveTo(6,13);back.lineTo(17,7);back.lineTo(17,20);back.endFill();
+  var line:Number=zero?358:354;
+  playBtn=layer("transport",15,zero?0:3,line);
+  var back:MovieClip=layer("restart",17,36,line);
+  glyph(back,"back");
   back.onRelease=function(){if(ConsolePlayer.started)ConsolePlayer.stream.seek(0);else ConsolePlayer.toggle();};
-  clock=label("counter",13,zero?57:335,line+4,112,12);
-  muteBtn=layer("muteControl",16,449,line);icon(muteBtn,"volume");
-  box(bar,485,line-348,67,5,0x888888,100);
-  volumeBar=layer("volumeLevel",24,485,line+12);box(volumeBar,0,0,67,5,zero?0x148AD0:0xeeeeee,100);
-  var adjust:MovieClip=layer("volumeSelect",25,485,line);
-  box(adjust,0,0,67,26,0,0);
+  if(zero){
+   var skip:MovieClip=layer("skip",28,63,line);
+   glyph(skip,"skip");
+   skip.onRelease=function(){if(ConsolePlayer.started)ConsolePlayer.stream.seek(ConsolePlayer.stream.time+10);};
+  }
+  clock=label("counter",13,zero?93:364,line+1,82,11);
+  var vx:Number=zero?337:472;
+  muteBtn=layer("muteControl",16,vx-22,line+2);icon(muteBtn,"volume");
+  box(bar,vx,line-353,43,6,0x777777,100);
+  volumeBar=layer("volumeLevel",24,vx,line+7);box(volumeBar,0,0,43,6,zero?0x148AD0:0xeeeeee,100);
+  var adjust:MovieClip=layer("volumeSelect",25,vx,line);
+  box(adjust,0,0,43,21,0,0);
   adjust.onRelease=function(){
-   ConsolePlayer.output.setVolume(Math.round(100*this._xmouse/67));
+   ConsolePlayer.output.setVolume(Math.round(100*this._xmouse/43));
    ConsolePlayer.icon(ConsolePlayer.muteBtn,ConsolePlayer.output.getVolume()>0?"volume":"mute");ConsolePlayer.refresh();
   };
+  var dm:MovieClip=layer("dmToggle",27,zero?453:523,line);
+  box(dm,0,0,21,21,0,0);
+  glyph(dm,noteText==undefined?"off":"on");
+  dm.onRelease=function(){
+   if(ConsolePlayer.noteText==undefined){
+    ConsolePlayer.message.text="Enable danmu beside or below the player.";
+    ConsolePlayer.localUntil=getTimer()+4000;return;
+   }
+   ConsolePlayer.hideNotes=!ConsolePlayer.hideNotes;
+   ConsolePlayer.glyph(this,ConsolePlayer.hideNotes?"off":"on");
+   ConsolePlayer.refresh();
+  };
+  repeat=false;narrow=false;focusVideo=false;ngWord="";
+  var loop:MovieClip=layer("repeatVideo",29,zero?405:564,line);
+  box(loop,0,0,21,21,0,0);glyph(loop,"repeat");
+  loop.onRelease=function(){
+   ConsolePlayer.repeat=!ConsolePlayer.repeat;
+   ConsolePlayer.glyph(this,ConsolePlayer.repeat?"repeating":"repeat");
+  };
+  var aspect:MovieClip=layer("aspect",31,zero?507:590,line);
+  box(aspect,0,0,21,21,0,0);glyph(aspect,"four");
+  aspect.onRelease=function(){
+   ConsolePlayer.narrow=!ConsolePlayer.narrow;
+   ConsolePlayer.focusVideo=false;ConsolePlayer.movie._height=351;
+   ConsolePlayer.glyph(_root.bigger,"full");
+   ConsolePlayer.movie._width=ConsolePlayer.narrow?468:624;
+   ConsolePlayer.movie._x=ConsolePlayer.narrow?86:8;
+   ConsolePlayer.glyph(this,ConsolePlayer.narrow?"wide":"four");
+  };
+  var bigger:MovieClip=layer("bigger",32,zero?580:616,line);
+  box(bigger,0,0,21,21,0,0);glyph(bigger,"full");
+  bigger.onRelease=function(){
+   // Native fullscreen requires a newer player. Offer a larger picture in Flash 8.
+   ConsolePlayer.focusVideo=!ConsolePlayer.focusVideo;
+   ConsolePlayer.movie._height=ConsolePlayer.focusVideo?360:351;
+   ConsolePlayer.movie._width=ConsolePlayer.focusVideo?640:(ConsolePlayer.narrow?468:624);
+   ConsolePlayer.movie._x=ConsolePlayer.focusVideo?0:(ConsolePlayer.narrow?86:8);
+   ConsolePlayer.glyph(this,ConsolePlayer.focusVideo?"exit":"full");
+  };
   if(!zero){
-   box(bar,3,27,634,13,0xf3f3f3,100);
-   readout=label("lastComment",30,3,385,634,10);readout.textColor=0x242424;
-  }
-  if(noteText!=undefined){
-   dmText=label("dmText",26,560,line+3,77,12);dmText.text="DM ON";
-   var dm:MovieClip=layer("dmToggle",27,560,line);
-   box(dm,0,0,77,25,0xFF8800,22);
-   dm.onRelease=function(){
-    ConsolePlayer.hideNotes=!ConsolePlayer.hideNotes;
-    ConsolePlayer.dmText.text=ConsolePlayer.hideNotes?"DM OFF":"DM ON";
+   var ng:MovieClip=layer("filterButton",36,545,line);
+   glyph(ng,"ng");box(ng,0,0,21,21,0,0);
+   ng.onRelease=function(){
+    ConsolePlayer.ngWord=ConsolePlayer.localText.text.toLowerCase();
+    ConsolePlayer.localText.text="";
+    ConsolePlayer.message.text=ConsolePlayer.ngWord==""?"Filter cleared":"Hidden: "+ConsolePlayer.ngWord;
+    ConsolePlayer.localUntil=getTimer()+3000;
     ConsolePlayer.refresh();
    };
-  }else label("noteHint",26,560,line+3,77,11).text="Danmu ↓";
+  }
+  var bottom:Number=zero?379:377;
+  box(bar,1,bottom-360,638,21,0xffffff,100);
+  localText=label("draftText",33,4,bottom,zero?531:580,12);
+  localText.type="input";localText.selectable=true;localText.maxChars=48;
+  localText.setNewTextFormat(new TextFormat("_sans",12,0x222222,false,null,null,null,null,"left"));
+  localText.textColor=0x111111;localText._height=21;
+  var send:MovieClip=layer("submitPreview",34,zero?535:589,bottom);
+  if(zero){
+   box(send,0,0,105,21,0xe66a0f,100);
+   label("sendLabel",35,535,bottom+1,105,11).text="Preview";
+  }else glyph(send,"submit");
+  send.onRelease=function(){ConsolePlayer.preview();};
   message=label("statusText",14,8,282,624,18);
  }
  static function refresh(){
   if(started&&!paused&&stream.time==0&&getTimer()-waiting>15000)message.text="Still waiting. Try the MP4 or Phone QR link below.";
   var t:Number=started?stream.time:0;
   if(isNaN(t))t=0;
-  clock.text=timecode(t)+" / "+(length>0?timecode(length):"--:--");
+  clock.text=timecode(t)+(nico?"/":" / ")+(length>0?timecode(length):"--:--");
   if(ten||nico)updateNotes(t);
   if(nico){
+   if(localUntil>0&&getTimer()>localUntil){message.text="";localUntil=0;}
    var frac:Number=length>0?Math.min(1,t/length):0;
-   knob._x=zero?640*frac:61+270*frac;
+   knob._x=zero?634*frac:62+298*frac;
    volumeBar._xscale=output.getVolume();
   }else if(ten){
    knob._x=length>0?Math.min(624,624*t/length):0;
@@ -273,7 +339,10 @@ class ConsolePlayer {
   stream.onMetaData=function(meta:Object){if(meta.duration>0)ConsolePlayer.length=meta.duration;};
   stream.onStatus=function(event:Object){
    if(event.code=="NetStream.Play.Start"||event.code=="NetStream.Buffer.Full")ConsolePlayer.message.text="";
-   if(event.code=="NetStream.Play.Stop")ConsolePlayer.idle("Replay");
+   if(event.code=="NetStream.Play.Stop"){
+    ConsolePlayer.idle("Replay");
+    if(ConsolePlayer.nico&&ConsolePlayer.repeat)ConsolePlayer.toggle();
+   }
    if(event.level=="error")ConsolePlayer.idle("Video unavailable. Check your LAN companion or FLV file.");
   };
   idle((ten||nico)?"":bitview?"Press Play":"BiliLite   /   Press Play");refresh();

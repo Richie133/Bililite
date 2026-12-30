@@ -24,11 +24,11 @@ $blocks=[
 <div id="options" class="hidden"></div><div id="modules">
 <?php foreach($blocks as $block):list($key,$heading,$start,$count)=$block;?>
 <div class="module homepage-content-block" id="homepage-content-block-<?=$key?>">
-<div class="homepage-block-heading"><a href="?view=videos<?=$start===8?'&amp;live=1':''?>"><span><?=$heading?></span></a>
+<div class="homepage-block-heading"><?php if($key==='h_recommended'):homeTabs($heading);else:?><a href="?view=videos<?=$start===8?'&amp;live=1':''?>"><span><?=$heading?></span></a><?php endif ?>
 <span class="feedmodule-updown"><a href="#options" data-show="options"><?=tr('Edit','编辑')?></a>
 <button data-move="up" title="Move up">&#9650;</button><button data-move="down" title="Move down">&#9660;</button></span></div>
 <div class="homepage-sub-block-contents">
-<?php foreach(array_slice($homeFeed,$start,$count) as $i=>$entry):
+<?php foreach(($key==='h_recommended'?$pickedRows:array_slice($homeFeed,$start,$count)) as $i=>$entry):
  if($start===8)bvEntry($entry,$i===0?'super-large-video':'normal-size-video');
  elseif($start===16){?><div class="most-popular-block"><div class="mp-title"><a href="?view=videos&amp;c=<?=(int)$entry['cat']?>"><?=e($categories[$entry['cat']]??'Videos')?></a></div><?php bvEntry($entry,'normal-size-video');?></div><?php }
  else bvEntry($entry,'homepage-sponsored-video');

@@ -40,7 +40,7 @@ w.blLearn=function(){
 function terms(s){
  return (String(s).toLowerCase().match(/[a-z0-9]{3,}|[\u3400-\u9fff]/g)||[]).filter(function(t){return !/^(the|and|for|from|what|how|you|your|are|with|为什么|的|了)$/.test(t);}).slice(0,18);
 }
-function rank(a){
+function rank(a,fresh){
  var seen={},scores={},pool={},words={},cats={},authors={},order=[];
  function candidate(v){
   if(!idOK(v)||seen[v.id]||pool[v.id])return;
@@ -52,6 +52,10 @@ function rank(a){
   if(x.category)cats['c'+x.category]=(cats['c'+x.category]||0)+6*weight;
   if(x.mid)authors['u'+x.mid]=(authors['u'+x.mid]||0)+12*weight;
   terms(x.title).forEach(function(t){words['w'+t]=(words['w'+t]||0)+weight*3;});
+ });
+ fresh.forEach(function(v,i){
+  candidate(v);
+  if(!seen[v.id])scores[v.id]+=2+(fresh.length-i)/fresh.length;
  });
  items.forEach(candidate);
  // Related videos were already displayed on the watch page. No history is sent to the server.
@@ -75,7 +79,8 @@ function draw(parent,v){
  if(!config.plain&&validImage(v.pic)){
   imgWrap=bv?add(add(box,'div','videoIconWrapperOuter'),'div','videoIconWrapperInner'):add(box,'div','th');
   thumb=link(imgWrap,'',null,url);thumb.setAttribute('aria-label',v.title);
-  var image=add(thumb,'img',bv?'':'vid_th');image.alt='';image.src=v.pic;
+  var image=add(thumb,'img',bv?'':'vid_th');image.alt='';
+  image.setAttribute('loading','lazy');image.src=v.pic;
   if(v.duration)add(thumb,'span',bv?'video-time':'th_t',v.duration);
  }else imgWrap=add(box,'span','qlInline');
  imgWrap.setAttribute('data-queue',JSON.stringify(v));
@@ -92,22 +97,71 @@ function draw(parent,v){
  }
 }
 function recommend(){
- var target=d.querySelector('#recommended .v_v_bx, #homepage-content-block-h_recommended .homepage-sub-block-contents'),a=history();
- if(!target||!a.length||opt.homeOrder!=='local')return;
- var ranked=rank(a),offset=0,bar=d.createElement('div');
- bar.className='because';target.parentNode.insertBefore(bar,target);
- var change=add(bar,'button','',zh?'换一批':'More picks');
+ var target=d.querySelector('#recommended .v_v_bx, #homepage-content-block-h_recommended .homepage-sub-block-contents');
+ var picks=by('picksTab'),trends=by('trendsTab');
+ if(!target||!picks||!trends)return;
+ var trending=trends.getAttribute('aria-pressed')==='true',local=opt.homeOrder==='local';
+ var recent=history(),fresh=config.popular||[],live=false,requested=false,offset=0,rows=[];
+ var bar=d.createElement('div');
+ bar.className='pickTools';bar.setAttribute('aria-live','polite');
+ target.parentNode.insertBefore(bar,target);
+ function choices(){
+  if(trending)return fresh;
+  if(!local)return config.picks;
+  if(recent.length)return rank(recent,fresh);
+  var cats={},first=[],rest=[];
+  fresh.forEach(function(v){
+   var k='c'+v.category;
+   (cats[k]?rest:first).push(v);cats[k]=true;
+  });
+  return first.concat(rest,items.filter(function(v){return !fresh.some(function(x){return x.id===v.id;});}));
+ }
  function show(){
+  picks.setAttribute('aria-pressed',trending?'false':'true');
+  trends.setAttribute('aria-pressed',trending?'true':'false');
+  rows=choices();if(offset>=rows.length)offset=0;
+  bar.textContent='';
+  bar.className=(!trending&&local&&recent.length)?'pickTools because':'pickTools';
+  if(rows.length>8){
+   var more=add(bar,'button','',trending?(zh?'更多热门':'More trending'):(zh?'换一批':'More picks'));
+   more.type='button';more.onclick=function(){offset+=8;show();};
+  }
+  if(trending){
+   add(bar,'span','',live?(zh?'哔哩哔哩热门':'Popular on Bilibili'):(zh?'已保存的热门视频':'Saved popular videos'));
+  }else if(local&&recent.length){
+   link(bar,'',zh?'根据观看记录推荐':'Based on your watch history','?view=library&tab=history');
+  }else if(local)add(bar,'span','',zh?'近期热门视频':'Popular new uploads');
+  if(!rows.length)add(bar,'span','',zh?' 暂无匹配的视频。':' No matching videos.');
   target.textContent='';
-  ranked.slice(offset,offset+8).forEach(function(v){draw(target,v);});
+  rows.slice(offset,offset+8).forEach(function(v){draw(target,v);});
   if(config.bv)add(target,'div','cl');
   if(w.blQueueBind)w.blQueueBind(target);
  }
- change.onclick=function(){offset=offset+8>=ranked.length?0:offset+8;show();};
- if(ranked.length<=8)change.style.display='none';
- link(bar,'',zh?'根据观看记录推荐':'Based on your watch history','?view=library&tab=history');
- if(!ranked.length)add(bar,'span','',' · '+(zh?'没有未看过的视频':'No unwatched picks yet.'));
- show();
+ function update(){
+  if(requested||!w.blLookup)return;
+  requested=true;
+  w.blLookup('kind=popular',function(r){
+   if(!r||!r.available||!Array.isArray(r.items))return;
+   var unique={};
+   fresh=r.items.filter(function(v){
+    if(!idOK(v)||unique[v.id])return false;
+    unique[v.id]=true;return true;
+   }).slice(0,20);
+   live=true;
+   if(!offset&&(trending||local)&&!target.contains(d.activeElement))show();
+  });
+ }
+ function select(flag){
+  return function(e){
+   if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+   e.preventDefault();
+   trending=flag;offset=0;show();
+   if(trending||local)update();
+  };
+ }
+ picks.onclick=select(false);trends.onclick=select(true);
+ if(trending||local)show();
+ if(trending||(local&&!config.low))update();
 }
 if(config.page==='home')recommend();
 function recentLinks(){

@@ -22,14 +22,18 @@ $follow=digits($v['mid'])?'https://space.bilibili.com/'.$v['mid']:$src;
 <button class="yel_btn" data-store="subs" data-item="<?=packed($v)?>"><?=tr('Subscribe','订阅')?></button>
 <span><?=datefmt($v)?></span></div>
 <?php endif ?>
-<div id="vtbl"><div id="vtbl_pl">
 <?php $useFlash=arg('compat')!=='1'&&flashEnabled()&&flashReady($v['id'],$part);
+$nico=$useFlash?nicoSkin($flashSkin):(!$basicWatch&&!$low&&nicoSkin($htmlSkin));
+if($nico)require __DIR__.'/Nico.php';?>
+<div id="vtbl"><div id="vtbl_pl">
+<?php if(!$nico){
 if($useFlash)flashFrame($v['id'],$part);
 elseif($basicWatch)require __DIR__.'/BasicPlayer.php';
 else player($v,'full',$part);
+}
 if($bv10){
  require __DIR__.'/Watch2010.php';
- if(!$basicWatch&&!$useFlash)danmuBar();
+ if(!$nico&&!$basicWatch&&!$useFlash)danmuBar();
 }
 if(!$basicWatch||$useFlash):?><p class="smallprint"><a href="index.php<?=linkto(['view'=>'watch','v'=>$id,'p'=>$part,'compat'=>1])?>"><?=tr('Basic player for older browsers','旧版浏览器基础播放器')?></a></p><?php endif ?><?php
 if(flashEnabled()&&arg('compat')!=='1'):?><p class="smallprint"><?=!$useFlash?tr('No FLV for this part. Using HTML5.','此分集无 FLV，正在使用 HTML5。'):''?> <a href="?view=testlii">TestLii</a></p><?php endif ?>

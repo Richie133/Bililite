@@ -51,7 +51,7 @@ check(!flashEnabled()&&!flashReady('unknown',1),'Flash starts off and requires e
 $swf=file_get_contents(__DIR__.'/../site/Console8.swf');
 check(substr($swf,0,4)==="CWS\x08"&&strlen(gzuncompress(substr($swf,8)))+8===unpack('V',substr($swf,4,4))[1],'compiled Flash 8 file header and length');
 $movie=gzuncompress(substr($swf,8));
-foreach(['bv10','tenstart','tenplay','tenpause','tenmute','tenvolume','tenknob','bv09','bvlogo','bvstart','bvplay','bvpause','bvvolume','bvmute','start','play','pause'] as $asset){
+foreach(['ncplay','ncpause','ncon','ncoff','ncng','ncsubmit','ncvolume','ncback','ncwide','ncrepeat','nchandle','bv10','tenstart','tenplay','tenpause','tenmute','tenvolume','tenknob','bv09','bvlogo','bvstart','bvplay','bvpause','bvvolume','bvmute','start','play','pause'] as $asset){
  check(strpos($movie,$asset."\0")!==false,'Flash 8 contains '.$asset);
 }
 require __DIR__.'/../site/app/previews.php';
@@ -98,3 +98,10 @@ check(flashNotes([[0,5,1,'a|&b']])==='0%2Ca%20%26b','Flash note text cannot inje
 foreach(['nicoMarch','nicoJune','nicoZero'] as $choice){
  check(playerSkin($choice,'2')===$choice&&strpos($movie,$choice."\0")!==false,'HTML and Flash Niconico style '.$choice);
 }
+require_once __DIR__.'/../site/app/Popular.php';
+$pop=savedPopular();
+check(count(array_unique(array_column($pop,'id')))===20,'twenty unique saved popular uploads');
+foreach($pop as $v)if(!vid($v['id'])||!digits($v['cid'])||!is_file(__DIR__.'/../site/'.$v['pic']))throw new RuntimeException('popular snapshot');
+check(count(homeSelection($catalog,$pop,'local',false))===8,'mixed recommendations');
+check(homeSelection($catalog,$pop,'local',true)===array_slice($pop,0,8),'trending preserves feed order');
+check(popularRows(null)===[],'unavailable popular feed');

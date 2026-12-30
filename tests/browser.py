@@ -48,6 +48,22 @@ try:
    press('Switch to BitView '+layout if layout!='Classic' else 'Restore classic layout')
    if layout=='2010':snap('settings',True)
    t.goto(base);t.evaluate("localStorage.clear()");t.reload();snap(layout+'home')
+   if layout=='Classic':
+    icons=t.locator('.links i')
+    assert icons.count()==5
+    assert icons.evaluate_all('''els=>els.every((el,i)=>{
+     const r=el.getBoundingClientRect(), a=el.parentNode.getBoundingClientRect();
+     return r.width===20&&r.height===18&&r.x===els[0].getBoundingClientRect().x&&
+      Math.abs((r.top+r.bottom)-(a.top+a.bottom))<=1&&parseInt(getComputedStyle(el).backgroundPositionY)===-18*i;
+    })''')
+   t.click('#trendsTab')
+   assert t.get_attribute('#trendsTab','aria-pressed')=='true'
+   clips=t.locator('#recommended [data-queue],#homepage-content-block-h_recommended [data-queue]')
+   assert clips.count()==8
+   first=clips.first.get_attribute('data-queue')
+   t.click('.pickTools button')
+   assert clips.first.get_attribute('data-queue')!=first
+   t.click('#picksTab');assert t.get_attribute('#picksTab','aria-pressed')=='true'
    t.goto(url);snap(layout+'watch')
    assert t.evaluate("localStorage.getItem('bl34.played')")==None
    print('video',t.locator('video').count(),'errors',errors,flush=True)

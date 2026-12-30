@@ -4,16 +4,24 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
-## BiliLite 3.6
+## BiliLite 3.7
 
-**TestLii → Player style** now includes Niconico March 31, 2011, June 19, 2011 and Zero. Pick separate HTML5 and Flash 8 styles and save. The two 2011 choices share a compact transport. June adds a target time above the HTML5 seek bar and a lighter progress indicator. Zero puts a blue timeline above the buttons. These are recreations. See the [archive notes](site/SOURCE.md#niconico-references-for-bililite-36).
+Select **Trending** next to Recommendations on the Classic, BitView 2009 or BitView 2010 home page. It follows Bilibili’s popular ranking. **More trending** cycles through the results. By default, recommendations favor new popular uploads across categories and adapt to local playback history. TestLii’s manual sort options still apply.
 
-![June Niconico controls and live Bilibili danmu on the dark 2010 page](screenshots/nico-june.jpg)
+The page starts with a saved selection from December 30, 2026. A same-origin request refreshes the default selection and Trending. Successful responses can be cached privately for 15 minutes. Low CPU mode waits until you select a tab. Watch history is never included in the request.
+
+![Trending in Classic](screenshots/trending.jpg)
+
+My Library now uses one centered icon strip across light and dark themes.
+
+**TestLii → Player style** offers Niconico March 31, 2011, June 19, 2011 and Zero. Pick separate HTML5 and Flash 8 styles and save. The two 2011 choices use recovered Niconico button artwork and a 976 × 504 desktop frame. June adds a target time above the HTML5 seek bar and a lighter progress indicator. Zero adds a blue seek bar, a title strip and a playlist. These are recreations. See the [archive notes](site/SOURCE.md#niconico-references-for-bililite-37).
+
+![June Niconico controls and sampled Bilibili danmu on the dark 2010 page](screenshots/nico-june.jpg)
 
 [March](screenshots/nico-march.jpg) · [Zero](screenshots/nico-zero.jpg) · [Flash in Ruffle](screenshots/nico-flash.png) · [Player settings](screenshots/testlii-36.jpg)
 
-- On a standard HTML5 watch page, click the speech bubble in Niconico or **DM** in BitView 2010. Choose **Fixed**, **Scrolling** or **List only** below the player. The TestLii preference applies before playback. Niconico's **NG** filter hides matching text for this page. **Preview** displays a private test message.
-- With a compatible FLV, choose **Show danmu** below the Flash movie. This reloads the clip with a sample of up to 60 timed comments. Niconico adds a scrolling option and an in-player **DM** switch once the sample is loaded. BitView 2010 Flash uses fixed text. Public comments depend on Bilibili availability.
+- On a standard HTML5 watch page, click the speech bubble in Niconico or **DM** in BitView 2010. Choose **Fixed**, **Scrolling** or **List only** below the player. The TestLii preference applies before playback. Niconico's **NG** filter hides matching text for this page. Use the command field for options such as `ue red` or `shita small`. **コメント** or **Preview** shows a private test message. Click a timestamp to seek. Choosing another page pauses auto-scroll. The list moves below the picture on phones.
+- With a compatible FLV, choose **Show danmu** beside or below the Flash movie. This reloads the clip with a sample of up to 60 timed comments. Niconico adds a scrolling option and an in-player speech bubble once the sample is loaded. The Flash preview field is local. In March and June, type a term and click **NG** to hide matching text in the overlay. An empty term clears the filter. Flash 8 enlarges the picture within its frame. BitView 2010 Flash uses fixed text. Public comments depend on Bilibili availability.
 - XL search supports keywords, video IDs and Bilibili video links with part numbers. It tries two public search endpoints, then offers catalog matches or a retry link.
 - The [2009](screenshots/dark-2009.jpg) and [2010](screenshots/dark-2010.jpg) mastheads adapt to dark mode. The 2010 play button also keeps the poster visible.
 

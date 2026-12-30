@@ -10,6 +10,14 @@ header('Cache-Control: private, max-age=120');
 header('Vary: Cookie');
 function send($x){echo json_encode($x,JSON_INVALID_UTF8_SUBSTITUTE);exit;}
 $id=arg('v');$kind=arg('kind');
+if($kind==='popular'){
+ require_once __DIR__.'/app/Popular.php';
+ $fresh=popularFeed();
+ header('Cache-Control: private, max-age='.($fresh?900:120));
+ $out=[];
+ foreach(homeVisible($fresh) as $row)$out[]=['pic'=>$plain?'':$row['pic']]+discoveryItem($row);
+ send(['available'=>(bool)$fresh,'items'=>$out]);
+}
 if($kind==='danmu'){
  if(!digits(arg('cid')))rejectRequest();
  require __DIR__.'/app/danmu.php';

@@ -136,8 +136,22 @@ try:
    snap(choice+'-dm')
    if choice!='2010':
     t.click('.nicoPlayer .vlPlay')
-    t.fill('.ncCompose input','<b>Local</b>');t.press('.ncCompose input','Enter')
+    assert t.is_visible('#ncDock #dmPane')
+    if choice!='nicoZero':
+     assert t.locator('#ncStage').evaluate('e=>e.offsetWidth===976&&e.offsetHeight===504')
+     assert t.locator('#screen .vlScreen').evaluate('e=>e.offsetWidth===672&&e.offsetHeight===384')
+    else:
+     t.click('.vlExpand');assert t.is_visible('.ncWide') and t.is_visible('#dmSlot #dmPane')
+     t.click('.vlExpand');assert t.is_visible('#ncDock #dmPane')
+    assert t.input_value('#ncSelect')=='scroll'
+    t.click('.ncLoop');assert t.get_attribute('.ncLoop','aria-pressed')=='true'
+    t.click('.ncLoop')
+    t.click('.ncAspect');assert t.is_visible('.nicoPlayer.nc43')
+    t.click('.ncAspect')
+    t.fill('.ncCmd','ue red')
+    t.fill('.ncCompose .ncText','<b>Local</b>');t.press('.ncCompose .ncText','Enter')
     assert t.locator('.ncDraft').inner_text()=='<b>Local</b>' and not t.locator('.ncDraft b').count()
+    assert t.locator('.ncDraft').evaluate('el=>el.style.color')=='red'
     t.click('.nicoPlayer button.ng');t.fill('.ncFilter input','BiliLite');t.click('.applyNg')
     assert t.locator('#dmRows button').count()==2
     t.click('.vlMute');assert t.evaluate("document.querySelector('video').volume===0")

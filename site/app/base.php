@@ -25,7 +25,7 @@ function api($path){
  $isMedia=strpos($path,'player/playurl?')===0;
  $remaining=$isMedia?12000:(int)(1000*($end-microtime(true)));
  if($remaining<500)return null;
- if(!preg_match('~^(?:web-interface/(?:view|search/type|search/all/v2|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/(?:playurl|v2|videoshot)|v2/reply)\?[^\s#]+$~D',$path))return null;
+ if(!preg_match('~^(?:web-interface/(?:popular|view|search/type|search/all/v2|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/(?:playurl|v2|videoshot)|v2/reply)\?[^\s#]+$~D',$path))return null;
  if(!function_exists('curl_init')||!empty($GLOBALS['offline']))return null;
  $c=curl_init('https://api.bilibili.com/x/'.$path);
  $s='';
@@ -108,6 +108,10 @@ function mediaURL($id,$cid){
 function getvideo($id){
  $d=api('web-interface/view?'.refid($id));$v=$d?normalized($d):null;
  if($v&&((substr($id,0,2)==='BV'&&$v['id']!==$id)||(substr($id,0,2)==='av'&&$v['aid']!==substr($id,2))))$v=null;
+ if(!$v&&!isset($GLOBALS['byid'][$id])){
+  require_once __DIR__.'/Popular.php';
+  foreach(savedPopular() as $entry)if($entry['id']===$id)return $entry;
+ }
  return $v?:($GLOBALS['byid'][$id]??['id'=>$id,'aid'=>substr($id,0,2)==='av'?substr($id,2):'','cid'=>'','mid'=>'','title'=>$id,'author'=>'Bilibili','desc'=>'Video details unavailable. Try the official player.','views'=>0,'likes'=>0,'replies'=>0,'duration'=>0,'date'=>0,'pic'=>'','face'=>'']);
 }
 function getchan($v){return linkto(['view'=>'channel','mid'=>$v['mid'],'name'=>$v['author'],'v'=>$v['id']]);}

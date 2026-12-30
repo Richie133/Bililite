@@ -40,5 +40,13 @@ with tempfile.TemporaryDirectory() as tmp:
         stage+=bitmap(31+i,'ten'+name,'sprites.png',['-crop',f'29x24+0+{y}','+repage','-resize','34x28!'],34,28)
     stage+=bitmap(35,'tenstart','play.png',['-resize','112x77!'],112,77)
     stage+=bitmap(36,'tenknob','sprites.png',['-crop','16x16+107+408','+repage'],16,16)
+    assets=player/'skins/nico11'
+    for i,(name,row,width) in enumerate([
+        ('play',0,32),('pause',3,32),('back',6,24),('volume',9,17),('mute',10,17),
+        ('on',11,21),('off',12,21),('repeat',15,21),('repeating',16,21),('four',17,21),
+        ('wide',18,21),('full',19,21),('exit',20,21),('handle',21,6),('submit',24,50),
+        ('skip',27,24),('ng',13,21)]):
+        height=17 if width==17 else 21
+        stage+=bitmap(40+i,'nc'+name,'panel.png',['-crop',f'{width}x{height}+0+{row*21}','+repage'],width,height)
     body=body[:offset]+stage+body[offset:]
     (root/'site/Console8.swf').write_bytes(b'CWS\x08'+struct.pack('<I',len(body)+8)+zlib.compress(body,9))

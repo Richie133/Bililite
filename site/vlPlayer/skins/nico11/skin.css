@@ -1,99 +1,204 @@
-/* 2011 and Zero. Each rail has a larger hit area than its visible track. */
-.skin-nicoZero:not(.low) .viewport.full,.skin-nicoMarch:not(.low) .viewport.full,.skin-nicoJune:not(.low) .viewport.full{padding-bottom:calc(56.25% + 52px);border-radius:0}
 .nicoPlayer{background:#000;color:white;font:12px Arial,sans-serif;text-align:left}
 .nicoPlayer .vlScreen{position:absolute;left:0;right:0;top:0;bottom:26px;overflow:hidden}
-.nicoPlayer.withComposer .vlScreen{bottom:52px}
 .nicoPlayer .vlScreen video,.nicoPlayer .vlPreview,.nicoPlayer button.vlPlayScreen{position:absolute;left:0;top:0;width:100%;height:100%}
 .nicoPlayer .vlPreview{background-position:center;background-size:cover}
 .nicoPlayer .vlScreen .dmLayer{bottom:5px;z-index:3;text-align:left}
 .nicoPlayer .dmLayer span{left:0}
 .nicoPlayer .ncDraft{display:none;position:absolute;bottom:12%;width:100%;text-align:center;color:#fce74a;font:bold 22px Arial,sans-serif;text-shadow:1px 1px 2px #111;pointer-events:none;z-index:4;overflow-wrap:anywhere}
 .nicoPlayer .vlControls{position:absolute;bottom:0;left:0;right:0;z-index:5;line-height:24px}
-.nicoPlayer .vlControlsBar,.nicoPlayer .ncCompose{position:relative;height:24px;background:#292929;background:linear-gradient(#595959,#161616 65%,#363636);border:1px solid #121212}
 .nicoPlayer button.vlButton{cursor:pointer;margin:0;padding:0;box-sizing:border-box;position:absolute;top:0;width:29px;height:24px;border-radius:0;border:1px solid #171717;background:#292929;background:linear-gradient(#666,#222 65%,#333);color:#fff;font:bold 11px Arial,sans-serif}
 .nicoPlayer button.vlButton:hover,.nicoPlayer button.vlButton:focus{color:#ffe5a1;border-color:#ffa431;outline-offset:-2px}
 .nicoPlayer button.vlPlayScreen{background:transparent!important;border:none;width:100%;height:100%;z-index:1;display:block}
 .nicoPlayer.started .vlPreview,.nicoPlayer.started .vlPlayScreen{display:none}
 .nicoPlayer.ended button.vlPlayScreen{display:block}
 .nicoPlayer .vlPlayScreen i{position:absolute;left:50%;top:50%;margin:-27px 0 0 -32px;display:block;width:62px;height:52px;border:1px solid #eee;border-radius:7px;background:#252525;background:rgba(20,20,20,.75);box-shadow:0 1px 4px #111}
-.nicoPlayer .vlPlayScreen i:after,.nicoPlayer .vlPlay i,.nicoPlayer .rewind i{content:"";display:block;width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;margin:auto;position:relative;left:4px}
-.nicoPlayer .vlPlayScreen i:after{margin:13px auto;border-width:13px 0 13px 21px;left:2px}
-.nicoPlayer.playing .vlPlay i{width:4px;height:11px;border:0;border-left:3px solid;border-right:3px solid;left:0}
-.nicoPlayer .vlPlay{left:0}
-.nicoPlayer button.rewind{left:29px;width:23px}
-.nicoPlayer .rewind i{left:-4px;border-width:5px 9px 5px 0;border-right-color:currentColor;border-left-color:transparent}
-.nicoPlayer .rewind i:before{content:"";position:absolute;height:10px;left:-2px;top:-5px;border-left:2px solid}
-.nicoPlayer .vlProgressAll,.nicoPlayer .vlVolumeBar{position:absolute;left:60px;right:286px;top:0;height:24px;cursor:pointer}
-.nicoPlayer .rail{position:relative;top:9px;height:5px;background:#ddd;box-shadow:inset 0 1px 2px black,0 1px #111}
-.nicoPlayer .buffer,.nicoPlayer .position{position:absolute;top:0;left:0;height:100%;background:#aaa;width:0}
-.nicoPlayer .position{background:#999}
-.nicoPlayer .position s{display:block;position:absolute;right:-3px;top:-6px;width:5px;height:15px;border:1px solid #171717;background:#bbb;background:linear-gradient(90deg,#fff,#666)}
-.nicoPlayer .vlTimeText{position:absolute;top:0;right:190px;text-align:center;font:bold 11px/24px Arial,sans-serif;width:91px;color:white;white-space:nowrap}
-.nicoPlayer button.vlMute{right:161px;border:none;background:none}
-.nicoPlayer .vlMute i:before{content:"";position:absolute;top:9px;left:6px;width:5px;height:6px;background:currentColor}
-.nicoPlayer .vlMute i{position:absolute;left:0;top:0}
-.nicoPlayer .vlMute i:after{content:"";position:absolute;top:5px;left:5px;border:7px solid transparent;border-right:8px solid currentColor}
-.nicoPlayer.muted .vlMute{opacity:.4}
-.nicoPlayer .vlVolumeBar{left:auto;width:43px;right:117px}
-.nicoPlayer button.vlDanmu{right:81px;width:28px}
-.nicoPlayer .vlDanmu i{display:block;position:relative;background:currentColor;width:17px;height:12px;border-radius:3px;margin:auto}
-.nicoPlayer .vlDanmu i:before{content:"";position:absolute;left:4px;top:11px;border:4px solid transparent;border-top-color:currentColor}
-.nicoPlayer .vlDanmu i:after{content:"•••";position:absolute;top:0;left:0;width:100%;font:10px/11px Arial;color:#333}
-.nicoPlayer button.vlDanmu[aria-pressed=true]{background:#ba5504;color:#fff}
-.nicoPlayer button.ng{right:55px;width:26px;font-size:10px}
-.nicoPlayer button.vlExpand{right:28px;width:27px}
-.nicoPlayer button.vlFullScreen{right:0;width:28px}
-.nicoPlayer .vlExpand i,.nicoPlayer .vlFullScreen i{display:block;margin:auto;width:14px;height:9px;border:2px solid}
-.nicoPlayer .vlFullScreen i{border-style:dashed}
-.nicoPlayer .ncCompose{border-top-color:#888;background:#303030}
-.nicoPlayer button.ncList{left:0;width:14%}
-.nicoPlayer .ncCompose input{position:absolute;left:14%;top:1px;box-sizing:border-box;margin:0;width:70%;height:22px;padding:0 5px;border:1px inset #888;border-radius:0;background:white;color:#222;font:12px Arial,sans-serif}
-.nicoPlayer button.ncSend{right:0;width:16%;color:#ff940f;text-shadow:1px 1px 1px black}
-.nicoPlayer.tight .vlExpand,.nicoPlayer.tight .vlVolumeBar,.nicoPlayer.tight .ng{display:none}
-.nicoPlayer.tight .vlProgressAll{right:182px}
-.nicoPlayer.tight .vlTimeText{right:85px}
-.nicoPlayer.tight button.vlMute{right:56px}
-.nicoPlayer.tight button.vlDanmu{right:28px}
-.nicoPlayer.tight button.ncSend{font-size:10px}
 .nicoPlayer .vlPlayerMenu{position:fixed;z-index:10;list-style:none;background:#fff;color:#222;margin:0;padding:5px}
 .nicoPlayer .vlPlayerMenu li{padding:5px;cursor:pointer}
 .nicoPlayer .vlPlayerMenu li:hover{background:#daf0ff}
 .nicoPlayer .vlPlayerMenu li.checked:before{content:"✓ "}
-.skin-nicoMarch #vtbl #dmPane,.skin-nicoJune #vtbl #dmPane{margin:0 0 8px;border:4px solid #555;border-radius:0;background:white}
-.skin-nicoMarch #dmPane .sectionhead,.skin-nicoJune #dmPane .sectionhead{background:linear-gradient(#626262,#282828)!important;color:#fff;font:bold 12px/19px Arial;padding:5px}
-.skin-nicoMarch #dmRows,.skin-nicoJune #dmRows{max-height:324px}
-.skin-nicoMarch #dmRows button,.skin-nicoJune #dmRows button{color:#222;background:#fff;font:12px/19px Arial;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.skin-nicoMarch #dmRows span,.skin-nicoJune #dmRows span{color:#333;border-right:1px solid #ddd;margin-right:5px}
-.skin-nicoMarch #dmRows button:hover,.skin-nicoJune #dmRows button:hover{background:#ddd}
 .nicoPlayer .ncFilter{z-index:6;position:absolute;bottom:8px;right:4px;padding:5px 65px 5px 5px;background:#333;border:1px solid #888}
 .nicoPlayer .ncFilter input{width:155px;height:19px;background:white;color:#222;border:1px solid #888;font:12px Arial}
 .nicoPlayer .ncFilter button.applyNg{right:4px;top:5px;width:56px}
 .nicoPlayer .ncTarget{position:absolute;bottom:26px;padding:0 5px;margin-left:-20px;background:#141414;color:#fff;border:1px solid #999;font:11px/18px Arial}
 .nicoPlayer .vlPlayScreen{color:white}
-.nicoPlayer .vlProgressAll .rail{background:#ddd}
-.nicoPlayer.june .vlProgressAll .position{background:#fff}
-.nicoPlayer.zero .vlControlsBar{background:linear-gradient(#343434,#111);border:0;border-top:2px solid #181818}
-.nicoPlayer.zero .vlProgressAll{top:-9px;left:0;right:0;height:12px;z-index:2}
-.nicoPlayer.zero .vlProgressAll .rail{top:2px;height:7px}
-.nicoPlayer.zero .rail .position{background:#158bc8}
-.nicoPlayer.zero .vlProgressAll .position s{height:7px;top:-1px;background:#ccc;border-color:#999;width:6px}
-.nicoPlayer.zero .vlTimeText{left:58px;right:auto;font-weight:normal}
-.nicoPlayer.zero button.vlPlay,.nicoPlayer.zero .ncCompose button.ncSend{background:linear-gradient(#df782a,#853905);color:white}
-.nicoPlayer.zero .vlControlsBar button:not(.vlPlay):not([aria-pressed=true]){background:none;border:none;color:#ddd}
-.nicoPlayer.zero .ncCompose{background:#eee;border-color:#777}
-.nicoPlayer.zero button.ncList{color:#333;background:linear-gradient(#fff,#ddd);border-color:#bbb}
-.nicoPlayer.zero.tight .vlTimeText{width:75px;font-size:10px}
-.skin-nicoMarch #dmPane #dmCount,.skin-nicoJune #dmPane #dmCount{color:#ddd}
-.skin-nicoZero #vtbl #dmPane{border:1px solid #666;border-radius:0;margin-top:0}
-.skin-nicoZero #vtbl #dmPane .sectionhead{background:linear-gradient(#eee,#ccc)!important;color:#222;padding:4px 8px;margin:0}
-.skin-nicoZero #dmPane #dmCount{color:#444}
-.skin-nicoZero #dmRows{max-height:324px}
-.skin-nicoZero #dmRows button{background:#f9f9f9;color:#222;font-size:12px;padding:2px 6px}
-.skin-nicoZero #dmRows span{float:right;color:#555}
-.skin-nicoZero #dmRows button:hover{background:#e4edf4}
-.dark .nicoPlayer .vlControlsBar button.vlButton,.dark .nicoPlayer .ncCompose button.vlButton{background:linear-gradient(#666,#222 65%,#333)!important;color:white}
-.dark .nicoPlayer .vlControlsBar button.vlDanmu[aria-pressed=true],.dark .nicoPlayer.zero .vlControlsBar button.vlPlay,.dark .nicoPlayer.zero .ncCompose button.ncSend{background:linear-gradient(#df782a,#853905)!important}
-.dark .nicoPlayer .ncCompose button.ncSend{color:#ffab39}
-.dark .nicoPlayer.zero .ncCompose button.ncSend{color:#fff}
-.nicoPlayer.june .vlControlsBar .vlTimeText{background:#111;line-height:17px;top:3px;border-radius:2px}
 .nicoPlayer .vlPlayScreen:focus{outline-offset:-3px}
+/* Harajuku template. The 50 x 21 cells keep original pixel sizes. */
+.nicoPlayer .vlPlayScreen i:after{content:"";display:block;width:0;border:13px solid transparent;border-left:21px solid white;margin:13px 23px}
+.nicoPlayer.withComposer .vlScreen{bottom:49px}
+.nicoPlayer.nc43 .vlScreen video,.nicoPlayer.nc43 .vlPreview{width:75%;left:12.5%;object-fit:fill;background-size:100% 100%}
+.nicoPlayer .vlControlsBar,.nicoPlayer .ncCompose{position:relative;height:26px;background:#222;background:linear-gradient(#666,#222 60%,#101010);box-shadow:inset 0 0 0 1px #050505}
+.nicoPlayer .vlControls button.vlButton{width:21px;height:21px;top:3px;border:none;background-color:transparent!important;background-image:url(panel.png)!important;background-repeat:no-repeat!important;color:white}
+.nicoPlayer .vlControls button:hover,.nicoPlayer .vlControls button:focus{outline:1px solid #ffc677;outline-offset:0}
+.nicoPlayer .vlControls button.vlPlay{left:3px;width:32px;background-position:0 0}
+.nicoPlayer .vlControls button.vlPlay:hover{background-position:0 -21px}
+.nicoPlayer .vlControls button.vlPlay:active{background-position:0 -42px}
+.nicoPlayer.playing button.vlPlay{background-position:0 -63px}
+.nicoPlayer.playing button.vlPlay:hover{background-position:0 -84px}
+.nicoPlayer.playing button.vlPlay:active{background-position:0 -105px}
+.nicoPlayer .vlControls button.rewind{left:36px;width:24px;background-position:0 -126px}
+.nicoPlayer .vlControls button.rewind:hover{background-position:0 -147px}
+.nicoPlayer .vlControls button.rewind:active{background-position:0 -168px}
+.nicoPlayer .vlProgressAll,.nicoPlayer .vlVolumeBar{position:absolute;left:65px;right:278px;top:0;height:26px;cursor:pointer}
+.nicoPlayer .rail{position:relative;top:10px;height:7px;background:#777;box-shadow:inset 0 1px 2px #111,0 1px #111}
+.nicoPlayer .buffer,.nicoPlayer .position{position:absolute;top:0;left:0;height:100%;background:#ccc;width:0}
+.nicoPlayer .position{background:#ddd}
+.nicoPlayer.june .vlProgressAll .position{background:white}
+.nicoPlayer .position s{position:absolute;right:-3px;top:-7px;width:6px;height:21px;background:url(panel.png) 0 -441px}
+.nicoPlayer .vlTimeText{position:absolute;top:1px;right:195px;text-align:center;font:bold 11px/24px Arial,sans-serif;width:78px;color:white;white-space:nowrap;border-right:1px solid black}
+.nicoPlayer .vlControls button.vlMute{right:172px;width:17px;height:17px;top:5px;background-position:0 -189px}
+.nicoPlayer.muted .vlControls button.vlMute{background-position:0 -210px}
+.nicoPlayer .vlVolumeBar{left:auto;width:43px;right:125px}
+.nicoPlayer .vlVolumeBar s{display:none}
+.nicoPlayer button.vlDanmu{right:99px;background-position:0 -252px}
+.nicoPlayer button.vlDanmu[aria-pressed=true]{background-position:0 -231px}
+.nicoPlayer button.ng{right:77px;background-position:0 -273px}
+.nicoPlayer button.ng:hover{background-position:0 -294px}
+.nicoPlayer button.ncLoop{right:51px;background-position:0 -315px}
+.nicoPlayer.loop button.ncLoop{background-position:0 -336px}
+.nicoPlayer button.ncAspect{right:29px;background-position:0 -357px}
+.nicoPlayer.nc43 button.ncAspect{background-position:0 -378px}
+.nicoPlayer button.vlFullScreen{right:3px;background-position:0 -399px}
+.nicoPlayer.full button.vlFullScreen{background-position:0 -420px}
+.nicoPlayer:not(.zero) button.vlExpand{display:none}
+.nicoPlayer .ncCompose{height:23px;background:#111}
+.nicoPlayer .ncCompose button.ncList{left:1px;width:40px;top:1px;background-position:0 -462px}
+.nicoPlayer .ncCompose button.ncList:hover{background-position:0 -483px}
+.nicoPlayer .ncCompose input{position:absolute;top:1px;box-sizing:border-box;margin:0;height:21px;padding:0 5px;border:1px inset #888;border-radius:0;background:white!important;color:#222!important;font:12px Arial,sans-serif}
+.nicoPlayer .ncCmd{left:41px;width:23%}
+.nicoPlayer .ncText{left:calc(23% + 41px);width:calc(77% - 92px)}
+.nicoPlayer .ncCompose button.ncSend{right:1px;top:1px;width:50px;background-position:0 -504px}
+.nicoPlayer .ncCompose button.ncSend:hover{background-position:0 -525px}
+.nicoPlayer .ncCompose button.ncSend:active{background-position:0 -546px}
+.nicoPlayer.tight .vlExpand,.nicoPlayer.tight .vlVolumeBar,.nicoPlayer.tight .ng,.nicoPlayer.tight .ncAspect,.nicoPlayer.tight .ncLoop{display:none}
+.nicoPlayer.tight .vlProgressAll{right:158px}
+.nicoPlayer.tight .vlTimeText{right:72px}
+.nicoPlayer.tight .vlControls button.vlMute{right:52px}
+.nicoPlayer.tight button.vlDanmu{right:28px}
+/* Outer frame and independent, paged comment table */
+#ncStage{box-sizing:border-box;width:100%;max-width:976px;padding:5px;margin:0 auto 9px;background:#101010;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #777;position:relative;clear:both;color:#222;font:12px Arial,sans-serif;text-align:left}
+.ncLeft{margin-right:292px}
+.ncMarquee{height:56px;background:#181818 url(trim.png) center top no-repeat;border:1px solid #666;margin-bottom:3px}
+#ncStage #screen{border-radius:0;padding-bottom:64%;padding-bottom:calc(56.25% + 53.875px);background:#000}
+.ncMovie{height:0;padding-bottom:62.5%;position:relative}
+#ncStage .flashFrame{position:absolute;top:0;width:100%;height:100%}
+.ncSide{position:absolute;right:5px;top:5px;bottom:5px;width:288px;background:#fff;box-shadow:inset 0 0 0 1px #888}
+.ncStats{height:51px;background:#555;color:white;font:bold 11px/15px Arial;text-align:center}
+.ncStats div{float:left;text-align:left;width:116px;padding:0 5px;background:#171717;background:repeating-linear-gradient(#333,#050505 12px,#555 15px)}
+.ncStats strong{float:right}
+#ncStage .ncStats b,#ncStage .ncStats a,.ncStats small{display:block;color:white;height:22px;font:12px/22px Arial;background:linear-gradient(#777,#303030)}
+#ncStage .ncStats a{float:right;width:81px;border-left:1px solid #222}
+#ncStage .ncStats b{margin-left:126px;width:80px}
+.ncStats small{margin:1px 0 0 126px;font-size:11px}
+.ncTabs{background:#555;text-align:center;height:21px}
+#ncStage .ncTabs>*{display:inline-block;vertical-align:top;box-sizing:border-box;cursor:pointer;margin:0;padding:0 8px;font:12px/19px Arial;border:1px solid #333;border-radius:0;color:#222!important;background:#ddd!important;background:linear-gradient(white,#bbb)!important;height:21px}
+#ncStage .ncTabs>:first-child{background:#fff!important;border-bottom:1px solid white}
+.ncTools{height:33px;line-height:33px;text-align:center}
+.ncTools select,.ncTools a,.ncTools label{font:12px Arial;margin:0 10px;color:#222!important}
+#ncStage .ncTools select{width:111px;height:21px;padding:0;border:1px solid #777;border-radius:0;background:white;color:#111}
+.ncTools input{vertical-align:middle;margin:0 3px}
+.ncHead{background:#eee;border:1px solid #777;line-height:19px;margin:0 6px}
+.ncHead span,#ncDock #dmRows span,.ncNotes span{display:inline-block;float:left;width:46px;margin-right:5px;padding-left:3px;min-width:0;border-right:1px solid #ccc;color:#333;font:11px/19px Arial}
+#ncDock{position:absolute;top:126px;bottom:4px;left:6px;right:6px;background:white;text-align:center}
+#ncDock #dmPane,#ncDock .ncNotes{position:absolute;top:0;left:0;right:0;bottom:0;border:none;background:white;margin:0;padding:0;border-radius:0}
+#ncDock #dmPane .sectionhead{display:none}
+#ncDock #dmRows,#ncDock .ncNotes{position:absolute;left:0;top:0;right:0;bottom:28px;max-height:none;overflow-y:scroll;overflow-x:hidden;border:1px solid #777;border-top:0}
+#ncDock .ncNotes{bottom:0}
+#ncDock #dmRows button,#ncDock .ncNotes div{height:20px;padding:0 2px;font:12px/20px Arial;color:#222!important;background:white!important;border:none;border-radius:0;white-space:nowrap;overflow:hidden;text-align:left}
+#ncDock #dmRows button.ncCurrent,#ncDock #dmRows button:hover{background:#ddd!important}
+#ncDock .dmPages{position:absolute;bottom:0;left:0;right:0;background:#fff;padding:0;height:24px}
+#ncDock button,#ncDock .dmPages button{background:linear-gradient(white,#ccc)!important;color:#111!important;border:1px solid #888;border-radius:0;font:11px/17px Arial;padding:1px 8px;cursor:pointer}
+#ncDock #ncOpen{margin:36px auto}
+#ncStage.ncWide .ncLeft,#ncStage.ncOfficial .ncLeft{margin:0}
+#ncStage.ncWide .ncSide,#ncStage.ncOfficial .ncSide{display:none}
+#ncStage.ncOfficial #screen{padding-bottom:56.25%}
+/* Zero places the seek bar above the transport and timestamps on the right. */
+#ncStage.ncZero{background:linear-gradient(#bdc6d6,#6a717a);box-shadow:none;padding:8px}
+.ncZero .ncLeft{margin-right:32%}
+.ncZero .ncMarquee{height:36px;line-height:36px;background:linear-gradient(#333,#000);color:white;text-align:center;margin:0;border:0}
+.ncZero .ncMarquee b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}
+#ncStage .ncMarquee a{color:#888;float:left;width:20px;background:linear-gradient(#525252,#111)}
+#ncStage .ncMarquee a+a{float:right}
+#ncStage.ncZero #screen{padding-bottom:calc(56.25% + 68px)}
+.ncZero.noQueue .ncSide{bottom:8px}
+.ncZero .ncSide{top:8px;bottom:135px;right:8px;width:30.7%;background:#f4f4f4;border-bottom:26px solid #333}
+.ncZero .ncTabs{height:36px;white-space:nowrap}
+#ncStage.ncZero .ncTabs>*{width:33.33%;height:36px;line-height:34px;border-color:#888}
+.ncZero .ncHead{background:linear-gradient(#666,#222);color:white}
+.ncZero .ncHead span,.ncZero #ncDock #dmRows span,.ncZero .ncNotes span{float:right;border:0;border-left:1px solid #888;margin:0}
+.ncZero .ncHead span{color:white}
+.ncZero #ncDock{top:90px}
+#ncQueue{background:#333;color:#eee;height:120px;margin-top:8px;overflow:hidden;white-space:nowrap}
+#ncQueue div{background:linear-gradient(#222,#555);line-height:25px;padding-left:9px}
+#ncQueue a{display:inline-block;vertical-align:top;overflow:hidden;text-overflow:ellipsis;width:14.28%;padding:6px 12px;color:white;font-size:11px;box-sizing:border-box}
+#ncQueue a:hover{background:#641314}
+#ncQueue img{display:block;width:100%;height:62px;object-fit:cover;margin-bottom:3px}
+.nicoPlayer.zero.withComposer .vlScreen{bottom:68px}
+.nicoPlayer.zero .vlControlsBar{height:36px;background:linear-gradient(#333,#111);border-top:9px solid #eee}
+.nicoPlayer.zero .vlProgressAll{top:-10px;left:0;right:0;height:12px;z-index:2}
+.nicoPlayer.zero .vlProgressAll .rail{top:1px;height:9px;background:#eee}
+.nicoPlayer.zero .rail .position{background:#158bc8}
+.nicoPlayer.zero .vlProgressAll .position s{height:9px;top:0;background:#ccc;width:6px}
+.nicoPlayer.zero .vlTimeText{left:132px;right:auto;font:13px/34px Arial}
+.nicoPlayer.zero .vlControls button{top:7px}
+.nicoPlayer.zero .vlControls button.vlPlay,.nicoPlayer.zero .ncCompose button.ncSend{background:linear-gradient(#b65a1a,#632805)!important;color:white;left:0;top:0;width:55px;height:36px}
+.nicoPlayer.zero .vlPlay i{display:block;width:0;border:10px solid transparent;border-left:14px solid white;margin-left:21px}
+.nicoPlayer.zero.playing .vlPlay i{width:5px;height:17px;border:0;border-left:5px solid white;border-right:5px solid white}
+.nicoPlayer.zero .vlControls button.rewind,.nicoPlayer.zero .vlControls button.ncSkip{background:none!important;left:59px;width:32px}
+.nicoPlayer.zero .vlControls button.ncSkip{left:94px}
+.nicoPlayer.zero .rewind i,.nicoPlayer.zero .ncSkip i{display:block;margin:auto;width:18px;height:13px;border-left:2px solid #ccc}
+.nicoPlayer.zero .ncSkip i{transform:rotate(180deg)}
+.nicoPlayer.zero .rewind i:before,.nicoPlayer.zero .rewind i:after,.nicoPlayer.zero .ncSkip i:before,.nicoPlayer.zero .ncSkip i:after{content:'';float:left;border:6px solid transparent;border-right:9px solid #ccc;border-left:0}
+.ncMarquee a:before{content:'';display:inline-block;vertical-align:middle;border:8px solid transparent;border-right:6px solid #ccc;margin-right:5px}
+.ncMarquee a+a:before{border-left:6px solid #ccc;border-right:0;margin:0 0 0 6px}
+.ncMarquee a:hover:before{border-right-color:white;border-left-color:white}
+.nicoPlayer.zero button.vlMute{right:322px;top:9px}
+.nicoPlayer.zero .vlVolumeBar{width:75px;right:236px;top:5px}
+.nicoPlayer.zero .vlVolumeBar s{display:block;top:-3px;height:13px;background:#ccc}
+.nicoPlayer.zero button.ncLoop{right:201px}
+.nicoPlayer.zero button.vlDanmu{right:161px}
+.nicoPlayer.zero button.ncAspect{right:121px}
+.nicoPlayer.zero button.vlFullScreen{right:81px}
+.nicoPlayer.zero .vlControls button.vlExpand,.nicoPlayer.zero .vlControls button.ng{background:none!important;right:44px;font:18px "DejaVu Sans",Arial}
+.nicoPlayer.zero .vlControls button.ng{right:8px}
+.nicoPlayer.zero .vlExpand i{display:block;margin:auto;width:15px;height:11px;border:2px solid white}
+.nicoPlayer.zero .ncCompose{background:#eee}
+.nicoPlayer.zero .ncCompose button.ncList{background:#ddd!important;top:1px;color:#222!important}
+.nicoPlayer.zero .ncCompose button.ncSend{background:linear-gradient(#f68c25,#d95700)!important;left:auto;right:0;width:24%;height:23px}
+.nicoPlayer.zero .ncCmd{width:17%}
+.nicoPlayer.zero .ncText{left:calc(17% + 41px);width:calc(59% - 41px)}
+.nicoPlayer.zero.tight .vlTimeText{left:105px;font-size:11px}
+.nicoPlayer.zero.tight .vlControls button.vlMute{right:67px}
+.nicoPlayer.zero.tight button.vlDanmu{right:35px}
+.nicoPlayer.zero.tight button.vlFullScreen{right:4px}
+.nicoPlayer.zero.tight .vlControls button.rewind{left:51px}
+.nicoPlayer.zero.tight .vlControls button.ncSkip{left:79px}
+@media(max-width:980px){.nicoPlayer.zero .vlVolumeBar{display:none}.nicoPlayer.zero .vlControls button.vlMute{right:230px}}
+@media(max-width:780px){
+ #ncStage .ncLeft{margin-right:0}
+ #ncStage .ncSide{display:none}
+ #ncStage .ncMarquee{display:none}
+ #ncStage.ncFlash .ncSide{display:block;position:static;width:auto;border:0}
+ .ncFlash .ncStats,.ncFlash .ncTabs,.ncFlash #ncDock,.ncFlash .ncHead{display:none}
+ #ncQueue{overflow-x:auto;height:117px}
+ #ncQueue a{width:118px}
+ .nicoPlayer.zero.tight .vlControls button.vlMute{right:69px}
+ .nicoPlayer.zero .vlVolumeBar{display:none}
+}
+@media(min-width:1010px){
+ .bitview .wrapper.ncWrapper{overflow:visible}
+ .bitview #ncStage{width:976px;margin-left:-8px}
+}
+#ncStage.ncZero.ncOfficial #screen{padding-bottom:56.25%}
+#ncStage .ncMarquee a{height:36px}
+.nicoPlayer.zero.tight .vlControls button.vlMute{right:68px}
+.nicoPlayer.zero:not(.withComposer) .vlScreen{bottom:45px}
+#ncStage:not(.ncZero) #screen{width:auto;margin:0 1px}
+.ncStage #screen .vlScreen video{object-fit:contain}
+.ncStage #screen .nc43 .vlScreen video{object-fit:fill}
+.ncStage #screen .ncFilter button.applyNg{background:#333!important;color:white!important}
+.ncStage #screen .ncFilter input{background:white!important;color:#111!important}
+.ncStage .ncPlaySep{border-left:1px solid #000;border-right:1px solid #555;position:absolute;top:1px;bottom:1px}
+.nicoPlayer .ncVolumeSep{right:121px}
+.nicoPlayer .ncLoopSep{right:74px}
+.nicoPlayer .ncFullSep{right:26px}
+.nicoPlayer.tight .ncPlaySep{display:none}

@@ -46,9 +46,16 @@ footer form{text-align:center;background:#eee;padding:10px 0;border-bottom:1px s
 .spotinfo .portrait,.spotinfo .anon,.description .portrait,.description .anon,.profileBox .portrait,.profileBox .anon{float:left;margin-right:9px}
 .anon,.portrait{display:inline-block;border:1px solid #ddd;border-radius:3px}
 .anon{background:#eee;color:#aaa;text-align:center;font-weight:bold}
-.links a{display:block;padding:6px 3px;border-bottom:1px solid #ccc}
+.links a{display:block;padding:6px 3px 6px 35px;border-bottom:1px solid #ccc;line-height:18px;position:relative}
 .links a:last-child{border:0}
-.links a img,.actions img{vertical-align:middle;width:19px;height:15px;object-fit:contain;margin-right:8px}
+/* Center artwork by its visible bounds, independent of the original PNG padding. */
+.links a.center{padding-left:3px}
+.links i{position:absolute;left:5px;top:50%;margin-top:-9px;width:20px;height:18px;background:url(../img/library37.png) no-repeat 0 0}
+.links .lib-subs{background-position:0 -18px}
+.links .lib-history{background-position:0 -36px}
+.links .lib-later{background-position:0 -54px}
+.links .lib-mail{background-position:0 -72px}
+.actions img{vertical-align:middle;width:19px;height:15px;object-fit:contain;margin-right:8px}
 .vc_l{width:20%;margin-right:2%}.vc_r{width:78%;overflow-wrap:break-word}
 .vc_hd{padding:0 0 0 12px}
 .vc_hd li{margin:0;padding:0}

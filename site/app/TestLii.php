@@ -45,7 +45,7 @@
 <button type="submit" class="yel_btn"><?=tr('Save player styles','保存播放器样式')?></button>
 <?php if(arg('saved')==='players'):?><span role="status"><?=tr('Saved.','已保存。')?> <a href="index.php"><?=tr('Home','首页')?></a></span><?php endif ?>
 </form>
-<p class="expNote"><?=tr('For danmu, use the speech bubble in Niconico HTML5 or Show danmu under Flash. Save a default under Timed comments.','Niconico 仿制版的 HTML5 播放器可用气泡按钮切换弹幕，Flash 版可点击下方的“开启弹幕”。可在定时评论设置中保存默认模式。')?></p>
+<p class="expNote"><?=tr('For danmu, use the speech bubble in Niconico HTML5 or Show danmu beside or below Flash. Save a default under Timed comments.','Niconico 仿制版的 HTML5 播放器可用气泡按钮切换弹幕，Flash 版可点击旁边或下方的“开启弹幕”。可在定时评论设置中保存默认模式。')?></p>
 <p class="expNote"><?=tr('Low CPU and Basic mode use browser controls. Flash requires a compatible FLV.','低功耗与基础模式使用浏览器控件。Flash 需要兼容的 FLV 文件。')?></p>
 </div>
 <div class="experiment"><div class="flashIcon"><img src="<?=$flashSkin==='bv10'?'vlPlayer/skins/2010/img/play.png':($flashSkin==='bv09'?'img/bvplay.png':'vlPlayer/skins/2009HD/img/play.png')?>" alt=""></div>

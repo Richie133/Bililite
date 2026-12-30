@@ -33,10 +33,10 @@ function cards($list,$small=false){
  echo '</div>';
 }
 function moduleBox($key,$label,$icon,$color,$rows){
- ?><div class="wdg module" id="<?=$key?>"><div style="background:<?=$color?>"><a href="?view=videos"><img src="img/<?=$icon?>.png" alt=""><span><?=e($label)?></span></a><span class="moves"><button data-move="up" title="Move up"></button><button data-move="down" title="Move down"></button></span></div>
+ ?><div class="wdg module" id="<?=$key?>"><div style="background:<?=$color?>"><?php if($key==='recommended'):homeTabs($label,$icon);else:?><a href="?view=videos"><img src="img/<?=$icon?>.png" alt=""><span><?=e($label)?></span></a><?php endif ?><span class="moves"><button data-move="up" title="Move up"></button><button data-move="down" title="Move down"></button></span></div>
  <div><?php cards($rows,true);?></div></div><?php
 }
-function player($v,$size,$part=1){
+function player($v,$size,$part=1,$separate=false){
  global $plain,$low,$view,$bv10;
  $id=$v['id'];$p=$v['pages'][$part-1]??[];$cid=videoCid($v,$part);
  $config=['danmu'=>$view==='watch'?lab('danmu'):'off','part'=>$part,'low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
@@ -46,7 +46,7 @@ function player($v,$size,$part=1){
  <button id="simpleStart" type="button" aria-label="<?=tr('Play video','播放视频')?>"><span></span></button>
  <?php else:?><div class="vlPlayer"></div><?php endif ?>
  <noscript><a target="_blank" rel="noopener noreferrer" href="<?=e(original($id,$part))?>">Play on Bilibili</a></noscript></div>
- <?php if($view==='watch'&&!$bv10)danmuBar();
+ <?php if(!$separate&&$view==='watch'&&!$bv10)danmuBar();
 }
 function danmuBar(){
  global $low;?>

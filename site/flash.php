@@ -17,10 +17,11 @@ if($show){
  $rows=danmu(videoCid($clip,$part),true);
  $notes=flashNotes($rows??[]);
 }
+$hasNotes=$hasNotes&&(!nicoSkin($flashSkin)||arg('framed')!=='1');
 header('Content-Type: text/html; charset=utf-8');
 ?><!doctype html><html><head><title>BiliLite Flash</title><link rel="stylesheet" href="css/flash.css?v=36"></head><body class="<?=$hasNotes?'withNotes':''?>">
-<object type="application/x-shockwave-flash" data="Console8.swf?v=36" width="100%" height="100%">
-<param name="movie" value="Console8.swf?v=36">
+<object type="application/x-shockwave-flash" data="Console8.swf?v=37" width="100%" height="100%">
+<param name="movie" value="Console8.swf?v=37">
 <param name="flashvars" value="clip=<?=$id?>&amp;part=<?=$part?>&amp;seconds=<?=$seconds?>&amp;skin=<?=$flashSkin?><?php if($notes!==''): ?>&amp;motion=<?=$scroll?'scroll':'fixed'?>&amp;notes=<?=$notes?><?php endif ?>">
 <param name="allowScriptAccess" value="never">
 <param name="allowNetworking" value="internal">
