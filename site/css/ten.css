@@ -1,0 +1,113 @@
+/* BitView 2010. Source proportions apply at 960px and scale below that. */
+.bv10{font:12px Arial,sans-serif}
+.bv10 .wrapper{width:960px}
+.bv10 #masthead-container{margin-bottom:6px}
+.bv10 #bvExtras{margin:0;min-height:16px;line-height:16px}
+.bv10 #bvExtras .bvPrefs{line-height:16px}
+.bv10 .quick10{margin-top:-18px;line-height:16px}
+.bv10 #masthead-search input{box-sizing:border-box}
+#watch-headline{padding:5px 0}
+.bv10 #watch-headline h1{font:bold 20px/23px Arial;color:#333;margin:0 0 5px;max-height:none;overflow-wrap:anywhere}
+#watch-headline-user-info{line-height:1.1;font-size:14px;min-height:27px}
+#watch-username{display:inline-block;padding:5px 0;vertical-align:middle}
+#watch-video-count{color:#333;margin:0 3px;display:inline-block;padding:3px 4px 4px;vertical-align:middle;background:white;border:1px solid #eaeaea;border-radius:5px;font:13px Arial}
+#watch-video-count i{vertical-align:middle;margin-left:5px}
+#watch-headline #subscribeDiv{float:none;display:inline-block;vertical-align:middle;font:bold 12px Arial;padding:4px 9px;color:#333;border:1px solid #e0b400;background:#ffce22;background:linear-gradient(#fff9c8,#ffcf31);height:25px;border-radius:4px}
+#watch-headline #subscribeDiv[aria-pressed=true]{background:#eee;border-color:#aaa}
+#watch-more-from-user,#watch-save-menu,#watch-actions-stats{padding:8px;margin:2px 0 8px;border:1px solid #ccc;border-radius:4px;line-height:19px}
+#watch-panel{padding:10px 0 0}
+#watch-panel .actionbox{margin:0;padding:0;overflow:visible}
+#watch-actions{min-height:30px;padding-bottom:7px;position:relative}
+#watch-actions-more{float:right;white-space:nowrap;padding-bottom:1px}
+#watch-actions-left{font-size:12px}
+#watch-actions .yt-uix-button,#watch-save-menu button{cursor:pointer;box-sizing:border-box;font:12px/22px Arial;color:#333;background:#eee;background:linear-gradient(#fff,#e3e3e3);border:1px solid #ccc;border-bottom-color:#aaa;border-radius:4px;display:inline-block;padding:0 9px;margin:0 2px 3px 0;height:26px;vertical-align:middle;text-decoration:none;text-shadow:0 1px white}
+#watch-actions .yt-uix-button:hover,#watch-save-menu button:hover{border-color:#999;box-shadow:0 1px 2px #ccc}
+#watch-actions .yt-uix-button[aria-pressed=true],#watch-actions .yt-uix-button[aria-expanded=true],#watch-save-menu button[aria-pressed=true]{border-color:#999;background:#ddd;background:linear-gradient(#ccc,#eee);box-shadow:inset 0 1px 3px #aaa}
+#watch-actions .start{border-radius:4px 0 0 4px;margin-right:0}
+#watch-actions .end{border-radius:0 4px 4px 0;margin-left:-1px}
+#watch-actions .yt-uix-button-group{display:inline-block;white-space:nowrap}
+#watch-actions i,.yt-uix-expander-arrow{background:transparent url(../img/watch2010.png) no-repeat;display:inline-block;vertical-align:middle;border:0;width:16px;height:19px;padding:0}
+#watch-actions .iconLike{background-position:-136px -38px;margin-right:6px}
+#watch-actions #watch-like[aria-pressed=true] .iconLike,#watch-actions #watch-like:hover .iconLike{background-position:-136px -58px}
+#watch-actions .iconUnlike{background-position:-136px 1px}
+#watch-actions #watch-unlike[aria-pressed=true] .iconUnlike,#watch-actions #watch-unlike:hover .iconUnlike{background-position:-136px -18px}
+#watch-actions #watch-flag i{background-position:-120px -1px;width:15px;height:17px}
+#watch-actions #watch-flag:hover i{background-position:-120px -20px}
+#watch-actions #watch-insight-button{margin:0 0 0 5px;padding:0 4px;vertical-align:top}
+#watch-actions #watch-insight-button i{background:url(../img/master2010.png) -48px -160px;width:16px;height:14px}
+#watch-actions .arrowDown{display:inline-block;border:4px solid transparent;border-top-color:#444;height:0;margin-left:4px;vertical-align:-3px}
+#watch-save strong{font:bold 17px/18px Arial;vertical-align:-1px}
+.watch-view-count{margin-left:3px;line-height:25px;font-size:12px}
+.watch-view-count strong{font-size:22px}
+.yt-uix-expander-arrow{cursor:pointer;height:16px;background-position:0 -142px}
+.yt-uix-expander-arrow[aria-expanded=true],#watch-video-count[aria-expanded=true] i{background-position:-16px -142px}
+#watch-info{margin-bottom:10px;clear:both}
+#watch-description{font:12px/16px Arial;overflow-wrap:anywhere}
+#watch-description .watch-expander-head{padding:4px 5px;border-radius:5px;min-height:32px;border:1px solid #eaeaea;cursor:pointer}
+#watch-description .watch-expander-head:hover,#watch-video-count:hover{background:#d1e1fa}
+#watch-description .yt-uix-expander-arrow{float:right;margin:0 0 0 5px}
+#watch-description .watch-video-date{color:#777;border-left:1px solid #ccc;border-right:1px solid #ccc;margin:0 7px;padding:0 10px}
+#watch-description .likes{color:#060}
+#watch-description .dislikes{color:#c00}
+#myVote{padding-left:8px}
+.descPreview{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#555}
+.descriptionOpen .descPreview{display:none}
+#watch-description.descriptionOpen .watch-expander-head{min-height:16px}
+#watch-description-body{padding:4px 6px 8px}
+#watch-description-body #description{height:auto;max-height:none;font-size:13px;line-height:18px}
+#watch-description-body #description a{overflow-wrap:anywhere}
+#watch-discussion h3{font:bold 14px Arial;border-bottom:1px solid #ccc;padding:0 0 6px;margin:16px 0 7px}
+#watch-discussion h3 span{font-weight:normal;color:#777}
+.bv10 #dmBar,.bv10 #dmBar select,.bv10 #dmBar button{font-size:12px}
+.bv10 #dmBar{padding:3px 6px;border:1px solid #eaeaea;background:#fafafa;border-radius:4px}
+.bv10 #comments{font:13px/17px Arial}
+.bv10 #qlWatch{margin:0 0 10px;border-radius:4px}
+.bv10 .qlHead{padding:4px 6px;font:bold 13px/23px Arial}
+.bv10 #vtbl_desc h4{font:bold 13px Arial;margin:8px 0}
+.bv10 #related .qlRelated>a:first-child{padding:0 0 0 1px;min-height:60px;margin:0 0 5px}
+.bv10 #related .qlRelated>a:first-child:hover{background:#d1e1fa;text-decoration:none}
+.bv10 #related .qlRelated>a:hover b{text-decoration:underline}
+.bv10 #related .qlRelated img{box-sizing:content-box;padding:2px;margin:0 8px 0 0;object-fit:cover}
+.bv10 #related b,.bv10 .spotlight10 .vtitle{display:block;font:normal 13px/15px Arial;max-height:30px;overflow:hidden;margin:0 0 2px}
+.bv10 #related small{font:11px/14px Arial;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bv10 #related .video-time{position:absolute;left:4px;top:42px;background:#111;font:bold 11px/14px Arial;color:#fff;padding:0 3px;border-radius:2px}
+.bv10 .qlRelated .qlThumb{left:75px;top:34px}
+.bv10 .qlRelated:hover .video-time{visibility:hidden}
+.bv10 .qlThumb{opacity:0}
+.bv10 [data-queue]:hover .qlThumb,.bv10 .qlThumb:focus,.bv10 .qlThumb[aria-pressed=true]{opacity:1}
+.bv10 .homepage-sponsored-video:hover .video-time,.bv10 .normal-size-video:hover .video-time{visibility:hidden}
+.bv10 .homepage-block-heading{padding-top:6px}
+.bv10 .homepage-sponsored-video .vtitle{width:126px}
+.bv10 .spotlight10 .normal-size-video{margin-bottom:12px}
+.bv10 .spotlight10 h3{font-size:13px;margin-bottom:4px}
+.bv10 .spotlight10 p{margin-bottom:4px}
+.guest-editor-profile-link{margin-bottom:10px;font-size:11px}
+#homeViews{display:inline-block;vertical-align:middle;margin-right:7px}
+#homeViews button{border:none;border-radius:0;width:24px;height:20px;background:transparent url(../img/home2010.png) no-repeat 0 -20px;vertical-align:top;margin:0;padding:0}
+#homeViews button[aria-pressed=true]{background-position:0 0}
+#homeViews #gridView{background-position:-47px -20px}
+#homeViews #gridView[aria-pressed=true]{background-position:-47px 0}
+.bv10 .list10 .homepage-sponsored-video{float:none;width:auto;height:auto;min-height:82px;padding:6px 5px;border-bottom:1px dotted #ccc;overflow:hidden}
+.bv10 .list10 .homepage-sponsored-video .feedmodule-singleform-info{clear:none;overflow:hidden}
+.bv10 .list10 .homepage-sponsored-video .vtitle{width:auto;height:auto;font:bold 14px/17px Arial}
+.bv10.plain .list10 .homepage-sponsored-video{min-height:50px}
+.bv10 .homepage-sponsored-video .vw{font-size:11px}
+.bv10 .homepage-block-heading .feedmodule-updown{line-height:20px}
+.bv10 .homepage-block-heading .feedmodule-updown a{vertical-align:middle}
+.bv10 .homepage-block-heading .feedmodule-updown button{vertical-align:middle}
+.dark .bv10 #watch-headline h1,.dark #watch-description .watch-video-date,.dark .descPreview,.dark #watch-discussion h3 span{color:#ddd}
+.dark #watch-description .likes{color:#9cda89}
+.dark #watch-description .dislikes{color:#ff9797}
+.dark #watch-description .watch-expander-head,.dark .bv10 #dmBar,.dark #watch-video-count{background:#212e41;color:#eee;border-color:#485465}
+.dark #watch-description .watch-expander-head:hover,.dark .bv10 #related .qlRelated>a:first-child:hover{background:#304262}
+@media(hover:none),(max-width:800px){.bv10 .qlThumb{opacity:1}}
+@media(max-width:860px){#watch-actions-more{float:none;margin-bottom:4px}}
+@media(max-width:540px){
+ .bv10 #watch-headline h1{font-size:18px;line-height:22px}
+ #watch-actions .yt-uix-button{padding:0 6px;margin-right:1px}
+ #watch-actions .start{margin-right:0}
+ #watch-description .watch-video-date{padding:0 5px;margin:0 4px}
+ .bv10 .homepage-block-heading{height:auto;min-height:23px;font-size:14px}
+ .bv10 .homepage-block-heading .feedmodule-updown{float:none;display:block;margin-bottom:4px}
+ .bv10 .homepage-sponsored-video{height:168px}
+}

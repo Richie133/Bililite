@@ -41,3 +41,6 @@ h1{font-size:21px;margin:12px 0}
 .tvBit .flashFrame{height:370px}
 
 .xlPreview{display:inline-block;padding:7px;background:#0d233b;border-radius:5px;line-height:0}.xlPreview img{border:0}
+#players .yearRow{margin:7px 0}
+#players label{display:inline-block;width:80px;font-weight:bold}
+#players select,#players button{font:17px Arial;padding:5px}

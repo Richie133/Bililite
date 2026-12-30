@@ -10,6 +10,13 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if(!$body||strlen($body)>4096||!validParameters($body))rejectRequest();
  if(!$prefKey||!is_string($_POST['key']??null)||!hash_equals($prefKey,$_POST['key']))rejectRequest(403,'Please allow cookies and reopen TestLii.');
  $pref=$_POST['pref']??'';$val=$_POST['value']??'';
+ if($pref==='players'){
+  if(count($_POST)!==4||strlen($body)>512)rejectRequest();
+  $settings=['blHtmlYear'=>$_POST['htmlYear']??'','blFlashYear'=>$_POST['flashYear']??''];
+  foreach($settings as $value)if(!in_array($value,['auto','2009','2010'],true))rejectRequest();
+  foreach($settings as $name=>$value)setcookie($name,$value,$cookieOptions+['expires'=>time()+86400*90]);
+  header('Location: index.php?view=testlii&saved=players#players',true,303);exit;
+ }
  if($pref==='labs'){
   require_once __DIR__.'/labs.php';
   $fields=$_POST;unset($fields['pref'],$fields['key']);

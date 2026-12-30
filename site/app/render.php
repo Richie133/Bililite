@@ -37,7 +37,7 @@ function moduleBox($key,$label,$icon,$color,$rows){
  <div><?php cards($rows,true);?></div></div><?php
 }
 function player($v,$size,$part=1){
- global $plain,$low,$view;
+ global $plain,$low,$view,$bv10;
  $id=$v['id'];$p=$v['pages'][$part-1]??[];$cid=videoCid($v,$part);
  $config=['part'=>$part,'low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
  ?><div class="viewport <?=$size?>" id="screen" data-item="<?=packed($v,$part)?>" data-video="<?=e(json_encode($config))?>">
@@ -46,7 +46,10 @@ function player($v,$size,$part=1){
  <button id="simpleStart" type="button" aria-label="<?=tr('Play video','播放视频')?>"><span></span></button>
  <?php else:?><div class="vlPlayer"></div><?php endif ?>
  <noscript><a target="_blank" rel="noopener noreferrer" href="<?=e(original($id,$part))?>">Play on Bilibili</a></noscript></div>
- <?php if($view==='watch'):?>
+ <?php if($view==='watch'&&!$bv10)danmuBar();
+}
+function danmuBar(){
+ global $low;?>
  <div id="dmBar">
  <label for="dmMode"><?=tr('Danmu','弹幕')?></label>
  <select id="dmMode">
@@ -58,7 +61,7 @@ function player($v,$size,$part=1){
  <button type="button" id="dmListToggle" aria-controls="dmPane" aria-expanded="false"><?=tr('Danmu list','弹幕列表')?></button>
  </div>
  <div id="dmSlot"></div>
- <?php endif ?><?php
+ <?php
 }
 function describe($v){echo '<div class="caption"><a class="ba" href="'.watch($v).'">'.e(nameOf($v)).'</a><div>From: <a href="'.getchan($v).'">'.e(creatorName($v['author'],$v['mid'])).'</a></div><div>Uploaded: '.datefmt($v).'</div></div>';}
 function packed($v,$part=1){

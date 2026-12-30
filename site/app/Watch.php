@@ -5,8 +5,19 @@ if($part>1&&empty($v['pages']))echo '<p class="notice">'.tr('Part details unavai
 $src=original($v['id'],$part);
 $follow=digits($v['mid'])?'https://space.bilibili.com/'.$v['mid']:$src;
 ?>
+<?php if($bv10):?><div id="watch-headline-container"><div id="watch-headline"><?php endif ?>
 <h1 class="watchtitle" id="watching" data-item="<?=packed($v,$part)?>"><?=e(nameOf($v))?></h1>
-<?php if($bitview):?>
+<?php if($bv10):?>
+<div id="watch-headline-user-info">
+ <a id="watch-username" href="<?=getchan($v)?>"><strong><?=e(creatorName($v['author'],$v['mid']))?></strong></a>
+ <button id="watch-video-count" data-panel="watch-more-from-user" aria-expanded="false" aria-controls="watch-more-from-user"><?=tr('Videos','视频')?> <i class="yt-uix-expander-arrow"></i></button>
+ <button class="yel_btn" id="subscribeDiv" data-store="subs" data-item="<?=packed($v)?>"><?=tr('Subscribe','订阅')?></button>
+</div>
+<div id="watch-more-from-user" class="hidden">
+ <?php foreach($homeFeed as $extra)if($extra['mid']===$v['mid']&&$extra['id']!==$v['id']):?><a href="<?=watch($extra)?>"><?=e(nameOf($extra))?></a> · <?php endif ?>
+ <a href="<?=getchan($v)?>"><?=tr('More videos from','更多视频')?> <?=e(creatorName($v['author'],$v['mid']))?></a>
+</div></div></div>
+<?php elseif($bitview):?>
 <div class="bvByline"><a href="<?=getchan($v)?>"><b><?=e(creatorName($v['author'],$v['mid']))?></b></a>
 <button class="yel_btn" data-store="subs" data-item="<?=packed($v)?>"><?=tr('Subscribe','订阅')?></button>
 <span><?=datefmt($v)?></span></div>
@@ -16,23 +27,28 @@ $follow=digits($v['mid'])?'https://space.bilibili.com/'.$v['mid']:$src;
 if($useFlash)flashFrame($v['id'],$part);
 elseif($basicWatch)require __DIR__.'/BasicPlayer.php';
 else player($v,'full',$part);
+if($bv10){
+ require __DIR__.'/Watch2010.php';
+ if(!$basicWatch&&!$useFlash)danmuBar();
+}
 if(!$basicWatch||$useFlash):?><p class="smallprint"><a href="index.php<?=linkto(['view'=>'watch','v'=>$id,'p'=>$part,'compat'=>1])?>"><?=tr('Basic player for older browsers','旧版浏览器基础播放器')?></a></p><?php endif ?><?php
 if(flashEnabled()&&arg('compat')!=='1'):?><p class="smallprint"><?=!$useFlash?tr('No FLV for this part. Using HTML5.','此分集无 FLV，正在使用 HTML5。'):''?> <a href="?view=testlii">TestLii</a></p><?php endif ?>
 <?php if(!$useFlash&&lab('captions')!=='off'&&videoCid($v,$part)):?>
 <div id="captionTools" data-id="<?=e($v['id'])?>" data-cid="<?=videoCid($v,$part)?>" data-auto="<?=(int)(lab('captions')==='auto')?>">
 <button id="ccShow" aria-pressed="false">CC</button> <button id="ccRead"><?=tr('Transcript','字幕文本')?></button> <span id="ccStatus" role="status"></span><div id="ccList" class="hidden"></div></div>
 <?php endif ?>
+<?php if(!$bv10):?>
 <div class="actionbox">
 <div class="ratingrow"><?php if(lab('counts')!=='hidden'):?><span class="watchViews" style="float:right"><b><?=viewsText($v['views'])?></b> <?=tr('views','次播放')?></span><?php endif;stars($v,true);?></div>
 <div class="actions"><a href="#share" id="showShare"><img src="img/share.gif" alt=""><?=tr('Share','分享')?></a><button data-store="favorites" data-item="<?=packed($v)?>"><img src="img/heart0.png" alt=""><?=tr('Favorite','收藏')?></button><button data-store="later" data-item="<?=packed($v)?>"><img src="img/pl0.png" alt=""><?=tr('Watch Later','稍后再看')?></button><a href="<?=e($src)?>" target="_blank" rel="noopener"><?=tr('Bilibili','哔哩哔哩')?></a></div>
 <?php require __DIR__.'/Share.php';?>
 </div>
-<?php if($bv10)require __DIR__.'/AboutVideo.php';?>
+<?php endif ?>
 <?php if(!lab('noComments')):?>
-<div class="comtabs"><button data-tab="comments" class="chosen"><?=tr('Commentary','评论')?></button><button data-tab="stats"><?=tr('Statistics','统计')?></button></div>
+<?php if($bv10):?><div id="watch-discussion"><h3><?=tr('All Comments','所有评论')?> <span>(<?=num($v['replies'])?>)</span></h3><?php else:?><div class="comtabs"><button data-tab="comments" class="chosen"><?=tr('Commentary','评论')?></button><button data-tab="stats"><?=tr('Statistics','统计')?></button></div><?php endif ?>
 <div id="comments"><p><a href="<?=e($src)?>#reply" target="_blank" rel="noopener"><b><?=tr('Comment on Bilibili','在哔哩哔哩评论')?></b></a> · <a href="?view=login"><?=tr('Sign In','登录')?></a></p>
 <div id="replies"></div><button id="loadReplies" data-aid="<?=e($v['aid'])?>"><?=tr('Load comments','加载评论')?> (<?=num($v['replies'])?>)</button></div>
-<div id="stats" class="hidden"><p><?=num($v['views'])?> views · <?=num($v['likes'])?> likes · <?=num($v['replies'])?> comments · <?=duration($v['duration'])?></p><p><?=e($v['title'])?></p></div>
+<?php if($bv10):?></div><?php else:?><div id="stats" class="hidden"><p><?=num($v['views'])?> views · <?=num($v['likes'])?> likes · <?=num($v['replies'])?> comments · <?=duration($v['duration'])?></p><p><?=e($v['title'])?></p></div><?php endif ?>
 <?php endif ?>
 <p class="smallprint"><?php if($bv10||lab('popout')):?><a id="popPlayer" href="embed.php<?=linkto(['v'=>$id,'p'=>$part])?>" target="_blank" rel="noopener">Pop out</a> · <?php endif ?><?php if(!$useFlash&&!$basicWatch):?><button id="official"><?=tr('Switch to Bilibili player','切换到哔哩哔哩播放器')?></button> · <?php endif ?><a href="<?=e($src)?>" target="_blank" rel="noopener"><?=tr('Open original','打开原视频')?></a></p>
 </div>
@@ -48,7 +64,7 @@ if(flashEnabled()&&arg('compat')!=='1'):?><p class="smallprint"><?=!$useFlash?tr
  <button id="dmNext" type="button"><?=tr('Next','下一页')?> ›</button></div>
 </section>
 <div id="qlWatch" class="watch-passive-list"></div>
-<h3><a href="<?=getchan($v)?>">▸ &nbsp;More From: <?=e(creatorName($v['author'],$v['mid']))?></a></h3>
-<h3>▾ &nbsp;Related Videos</h3>
-<div id="related" data-id="<?=e($v['id'])?>"><?php foreach(array_slice($homeFeed,0,7) as $x): if($v['id']===$x['id']||(lab('relatedYear')&&pastCutoff($x['date'])))continue;?><div class="qlRelated" data-queue="<?=packed($x)?>"><a href="<?=watch($x)?>"><?php if(!$plain):?><img src="<?=e($x['pic'])?>" alt=""><?php endif ?><b><?=e(nameOf($x))?></b><?php if(lab('counts')!=='hidden'):?><small><?=viewsText($x['views'])?> views</small><?php endif ?></a></div><?php endforeach ?></div>
+<?php if(!$bv10):?><h3><a href="<?=getchan($v)?>">▸ &nbsp;More From: <?=e(creatorName($v['author'],$v['mid']))?></a></h3>
+<h3>▾ &nbsp;Related Videos</h3><?php else:?><h4><?=tr('Suggestions','推荐视频')?></h4><?php endif ?>
+<div id="related" aria-label="Related videos" data-id="<?=e($v['id'])?>"><?php foreach(array_slice($homeFeed,0,7) as $x): if($v['id']===$x['id']||(lab('relatedYear')&&pastCutoff($x['date'])))continue;?><div class="qlRelated" data-queue="<?=packed($x)?>"><a href="<?=watch($x)?>"><?php if(!$plain):?><img src="<?=e($x['pic'])?>" alt=""><?php endif ?><b><?=e(nameOf($x))?></b><?php if($bv10):?><small><?=e(creatorName($x['author'],$x['mid']))?></small><?php if(!$plain):?><span class="video-time"><?=duration($x['duration'])?></span><?php endif;endif ?><?php if(lab('counts')!=='hidden'):?><small><?=viewsText($x['views'])?> views</small><?php endif ?></a></div><?php endforeach ?></div>
 </div></div>

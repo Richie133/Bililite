@@ -3,6 +3,9 @@
 <div class="help"><h3>Finding videos</h3><p>Search by title, full bilibili.com/video link, BV number or AV number. Home and Catalog use a small stored selection. Live listings, category lists, channel search and video pages request Bilibili data. Results may vary by region. An unavailable live feed falls back to catalog matches.</p>
 <h3>Danmu (弹幕)</h3>
 <p>Open a video and select Scrolling, Fixed or List only below the player. Choose a timestamp to jump there. Current time returns the list to your position. Choose Off to hide everything. The comments come from Bilibili when requested. Only a sample may be available. Use the original video to post.</p>
+<h3>Player styles and ratings</h3>
+<p>In <a href="?view=testlii#players">TestLii</a>, choose separate styles for HTML5 and Flash 8 and press Save player styles. Automatic follows your layout. Switch to Flash separately if you have a compatible FLV and player.</p>
+<p>The 2010 thumbs share your private ratings with the other layouts. Three to five stars count as Like and one to two as Dislike. Click a selected thumb again to clear it. The public Bilibili like count stays separate.</p>
 <h3>Older computers</h3>
 <p>Use the Low CPU switch by the search box for browser playback controls, fewer background requests and up to two fixed comments. Changing this preference reloads the page. On older systems try List only. The official embedded player manages its own settings.</p><p>Try <a href="#" data-pref="blplain"><?=$plain?'Show thumbnails':'Text only'?></a> to reduce image loading. The classic HTML5 player requests a small MP4 on Play. If the stream is unavailable, use the official embedded player or the original video. Playback needs a browser with compatible TLS and H.264 support. No Flash is required.</p>
 <h3>Recommendations and search</h3>

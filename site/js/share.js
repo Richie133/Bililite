@@ -23,13 +23,25 @@
   panelCode.querySelector('button').textContent=zh?'复制代码':'Copy code';
  }
  function showCode(show){
+  by('embedShortcut').setAttribute('aria-expanded',show?'true':'false');
   panelCode.className=show?'':'hidden';toggle.setAttribute('aria-expanded',show?'true':'false');
   if(show){buildCode();by('embedCode').focus();by('embedCode').select();}
  }
  picker.onchange=buildCode;
  toggle.onclick=function(){showCode(panelCode.className==='hidden');};
- by('showShare').onclick=function(){by('share').className='share open';return true;};
- by('embedShortcut').onclick=function(){by('share').className='share open';showCode(true);return true;};
+ by('showShare').onclick=function(){
+  var visible=by('share').className==='share open'&&by('watch-panel');
+  by('share').className=visible?'share':'share open';
+  this.setAttribute('aria-expanded',visible?'false':'true');
+  if(visible)showCode(false);
+  return true;
+ };
+ by('embedShortcut').onclick=function(){
+  var close=by('watch-panel')&&panelCode.className!=='hidden';
+  by('share').className=close?'share':'share open';
+  by('showShare').setAttribute('aria-expanded',close?'false':'true');
+  showCode(!close);return true;
+ };
  function fallback(){status.textContent=zh?'请复制上方链接，在应用中粘贴。':'Copy the link above and paste it into your app.';}
  function share(){
   status.textContent='';

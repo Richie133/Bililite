@@ -15,7 +15,7 @@
 <?php foreach(['h_recommended'=>tr('Recommended for You','为你推荐'),'h_mostpop'=>tr('Most Popular','最受欢迎')] as $key=>$heading):?>
 <div class="module homepage-content-block" id="homepage-content-block-<?=$key?>">
 <div class="homepage-block-heading"><a href="?view=videos"><span><?=$heading?></span></a>
-<span class="feedmodule-updown"><a href="#options" data-show="options"><?=tr('Edit','编辑')?></a><button data-move="up" title="Move up">▲</button><button data-move="down" title="Move down">▼</button></span></div>
+<span class="feedmodule-updown"><?php if($key==='h_recommended'):?><span id="homeViews"><button type="button" id="listView" aria-pressed="false" aria-label="<?=tr('List view','列表视图')?>" title="<?=tr('List view','列表视图')?>"></button><button type="button" id="gridView" aria-pressed="true" aria-label="<?=tr('Grid view','网格视图')?>" title="<?=tr('Grid view','网格视图')?>"></button></span><?php endif ?><a href="#options" data-show="options"><?=tr('Edit','编辑')?></a><button data-move="up" title="Move up">▲</button><button data-move="down" title="Move down">▼</button></span></div>
 <div class="homepage-sub-block-contents">
 <?php if($key==='h_recommended'){
  foreach(array_slice($homeFeed,0,8) as $entry)bvEntry($entry,'homepage-sponsored-video');
@@ -36,7 +36,7 @@
 <div class="homepage-side-block spotlight10">
 <div class="homepage-block-heading"><?=$title?></div>
 <?php if(!$idx):?><h3><?=tr('BiliLite Picks','编辑推荐')?></h3>
-<p><?=tr('Animation, games and more from Bilibili creators.','来自哔哩哔哩创作者的动画、游戏等精选视频。')?></p><?php endif ?>
+<p><?=tr('Animation, games and more from Bilibili creators.','来自哔哩哔哩创作者的动画、游戏等精选视频。')?></p><div class="guest-editor-profile-link"><?=tr('Presented by','推荐者')?> <a href="?view=help">BiliLite</a></div><?php endif ?>
 <?php foreach(array_slice($homeFeed,8+4*$idx,4) as $entry)bvEntry($entry,'normal-size-video');?>
 <div class="cl"></div></div>
 <?php endforeach ?>

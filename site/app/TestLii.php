@@ -20,12 +20,31 @@
 <div class="experiment layoutChoice">
  <div class="layoutPreview"><img src="img/bitlite.png" width="104" height="40" alt="BiliLite"></div>
  <h3><?=tr('Site layout','网站布局')?> <small><?=$bv10?'BitView 2010':($bitview?'BitView 2009':tr('Classic','经典'))?></small></h3>
- <p><?=tr('Choose the 2009 tabs or the streamlined 2010 search header, Spotlight sidebar and player. The 2010 controls work in HTML5 and Flash 8.','选择 BitView 2009 或 2010 版布局。切换布局不会更改播放器设置。')?></p>
+ <p><?=tr('Choose the page design here. Pick your player controls separately below.','选择 BitView 2009 或 2010 版布局。切换布局不会更改播放器设置。')?></p>
  <p class="expNote"><?=tr('BitView source code provided by','BitView 源代码由')?> <a href="https://github.com/AaBb2323" rel="noreferrer">AaBb2323</a><?=tr('.',' 提供。')?></p>
  <?php experiment('blbitview',$bitview&&!$bv10,tr('Switch to BitView 2009','切换到 BitView 2009'),tr('Restore classic layout','恢复经典布局'));?>
  <?php experiment('blbitview',$bv10,tr('Switch to BitView 2010','切换到 BitView 2010'),tr('Restore classic layout','恢复经典布局'),'2');?>
 </div>
-<div class="experiment"><div class="flashIcon"><img src="<?=$bv10?'vlPlayer/skins/2010/img/play.png':($bitview?'img/bvplay.png':'vlPlayer/skins/2009HD/img/play.png')?>" alt=""></div>
+<div class="experiment" id="players">
+<h3><?=tr('Player style','播放器样式')?></h3>
+<p><?=tr('Choose a year for each player. Automatic follows the site layout.','分别选择播放器年份。自动模式跟随网站布局。')?></p>
+<form action="testlii.php" method="post" id="playerYears">
+<input type="hidden" name="pref" value="players"><input type="hidden" name="key" value="<?=e($prefKey)?>">
+<?php foreach(['htmlYear'=>['HTML5','blHtmlYear'],'flashYear'=>['Flash 8','blFlashYear']] as $field=>$setting):
+ $chosen=$_COOKIE[$setting[1]]??'auto';if(!in_array($chosen,['2009','2010'],true))$chosen='auto'; ?>
+<div class="yearRow"><label for="<?=$field?>"><?=$setting[0]?></label>
+<select name="<?=$field?>" id="<?=$field?>">
+<option value="auto" <?=$chosen==='auto'?'selected':''?>><?=tr('Automatic','自动')?> (<?=$bv10?'2010':($bitview?'2009':tr('Classic','经典'))?>)</option>
+<option value="2009" <?=$chosen==='2009'?'selected':''?>>BitView 2009</option>
+<option value="2010" <?=$chosen==='2010'?'selected':''?>>BitView 2010</option>
+</select></div>
+<?php endforeach ?>
+<button type="submit" class="yel_btn"><?=tr('Save player styles','保存播放器样式')?></button>
+<?php if(arg('saved')==='players'):?><span role="status"><?=tr('Saved.','已保存。')?> <a href="index.php"><?=tr('Home','首页')?></a></span><?php endif ?>
+</form>
+<p class="expNote"><?=tr('Low CPU and Basic mode use browser controls. Flash requires a compatible FLV.','低功耗与基础模式使用浏览器控件。Flash 需要兼容的 FLV 文件。')?></p>
+</div>
+<div class="experiment"><div class="flashIcon"><img src="<?=$flashSkin==='bv10'?'vlPlayer/skins/2010/img/play.png':($flashSkin==='bv09'?'img/bvplay.png':'vlPlayer/skins/2009HD/img/play.png')?>" alt=""></div>
 <h3><?=tr('Flash Player','Flash 播放器')?> <small><?=flashEnabled()?'Flash 8':'HTML5'?></small></h3>
 <p><?=tr('Use Flash 8 controls for compatible FLV videos on PS3 and Wii. Other videos keep the standard player.','PS3 和 Wii 可使用 Flash 8 控件播放兼容的 FLV 视频。其他视频仍使用默认播放器。')?></p>
 <p class="expNote"><?=tr('Flash is discontinued. Use an isolated legacy setup. For online video, run the LAN companion on a PC.','Flash 已停止支持。请在隔离的旧设备环境中使用。实时转换需要电脑上的局域网服务。')?></p>

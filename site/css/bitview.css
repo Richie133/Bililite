@@ -85,8 +85,6 @@
 .bitview .actions a,.bitview .actions button{float:none;display:inline-block;width:24%;line-height:26px;height:28px;font-weight:bold;text-align:center;padding:0}
 .bitview #vtbl_desc h3{font-size:14px;background:#eee!important;padding:4px 6px}
 .bitview .flashFrame{height:400px}
-.bitview .vlPlayer2009 .vlPlay{background-image:url(../img/bvplay.png)}
-.bitview .vlPlayer2009 .vlHdIcon,.bitview .vlPlayer2009 .vlcBtn>s,.bitview .vlPlayer2009 .vlcBtn>s>i{background-image:url(../img/bvbuttons.png)}
 .bitview footer{border:0;border-top:1px solid #ccc;background:#f7f7f7;border-radius:0}
 .bitview .pagehead{font:bold 19px/24px Arial}
 .bitview .experiments{font-size:15px}

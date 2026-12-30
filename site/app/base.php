@@ -103,6 +103,14 @@ function earlyBrowser(){
 }
 $bv10=($_COOKIE['blbitview']??'')==='2';
 $bitview=$bv10||($_COOKIE['blbitview']??'')==='1';
+// 'auto' preserves previous installations. An explicit choice is independent of page layout.
+function playerSkin($choice,$layout){
+ if($choice==='2009')return 'bv09';
+ if($choice==='2010')return 'bv10';
+ return $layout==='2'?'bv10':($layout==='1'?'bv09':'classic');
+}
+$htmlSkin=playerSkin($_COOKIE['blHtmlYear']??'auto',$_COOKIE['blbitview']??'0');
+$flashSkin=playerSkin($_COOKIE['blFlashYear']??'auto',$_COOKIE['blbitview']??'0');
 $brandImage=$bitview?'img/bitlite.png':'img/logo.png';
 function oldChrome(){
  return (bool)preg_match('~\b(?:Chrome|Chromium)/([1-9]|1[0-9]|2[0-5])\.~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512));

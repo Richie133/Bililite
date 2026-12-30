@@ -4,7 +4,7 @@ Open `console.php` in the console browser. The front page also detects common PL
 
 **TestLii → Switch to Flash** saves the preference on that browser for 90 days. Use **Switch to HTML5** to undo it. The compact header experiment applies to the regular website. Cookies must be enabled.
 
-**TestLii → Switch to BitView 2009** or **Switch to BitView 2010** changes the console header and Flash controls together. Choose **Restore classic layout** to undo it. Both looks are embedded in the same Flash 8 file. Switching the layout leaves the player setting unchanged. Thanks to [AaBb2323](https://github.com/AaBb2323) for providing the BitView source code.
+In **TestLii → Player style**, select BitView 2009 or BitView 2010 for **Flash 8**, then click **Save player styles**. Select **Switch to Flash** to enable playback. The console header can change independently. **Automatic** follows the layout. The same SWF includes both skins. Thanks to [AaBb2323](https://github.com/AaBb2323) for providing the BitView source code.
 
 The experimental ActionScript 2 player supports the MidLii 2009HD controls and both BitView designs. The 2010 Flash skin includes the source artwork, a turquoise full-width seek bar, volume slider and restart control. Browser-only pop-out and theater controls stay in HTML5. It has play, pause, restart, seek and mute. It uses a same-origin FLV and never takes a URL from the user. Seeking depends on buffered content and duration metadata. Danmu is a separate list in console mode. The public iframe always uses HTML5.
 

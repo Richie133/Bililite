@@ -67,6 +67,45 @@ function paint(){
  if(s.getElementsByTagName('button').length)txt(by('rating'),n?n+(zh?'/5 本机评分':'/5 on this browser'):(zh?'我的评分':'Your rating'));
  });
 }
+// Use BitView's three-star cutoff. Keep the exact previous star value until a vote changes.
+if(by('watch-like')){
+ var voteId=JSON.parse(attr(by('watching'),'item')).id;
+ var displayVote=function(){
+  var n=Number(rates[voteId])||0,like=n>=3,dislike=n===1||n===2;
+  by('watch-like').setAttribute('aria-pressed',String(like));
+  by('watch-unlike').setAttribute('aria-pressed',String(dislike));
+  by('myVote').className=like?'likes':dislike?'dislikes':'';
+  txt(by('myVote'),like?(zh?'本机已喜欢':'Liked on this browser'):dislike?(zh?'本机不喜欢':'Disliked on this browser'):'');
+ };
+ on('#watch-like, #watch-unlike',function(x){
+  rates=get('rates',{});
+  if(x.getAttribute('aria-pressed')==='true')delete rates[voteId];
+  else rates[voteId]=x.id==='watch-like'?5:1;
+  put('rates',rates);displayVote();paint();
+ });
+ if(window.addEventListener)window.addEventListener('storage',function(e){
+  if(e.key==='bl2.rates'||e.key===null){delete memory.rates;rates=get('rates',{});displayVote();}
+ },false);
+ displayVote();
+}
+on('[data-panel]',function(btn){
+ var target=by(attr(btn,'panel')),open=btn.getAttribute('aria-expanded')!=='true';
+ target.className=open?'':'hidden';btn.setAttribute('aria-expanded',String(open));
+ if(btn.id==='moreDescription')by('watch-description').className=open?'descriptionOpen':'';
+});
+if(by('homeViews')){
+ var recommended=by('homepage-content-block-h_recommended').querySelector('.homepage-sub-block-contents');
+ var showList=function(list){
+  recommended.className='homepage-sub-block-contents'+(list?' list10':'');
+  by('listView').setAttribute('aria-pressed',String(list));by('gridView').setAttribute('aria-pressed',String(!list));
+ };
+ on('#homeViews button',function(b){var list=b.id==='listView';showList(list);put('home2010',{list:list});});
+ showList(get('home2010',{}).list===true);
+}
+if(by('moreDescription'))by('moreDescription').parentNode.onclick=function(e){
+ var el=(e||window.event).target;
+ if(el.tagName!=='A'&&el.tagName!=='BUTTON')by('moreDescription').click();
+};
 paint();on('.rate',function(b){var id=attr(b.parentNode,'stars'),n=+attr(b,'n');rates[id]=rates[id]===n?0:n;put('rates',rates);paint();});
 function index(k,a,v){var key=k==='subs'?'mid':'id';for(var i=0;i<a.length;i++)if(a[i][key]===v[key])return i;return -1;}
 var opts=by('discovery')?JSON.parse(attr(by('discovery'),'config')).options:{};
@@ -77,7 +116,7 @@ if(by('watching')&&opts.pause!=='1'){
 }
 each('[data-store]',function(x){
  var k=attr(x,'store'),v=JSON.parse(attr(x,'item')),labels=zh?{subs:['订阅','已订阅'],favorites:['收藏','已收藏'],later:['稍后再看','已加入']}:{subs:['Subscribe','Subscribed'],favorites:['Favorite','Favorited'],later:['Watch Later','Queued']},orig=x.innerHTML;
- function update(){if(index(k,get(k,[]),v)>=0)txt(x,labels[k][1]);else x.innerHTML=orig;}
+ function update(){var saved=index(k,get(k,[]),v)>=0;x.setAttribute('aria-pressed',String(saved));if(saved)txt(x,labels[k][1]);else x.innerHTML=orig;}
  update();x.onclick=function(){var a=get(k,[]),i=index(k,a,v);if(i<0)a.unshift(v);else a.splice(i,1);put(k,a);update();};
 });
 function safeImage(u){return typeof u==='string'&&(/^(covers\/BV[a-zA-Z0-9]{10}\.jpg)$/.test(u)||/^https:\/\/i\d{1,2}\.hdslb\.com\/bfs\/[a-zA-Z0-9_.\/-]+@320w_180h_1c\.jpg$/.test(u));}
@@ -105,7 +144,12 @@ if(opts.noRelated!=='1'&&by('related')&&!/(^| )low( |$)/.test(d.body.className))
  if(!a||!a.length)return;
  window.blRelated=a;if(window.blLearn)window.blLearn();
  var parent=by('related');parent.innerHTML='';
- a.forEach(function(v){var wrap=add(parent,'div'),row=add(wrap,'a');wrap.className='qlRelated';wrap.setAttribute('data-queue',JSON.stringify(v));row.href='?view=watch&v='+encodeURIComponent(v.id);if(safeImage(v.pic))add(row,'img').src=v.pic;add(row,'b',v.title);if(v.views)add(row,'small',v.views+' views');});if(window.blQueueBind)window.blQueueBind(parent);
+ a.forEach(function(v){var wrap=add(parent,'div'),row=add(wrap,'a');wrap.className='qlRelated';wrap.setAttribute('data-queue',JSON.stringify(v));row.href='?view=watch&v='+encodeURIComponent(v.id);if(safeImage(v.pic))add(row,'img').src=v.pic;add(row,'b',v.title);
+ if(by('watch-panel')){
+  add(row,'small',v.author);
+  if(v.pic&&v.duration)add(row,'span',v.duration).className='video-time';
+ }
+ if(v.views)add(row,'small',v.views+' views');});if(window.blQueueBind)window.blQueueBind(parent);
 });
 var page=1;
 on('#loadReplies',function(b){

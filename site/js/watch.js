@@ -82,7 +82,7 @@
   }else{
    window.vlpv=2;
    if(!window.jQuery||!window.VLPlayer||!window.VLPSkin){official();return;}
-   inst=new VLPlayer({src:'',preview:data.preview,duration:data.duration,videoUrl:data.url,skin:'vlPlayer/skins/'+(/\bbv10\b/.test(d.body.className)?'2010':'2009HD'),adjust:false,autoplay:false,expand:button?expand:null});
+   inst=new VLPlayer({src:'',preview:data.preview,duration:data.duration,videoUrl:data.url,skin:'vlPlayer/skins/'+(/\bskin-bv10\b/.test(d.body.className)?'2010':'2009HD'),adjust:false,autoplay:false,expand:button?expand:null});
    video=inst.videoObj;play=inst.play;inst.play=function(){start();};
    setTimeout(function(){if(!switched&&!inst.obj.hasClass('initialized'))official();},11000);
   }

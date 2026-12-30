@@ -6,7 +6,13 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ## BitView 2010 and recommendations
 
-Open **TestLii → Switch to BitView 2010** for the 2010 masthead, Spotlight sidebar and matching player. **Switch to Flash** selects the 2010 Flash 8 skin for compatible FLVs. Use the [PC companion guide](console/README.md) for consoles. **Restore classic layout** brings back the original BiliLite layout.
+Open **TestLii → Player style**. Choose **BitView 2009** or **BitView 2010** separately for HTML5 and Flash 8, then select **Save player styles**. A saved year stays in effect when you switch between Classic, BitView 2009 and BitView 2010. Choose **Automatic** for either player to make it follow the layout again. These settings last 90 days in this browser.
+
+![Independent HTML5 and Flash 8 choices](screenshots/player-styles.jpg)
+
+**Switch to Flash** selects the playback engine separately. Flash needs a compatible FLV and a legacy environment. See the [PC companion guide](console/README.md). Low CPU and Basic modes keep native controls. Public embeds, the TV HTML5 interface and the official Bilibili player have their own controls.
+
+Choose **Switch to BitView 2010** for the 960-pixel page, Spotlight column, grid/list switch and watch toolbar. **Like** and **Dislike** record private votes in this browser. Click the selected thumb again to clear it. Existing ratings of 3–5 stars show as Like and 1–2 stars as Dislike. New votes map to five or one star in the other layouts. The Bilibili likes link shows the upstream count and opens the original video. BiliLite has no public dislike count.
 
 Play a video using the local HTML5 player, then return to Home. Recommendations use viewing activity on this device without signing in. Use the arrow keys and Enter to choose search suggestions. In **TestLii → yt2009 experiments** you can pause learning, clear recommendations or choose online suggestions. [Feature coverage and limitations](YT2009.md) explains the three desktop layouts and their shared options.
 
@@ -14,6 +20,8 @@ Thanks to [AaBb2323](https://github.com/AaBb2323) for providing the BitView sour
 
 ![2010 homepage with personalized picks](screenshots/bitview-2010.jpg)
 ![2010 watch page and HTML5 controls](screenshots/player-2010.jpg)
+[2009 controls on the 2010 page](screenshots/2010-player-2009.jpg) · [2010 controls on Classic](screenshots/classic-player-2010.jpg)
+
 ![2010 Flash 8 port playing a test clip in Ruffle](screenshots/flash-2010.png)
 
 [Search suggestions](screenshots/suggestions-2010.jpg) · [TestLii settings](screenshots/labs-2010.jpg) · [Classic picks](screenshots/recommended-classic.jpg) · [2009 picks](screenshots/recommended-2009.jpg)
@@ -41,12 +49,12 @@ Chrome 6 uses a native basic player. IE 1–4 and Firefox 1.5–2 receive a simp
 
 ## BitView 2009
 
-Open **TestLii → Switch to BitView 2009** for the BiliLite wordmark, 2009 header, video lists and player artwork. Choose **Restore classic layout** to switch back. Each browser remembers its layout and player separately for 90 days.
+Open **TestLii → Switch to BitView 2009** for the BiliLite wordmark, 2009 header and video lists. Choose **Restore classic layout** to switch back. Each browser remembers its layout and player separately for 90 days.
 
 ![BitView 2009 home page](screenshots/bitview-home.jpg)
 ![TestLii layout and player settings](screenshots/testlii.png)
 
-Choose **Switch to Flash** to use the matching Flash 8 controls with compatible FLV files. This screenshot shows the SWF in an emulator.
+Choose **Switch to Flash** to use the selected Flash 8 controls with compatible FLV files. This screenshot shows the SWF in an emulator.
 
 ![BiliLite Flash 8 start screen with the BitView skin](screenshots/bitview-flash.png)
 
@@ -98,7 +106,7 @@ Open [the local homepage](http://127.0.0.1:8080/). The built-in server is for de
 
 ## Accounts and sharing
 
-Phone pairing and desktop profile authorization use an approved Bilibili web application. See [account setup](SETUP.md). Never commit credentials. Likes, posting and following take place on Bilibili. The private star ratings, history, saved channels and favorites use browser storage and remain on a shared device after logout.
+Phone pairing and desktop profile authorization use an approved Bilibili web application. See [account setup](SETUP.md). Never commit credentials. Public likes, posting and following take place on Bilibili. The private star ratings, history, saved channels and favorites use browser storage and remain on a shared device after logout.
 
 Share an original video link through QQ, WeChat, Qzone or Weibo. WeChat QR codes are generated locally. On a supported phone, choose an installed app from the share sheet.
 

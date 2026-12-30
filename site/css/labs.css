@@ -115,3 +115,14 @@
 #labs label input:not([type=checkbox]){display:block;max-width:92%;padding:3px 5px;border:1px solid #aaa}
 #labs #forgetPlayed{white-space:normal}
 .seekShot{position:absolute;bottom:59px;width:128px;height:72px;background:#111 no-repeat;border:2px solid #fff;pointer-events:none;visibility:hidden;z-index:9}
+.skin-bv09 .vlPlayer2009 .vlPlay{background-image:url(../img/bvplay.png)}
+.skin-bv09 .vlPlayer2009 .vlHdIcon,.skin-bv09 .vlPlayer2009 .vlcBtn>s,.skin-bv09 .vlPlayer2009 .vlcBtn>s>i{background-image:url(../img/bvbuttons.png)}
+.skin-bv10 .viewport.mini,.skin-bv10 .viewport.full{padding-bottom:calc(56.25% + 30px)}
+.skin-bv10.low .viewport{padding-bottom:56.25%}
+#players form{display:block;margin:10px 0}
+#players .yearRow{display:inline-block;margin:4px 14px 5px 0;white-space:nowrap}
+#players label{display:inline-block;min-width:56px;font:bold 13px Arial}
+#players select{font:13px Arial;padding:4px 5px;border:1px solid #999;border-radius:3px}
+#players .yel_btn{padding:4px 11px;font-size:13px;vertical-align:middle;float:none}
+#players [role=status]{font:bold 12px Arial;margin-left:8px}
+@media(max-width:540px){#players .yearRow{display:block}}

@@ -66,8 +66,8 @@ if(!empty($watchData['pages'])&&$watchPart>count($watchData['pages']))$watchPart
 <title>BiliLite - <?=e($watchData?nameOf($watchData):($nav[$active]??ucfirst($view)))?></title>
 <?php if($view==='home'||$watchData)pageCard($watchData,$watchPart); ?>
 <link rel="stylesheet" href="css/m.css"><link rel="stylesheet" href="css/lite.css?v=27"><link rel="stylesheet" href="css/edition.css?v=33"><link rel="stylesheet" href="css/playback.css?v=31">
-<?php if($bitview):?><link rel="stylesheet" href="css/bitview.css?v=33"><?php endif ?><?php if($basicWatch):?><link rel="stylesheet" href="css/basic.css"><?php endif ?><link rel="stylesheet" href="css/quicklist.css?v=33"><link rel="stylesheet" href="css/labs.css?v=34"><?php if($bv10&&$usePlayer&&!$low):?><link rel="stylesheet" href="vlPlayer/skins/2010/skin.css?v=34"><?php endif ?></head>
-<body class="<?=trim(($bv10?'bv10 ':'').(lab('stay')?'stay ':'').(lab('noBanner')?'noBanner ':'').(lab('list')||($bv10&&$q!=='')?'listResults ':'').($bitview?('bitview '.($compact?'bvCompact ':'')):'').($plain?'plain ':'').($low?'low':''))?>">
+<?php if($bitview):?><link rel="stylesheet" href="css/bitview.css?v=35"><?php endif ?><?php if($basicWatch):?><link rel="stylesheet" href="css/basic.css"><?php endif ?><link rel="stylesheet" href="css/quicklist.css?v=33"><link rel="stylesheet" href="css/labs.css?v=35"><?php if($htmlSkin==='bv10'&&$usePlayer&&!$low):?><link rel="stylesheet" href="vlPlayer/skins/2010/skin.css?v=34"><?php endif ?><?php if($bv10):?><link rel="stylesheet" href="css/ten.css?v=35"><?php endif ?></head>
+<body class="<?=trim('skin-'.$htmlSkin.' '.($bv10?'bv10 ':'').(lab('stay')?'stay ':'').(lab('noBanner')?'noBanner ':'').(lab('list')||($bv10&&$q!=='')?'listResults ':'').($bitview?('bitview '.($compact?'bvCompact ':'')):'').($plain?'plain ':'').($low?'low':''))?>">
 <div class="wrapper">
 <?php if($bv10)require __DIR__.'/app/Header2010.php';else require __DIR__.($bitview?'/app/BitViewHeader.php':($compact?'/app/Compact.php':'/app/Header.php'));
 if(!lab('noDoodles')&&!$bitview&&$view==='home'&&($_COOKIE['blny27']??'')!=='hide')require __DIR__.'/app/Banner.php';?>
@@ -86,15 +86,15 @@ if(!lab('noDoodles')&&!$bitview&&$view==='home'&&($_COOKIE['blny27']??'')!=='hid
 <div><b>Your Account</b><br><a href="?view=quicklist">QuickList</a> &nbsp; <a href="?view=library">Favorites</a> &nbsp; <a href="?view=library&amp;tab=subs">Subscriptions</a><br><a href="?view=library&amp;tab=history">Watch history</a> &nbsp; <a href="?view=login">Sign In</a></div></div></footer>
 </div>
 <?php require __DIR__.'/app/Discovery.php';?>
-<script src="js/site.js?v=34"></script>
+<script src="js/site.js?v=35"></script>
 <script src="js/quicklist.js?v=33"></script>
 <script src="js/discovery.js?v=34"></script>
 <?php if($view==='channel'&&!lab('neutral')&&!lab('defaultFace')&&!$plain&&!$low):?><script src="js/palette.js?v=27"></script><?php endif ?>
-<?php if($view==='watch'):?><script src="js/share.js?v=34"></script><?php endif ?>
+<?php if($view==='watch'):?><script src="js/share.js?v=35"></script><?php endif ?>
 <?php if($view==='watch'&&lab('captions')!=='off'):?><script defer src="js/captions.js?v=34"></script><?php endif ?>
 <?php if($usePlayer):?>
-<?php if(!$low):?><script src="js/jquery.js"></script><script src="vlPlayer/main19.js?v=31"></script><script src="vlPlayer/skins/<?=$bv10?'2010':'2009HD'?>/skin.js?v=34"></script><?php endif ?>
-<script src="js/watch.js?v=34"></script>
+<?php if(!$low):?><script src="js/jquery.js"></script><script src="vlPlayer/main19.js?v=31"></script><script src="vlPlayer/skins/<?=$htmlSkin==='bv10'?'2010':'2009HD'?>/skin.js?v=34"></script><?php endif ?>
+<script src="js/watch.js?v=35"></script>
 <?php endif ?>
 <?php if($usePlayer&&!$low&&!$plain&&lab('storyboard')):?><script src="js/storyboard.js?v=34"></script><?php endif ?>
 </body></html>

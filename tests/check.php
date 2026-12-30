@@ -84,3 +84,6 @@ check(!visibleRow(['date'=>strtotime('2011-01-01')])&&visibleRow(['date'=>strtot
 check(!visibleRow(['title'=>'A game'])&&!visibleRow(['mid'=>'12345'])&&visibleRow(['title'=>'Space']),'video and creator exclusions');
 check(creatorName('中文','555')==='UID 555'&&lab('quality')==='80'&&lab('suggest')==='local','creator display and validated settings');
 $labs=$defaults;
+check(playerSkin('2010','0')==='bv10'&&playerSkin('2009','2')==='bv09','explicit player overrides layout');
+check(playerSkin('auto','0')==='classic'&&playerSkin('auto','1')==='bv09'&&playerSkin('auto','2')==='bv10','automatic player follows layout');
+check(playerSkin([], '2')==='bv10'&&playerSkin('unknown', null)==='classic','malformed preferences fall back safely');
