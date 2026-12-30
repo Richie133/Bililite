@@ -34,5 +34,11 @@ with tempfile.TemporaryDirectory() as tmp:
     stage+=bitmap(25,'bvlogo','bitlite.png',['-resize','130x50!'],130,50)
     for i,(name,x,y) in enumerate([('play',0,0),('pause',30,0),('volume',90,0),('mute',120,25)]):
         stage+=bitmap(21+i,'bv'+name,'bvbuttons.png',['-crop',f'60x50+{x*2}+{y*2}','+repage','-resize','42x35!'],42,35)
+    # The 2010 source's sprite sheet is rasterized for Flash 8 and old browsers.
+    assets=player/'skins/2010/img'
+    for i,(name,y) in enumerate([('play',0),('pause',24),('volume',48),('mute',120)]):
+        stage+=bitmap(31+i,'ten'+name,'sprites.png',['-crop',f'29x24+0+{y}','+repage','-resize','34x28!'],34,28)
+    stage+=bitmap(35,'tenstart','play.png',['-resize','112x77!'],112,77)
+    stage+=bitmap(36,'tenknob','sprites.png',['-crop','16x16+107+408','+repage'],16,16)
     body=body[:offset]+stage+body[offset:]
     (root/'site/Console8.swf').write_bytes(b'CWS\x08'+struct.pack('<I',len(body)+8)+zlib.compress(body,9))

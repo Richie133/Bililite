@@ -6,6 +6,11 @@ class ConsolePlayer {
  static var connection:NetConnection;
  static var output:Sound;
  static var bitview:Boolean;
+ static var ten:Boolean;
+ static var knob:MovieClip;
+ static var buffer:MovieClip;
+ static var volumeBar:MovieClip;
+ static var savedVolume:Number;
  static var brand:MovieClip;
  static var movie:Video;
  static var length:Number;
@@ -28,7 +33,7 @@ class ConsolePlayer {
   l._x=x;l._y=y;return l;
  }
  static function icon(mc:MovieClip,name:String){
-  mc.attachBitmap(BitmapData.loadBitmap((bitview?"bv":"")+name),1,"auto",false);
+  mc.attachBitmap(BitmapData.loadBitmap((ten?"ten":(bitview?"bv":""))+name),1,"auto",false);
  }
  static function label(name:String,depth:Number,x:Number,y:Number,w:Number,size:Number):TextField{
   _root.createTextField(name,depth,x,y,w,30);
@@ -45,6 +50,11 @@ class ConsolePlayer {
   var t:Number=started?stream.time:0;
   if(isNaN(t))t=0;
   clock.text=timecode(t)+" / "+(length>0?timecode(length):"--:--");
+  if(ten){
+   knob._x=length>0?Math.min(624,624*t/length):0;
+   buffer._xscale=started&&stream.bytesTotal>0?Math.min(100,100*stream.bytesLoaded/stream.bytesTotal):0;
+   volumeBar._xscale=output.getVolume();
+  }
   progress._xscale=length>0?Math.min(100,t*100/length):0;
  }
  static function idle(note:String){
@@ -83,6 +93,7 @@ class ConsolePlayer {
   stream=new NetStream(connection);stream.setBufferTime(2);
   movie=_root.screen;movie.attachVideo(stream);movie.smoothing=false;
   output=new Sound();
+  ten=String(_root.skin)=="bv10";
   bitview=String(_root.skin)=="bv09";
   if(bitview){
    brand=layer("wordmark",9,255,34);
@@ -90,6 +101,31 @@ class ConsolePlayer {
    icon(brand,"logo");
   }
   var bar:MovieClip=layer("bar",10,0,360);
+  if(ten){
+   // BitView 2010 — full-width timeline over a silver, left-aligned transport.
+   box(bar,0,0,640,10,0x888888,100);
+   for(var line:Number=0;line<30;line++)box(bar,0,10+line,640,1,0xFAFAFA-0x010101*Math.floor(line*1.45),100);
+   box(bar,38,10,1,30,0xBDBDBD,100);box(bar,152,10,1,30,0xBDBDBD,100);
+   buffer=layer("downloaded",21,0,361);box(buffer,0,0,640,9,0x9ACBCB,100);
+   progress=layer("progress",22,0,361);box(progress,0,0,640,9,0x09DBE3,100);
+   knob=layer("knob",23,0,358);icon(knob,"knob");
+   var seek10:MovieClip=layer("rail",24,0,357);box(seek10,0,0,640,15,0,0);
+   seek10.onRelease=function(){
+    if(ConsolePlayer.started&&ConsolePlayer.length>0)ConsolePlayer.stream.seek(Math.floor(ConsolePlayer.length*this._xmouse/640));
+   };
+   playBtn=layer("transport",15,2,371);muteBtn=layer("muteControl",16,40,371);icon(muteBtn,"volume");
+   box(bar,79,23,64,4,0x999999,100);
+   volumeBar=layer("volumeLevel",25,79,383);box(volumeBar,0,0,64,4,0x09DBE3,100);
+   var adjust:MovieClip=layer("adjust",26,79,372);box(adjust,0,0,64,28,0,0);
+   adjust.onRelease=function(){ConsolePlayer.output.setVolume(Math.round(100*this._xmouse/64));
+    ConsolePlayer.icon(ConsolePlayer.muteBtn,ConsolePlayer.output.getVolume()>0?"volume":"mute");ConsolePlayer.refresh();};
+   clock=label("counter",13,155,375,132,13);clock.textColor=0x222222;
+   var replay:MovieClip=layer("restart",17,578,371);
+   box(replay,0,0,62,29,0xCCCCCC,60);box(replay,21,6,3,16,0x333333,100);
+   replay.beginFill(0x333333);replay.moveTo(24,14);replay.lineTo(40,6);replay.lineTo(40,22);replay.endFill();
+   replay.onRelease=function(){if(ConsolePlayer.started)ConsolePlayer.stream.seek(0);else ConsolePlayer.toggle();};
+   message=label("statusText",14,8,282,624,18);
+  }else{
   for(var j:Number=0;j<40;j++)box(bar,0,j,640,1,0xffffff-0x010101*Math.floor(j*1.85),100);
   box(bar,0,0,640,1,0x989898,100);
   box(bar,56,16,335,9,0x424242,100);
@@ -105,12 +141,14 @@ class ConsolePlayer {
   box(back,0,0,40,36,0xAAAAAA,60);box(back,7,9,3,17,0x333333,100);
   back.beginFill(0x333333);back.moveTo(10,17);back.lineTo(29,8);back.lineTo(29,26);back.endFill();
   back.onRelease=function(){if(ConsolePlayer.started)ConsolePlayer.stream.seek(0);};
+  }
   var area:MovieClip=layer("area",18,0,0);box(area,0,0,640,360,0,0);
-  startBtn=layer("startIcon",19,267,140);icon(startBtn,"start");
+  startBtn=layer("startIcon",19,ten?264:267,ten?142:140);icon(startBtn,"start");
   startBtn.onRelease=area.onRelease=playBtn.onRelease=function(){ConsolePlayer.toggle();};
   muteBtn.onRelease=function(){
    var mute:Boolean=ConsolePlayer.output.getVolume()>0;
-   ConsolePlayer.output.setVolume(mute?0:100);ConsolePlayer.icon(ConsolePlayer.muteBtn,mute?"mute":"volume");
+   if(mute)ConsolePlayer.savedVolume=ConsolePlayer.output.getVolume();
+   ConsolePlayer.output.setVolume(mute?0:(ConsolePlayer.savedVolume>0?ConsolePlayer.savedVolume:100));ConsolePlayer.icon(ConsolePlayer.muteBtn,mute?"mute":"volume");
   };
   stream.onMetaData=function(meta:Object){if(meta.duration>0)ConsolePlayer.length=meta.duration;};
   stream.onStatus=function(event:Object){
@@ -118,7 +156,7 @@ class ConsolePlayer {
    if(event.code=="NetStream.Play.Stop")ConsolePlayer.idle("Replay");
    if(event.level=="error")ConsolePlayer.idle("Video unavailable. Check your LAN companion or FLV file.");
   };
-  idle(bitview?"Press Play":"BiliLite   /   Press Play");refresh();
+  idle(ten?"":bitview?"Press Play":"BiliLite   /   Press Play");refresh();
   setInterval(refresh,500);
  }
 }

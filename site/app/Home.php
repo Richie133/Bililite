@@ -1,11 +1,11 @@
-<?php defined('BL') or exit; $feat=$catalog[9];?>
+<?php defined('BL') or exit; $feat=$homeFeed[9]??$homeFeed[0];?>
 <section class="h_l">
 <div class="custom"><a href="#options" data-show="options"><img src="img/addh.png" alt="+"> <?=tr('Add / Remove Modules','增删模块')?></a></div>
 <div id="options" class="hidden"></div>
 <div id="modules">
-<?php moduleBox('recommended',tr('Recommended Videos','推荐视频'),'rec','#edede9',array_slice($catalog,0,8));
-moduleBox('featured',tr('Featured Videos','精选视频'),'ft','#dceaff',array_slice($catalog,8,8));
-moduleBox('popular',tr('More Videos','更多视频'),'pop','#f9dbd5',array_slice($catalog,16,8));?>
+<?php moduleBox('recommended',tr('Recommended Videos','推荐视频'),'rec','#edede9',array_slice($homeFeed,0,8));
+moduleBox('featured',tr('Featured Videos','精选视频'),'ft','#dceaff',array_slice($homeFeed,8,8));
+moduleBox('popular',tr('More Videos','更多视频'),'pop','#f9dbd5',array_slice($homeFeed,16,8));?>
 </div></section>
 <aside class="h_r">
 <?php if($bitview):?><div class="bvHeading"><?=tr('Spotlight','精选推荐')?></div><?php endif ?>

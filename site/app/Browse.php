@@ -4,7 +4,8 @@ $channels=$view==='channels';$cat=(int)arg('c');$live=arg('live')==='1';
 $cats=$channels?[0=>'All Channels',1=>'Animators',138=>'Comedians',21=>'Directors',4=>'Gamers',188=>'Tech Creators',3=>'Musicians',202=>'Reporters',211=>'Food Creators']:$categories;
 if(!isset($cats[$cat]))$cat=0;
 $tabs=$channels?['views'=>'Most Viewed','alpha'=>'By Name','replies'=>'Most Discussed','likes'=>'Top Rated']:['date'=>'Newest','views'=>'Most Viewed','replies'=>'Most Discussed','likes'=>'Top Rated'];
-$sort=arg('sort','views');if(!isset($tabs[$sort]))$sort='views';
+if(!$channels)$tabs['oldest']='Oldest';
+$sort=arg('sort',!$channels&&lab('oldFirst')?'oldest':'views');if(!isset($tabs[$sort]))$sort='views';
 $period=(int)arg('days');if(!in_array($period,[0,1,7,30]))$period=0;
 $opts=['view'=>$view,'sort'=>$sort,'days'=>$period,'c'=>$cat,'q'=>$q,'live'=>(int)$live];
 $lost=false;$rows=[];$results=[];$next=false;$remote=false;
@@ -33,10 +34,11 @@ if($q!==''){
  $results=feed($page);$remote=(bool)$results;$lost=!$remote;$next=$remote&&$page<100;
  if(!$results)$results=$catalog;
 }else $results=$catalog;
+$results=array_filter($results,'visibleRow');
 if($period)$results=array_filter($results,function($v)use($period){return $v['date']>=time()-86400*$period;});
 if($channels){foreach($results as $r)if($r['mid']!=='')$rows[$r['mid']]=$r;}
 else $rows=$results;
-usort($rows,function($a,$b)use($sort){return $sort==='alpha'?strcasecmp($a['author'],$b['author']):(($b['fans']??$b[$sort])<=>($a['fans']??$a[$sort]));});
+usort($rows,function($a,$b)use($sort){if($sort==='oldest')return $a['date']<=>$b['date'];return $sort==='alpha'?strcasecmp($a['author'],$b['author']):(($b['fans']??$b[$sort])<=>($a['fans']??$a[$sort]));});
 if(!$remote){$next=count($rows)>16*$page;$rows=array_slice($rows,($page-1)*16,16);}
 ?>
 <div class="vc_l"><div class="vc_cats"><div><?=tr('Categories','分类')?></div><ul>
@@ -44,14 +46,14 @@ if(!$remote){$next=count($rows)>16*$page;$rows=array_slice($rows,($page-1)*16,16
 </ul></div>
 <p class="browseLinks"><a href="?view=<?=$view?>&amp;live=1"><?=tr('Live listings','实时列表')?></a> · <a href="?view=<?=$view?>"><?=tr('Catalog','精选')?></a></p>
 </div>
-<div class="vc_r"><div class="vc_hd"><ul>
+<div class="vc_r"><?php if($q!==''):?><div id="searchRelated"></div><?php endif ?><div class="vc_hd"><ul>
 <?php foreach($tabs as $k=>$label):?><li><a <?=$k===$sort?'class="current"':''?> href="<?=linkto(['sort'=>$k]+$opts)?>"><?=$label?></a></li><?php endforeach ?>
 </ul></div>
 <div class="vc_nav"><div style="float:left">in <strong><?=e($q!==''?'“'.$q.'”':($cat?$cats[$cat]:($live?'Live listings':($channels?'All Channels':'All Categories'))))?></strong></div>
 <div class="vc_nav_r"><ul><?php if(!$channels||$q===''): foreach([1=>'Today',7=>'This Week',30=>'This Month',0=>'All Time'] as $d=>$label):?><li><a href="<?=linkto(['days'=>$d]+$opts)?>"><?=$d===$period?'<b class="currentDate">'.$label.'</b>':$label?></a></li><?php endforeach;endif ?></ul></div></div>
 <?php if($lost)fallback();if(!empty($fromVideos))echo '<p class="s vw">Showing creators of matching videos.</p>';
 if($channels):?><div class="vc_channels">
-<?php foreach($rows as $v):?><div><a href="<?=getchan($v)?>"><?=e($v['author'])?></a><div><a href="<?=getchan($v)?>"><?=avatar($v,80)?></a><div class="numbers"><?php if(isset($v['fans'])):?><?=num($v['videos'])?><br>Videos<br><br><?=num($v['fans'])?><br>Followers<?php else:?><?=num($v['views'])?><br>Views<br><br><?=num($v['likes'])?><br>Likes<?php endif ?></div></div></div><?php endforeach ?></div>
+<?php foreach($rows as $v):?><div><a href="<?=getchan($v)?>"><?=e(creatorName($v['author'],$v['mid']))?></a><div><a href="<?=getchan($v)?>"><?=avatar($v,80)?></a><div class="numbers"><?php if(isset($v['fans'])):?><?=num($v['videos'])?><br>Videos<br><br><?=num($v['fans'])?><br>Followers<?php else:?><?=num($v['views'])?><br>Views<br><br><?=num($v['likes'])?><br>Likes<?php endif ?></div></div></div><?php endforeach ?></div>
 <?php else:cards($rows);endif ?>
 <div class="cl"></div>
 <?php if(!$rows):?><p>No results in this selection. <a href="?view=<?=$view?>">Show all</a></p><?php endif ?>

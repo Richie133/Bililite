@@ -28,8 +28,8 @@
  }
  picker.onchange=buildCode;
  toggle.onclick=function(){showCode(panelCode.className==='hidden');};
- by('showShare').onclick=function(){by('share').className='share';return true;};
- by('embedShortcut').onclick=function(){by('share').className='share';showCode(true);return true;};
+ by('showShare').onclick=function(){by('share').className='share open';return true;};
+ by('embedShortcut').onclick=function(){by('share').className='share open';showCode(true);return true;};
  function fallback(){status.textContent=zh?'请复制上方链接，在应用中粘贴。':'Copy the link above and paste it into your app.';}
  function share(){
   status.textContent='';

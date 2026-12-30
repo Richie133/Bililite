@@ -1,6 +1,7 @@
 <?php
 // BiliLite. Adapted from the MidLii page structure and Syugen's lookup model.
 defined('BL') or exit;
+require_once __DIR__.'/labs.php';
 date_default_timezone_set('Asia/Shanghai');
 function arg($k,$default=''){return isset($_GET[$k])&&is_string($_GET[$k])?trim($_GET[$k]):$default;}
 function e($s){return htmlspecialchars((string)$s, ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -24,7 +25,7 @@ function api($path){
  $isMedia=strpos($path,'player/playurl?')===0;
  $remaining=$isMedia?12000:(int)(1000*($end-microtime(true)));
  if($remaining<500)return null;
- if(!preg_match('~^(?:web-interface/(?:view|search/type|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/playurl|v2/reply)\?[^\s#]+$~D',$path))return null;
+ if(!preg_match('~^(?:web-interface/(?:view|search/type|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/(?:playurl|v2|videoshot)|v2/reply)\?[^\s#]+$~D',$path))return null;
  if(!function_exists('curl_init')||!empty($GLOBALS['offline']))return null;
  $c=curl_init('https://api.bilibili.com/x/'.$path);
  $s='';
@@ -49,9 +50,9 @@ function normalized($v){
  'views'=>(int)($s['view']??$v['play']??0),'replies'=>(int)($s['reply']??$v['review']??0),
  'likes'=>(int)($s['like']??$v['like']??0),'duration'=>$v['duration']??0,
  'date'=>(int)($v['pubdate']??strtotime($v['create']??'')),'desc'=>(string)($v['desc']??$v['description']??''),
- 'cid'=>(string)($v['cid']??''),'pages'=>$v['pages']??[]];
+ 'cat'=>(int)($v['tid']??0),'cid'=>(string)($v['cid']??''),'pages'=>$v['pages']??[]];
  if(isset($GLOBALS['byid'][$id])){
- $a=$GLOBALS['byid'][$id];$x['en']=$a['en'];$x['pic']=$a['pic'];$x['face']=$a['face']?:$x['face'];
+ $a=$GLOBALS['byid'][$id];$x['cat']=$a['cat'];$x['en']=$a['en'];$x['pic']=$a['pic'];$x['face']=$a['face']?:$x['face'];
  }
  return $x;
 }
@@ -77,7 +78,7 @@ function videoCid($v,$part){
 }
 function mediaURL($id,$cid){
  if(!vid($id)||!digits($cid))return '';
- $d=api('player/playurl?'.refid($id).'&cid='.$cid.'&qn=16&fnval=1&platform=html5');
+ $d=api('player/playurl?'.refid($id).'&cid='.$cid.'&qn='.lab('quality').'&fnval=1&platform=html5');
  $src=$d['durl'][0]['url']??'';
  if(($d['format']??'')!=='mp4'||!is_array($d['durl']??null)||count($d['durl'])!==1||!empty($d['is_preview'])||!allowedStream($src))return '';
  return $src;
@@ -89,9 +90,9 @@ function getvideo($id){
 }
 function getchan($v){return linkto(['view'=>'channel','mid'=>$v['mid'],'name'=>$v['author'],'v'=>$v['id']]);}
 function datefmt($v){return $v['date']?date('M j, Y',$v['date']):'Bilibili';}
-function nameOf($v){return !$GLOBALS['cn']&&!empty($v['en'])?$v['en']:$v['title'];}
+function nameOf($v){$title= !$GLOBALS['cn']&&!empty($v['en'])?$v['en']:$v['title'];return lab('cleanTitle')?(trim(preg_replace('/#[^\s#]+#?/u','',$title))?:$title):$title;}
 function avatar($v,$size=64){
- $pic=$v['face']??'';
+ $pic=lab('defaultFace')?'':($v['face']??'');
  return $pic&&!$GLOBALS['plain']?'<img class="portrait" alt="" src="'.e($pic).'" width="'.$size.'" height="'.$size.'">':'<span class="anon" style="width:'.$size.'px;height:'.$size.'px;line-height:'.$size.'px">BL</span>';
 }
 function tr($a,$b){return $GLOBALS['cn']?$b:$a;}
@@ -100,7 +101,8 @@ $xl=($_COOKIE['blxl']??'')==='1';
 function earlyBrowser(){
  return preg_match('~(?:MSIE[ /][1-4](?:\.|;|$)|Microsoft Internet Explorer [1-4]|Firefox/[12]\.|^Mozilla/1\.0 .*Windows)~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512))===1;
 }
-$bitview=($_COOKIE['blbitview']??'')==='1';
+$bv10=($_COOKIE['blbitview']??'')==='2';
+$bitview=$bv10||($_COOKIE['blbitview']??'')==='1';
 $brandImage=$bitview?'img/bitlite.png':'img/logo.png';
 function oldChrome(){
  return (bool)preg_match('~\b(?:Chrome|Chromium)/([1-9]|1[0-9]|2[0-5])\.~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512));
@@ -130,4 +132,8 @@ function flashReady($id,$part){
 }
 function flashFrame($id,$part){
  echo '<iframe class="flashFrame" title="BiliLite Flash 8" frameborder="0" scrolling="no" src="flash.php'.linkto(['v'=>$id,'p'=>$part]).'"></iframe>';
+}
+function discoveryItem($v){
+ return ['id'=>$v['id'],'mid'=>$v['mid'],'part'=>1,'pic'=>$v['pic'],'title'=>nameOf($v),'author'=>creatorName($v['author'],$v['mid']),
+  'category'=>(int)($v['cat']??0),'duration'=>duration($v['duration']),'date'=>datefmt($v),'views'=>viewsText($v['views']),'likes'=>(int)$v['likes']];
 }

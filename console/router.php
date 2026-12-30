@@ -33,7 +33,7 @@ if(in_array($path,['/xl.php','/legacy.php','/flash.php','/console.php','/testlii
  exit;
 }
 if($_SERVER['REQUEST_METHOD']==='POST')stopLan(405);
-if(preg_match('~^/(?:img/[A-Za-z0-9_-]+\.(?:png|gif|svg)|covers/BV[A-Za-z0-9]{10}\.jpg|css/[a-z]+\.css|js/(?:qrcode|phone|site|xl|basic)\.js|Console8\.swf|vlPlayer/skins/2009HD/img/play\.png)$~D',$path)&&is_file($site.$path)){
+if(preg_match('~^/(?:img/[A-Za-z0-9_-]+\.(?:png|gif|svg)|covers/BV[A-Za-z0-9]{10}\.jpg|css/[a-z]+\.css|js/(?:qrcode|phone|site|xl|basic)\.js|Console8\.swf|vlPlayer/skins/(?:2009HD|2010)/img/play\.png)$~D',$path)&&is_file($site.$path)){
  $types=['swf'=>'application/x-shockwave-flash','css'=>'text/css','png'=>'image/png','jpg'=>'image/jpeg','gif'=>'image/gif','svg'=>'image/svg+xml','js'=>'text/javascript'];
  header('Content-Type: '.$types[pathinfo($path,PATHINFO_EXTENSION)]);
  header('X-Content-Type-Options: nosniff');

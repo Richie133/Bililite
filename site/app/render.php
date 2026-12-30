@@ -22,9 +22,9 @@ function card($v,$small=false){
 <a href="<?=watch($v)?>"><img class="vid_th" alt="" loading="lazy" src="<?=e($v['pic']?:$GLOBALS['brandImage'])?>" width="<?=$w?>" height="<?=$h?>"></a>
 </div><?php else:?><span class="qlInline" data-queue="<?=packed($v)?>"></span><?php endif ?>
 <a href="<?=watch($v)?>" title="<?=e($v['title'])?>" class="ba"><?=e(nameOf($v))?></a>
-<?php if($small): ?><div class="s vw"><?=datefmt($v)?></div><?php endif ?>
-<div class="vw s"><?=num($v['views'])?> views</div>
-<a class="ch_l s" href="<?=getchan($v)?>"><?=e($v['author'])?></a>
+<?php if($small&&!lab('noTimes')): ?><div class="s vw"><?=datefmt($v)?></div><?php endif ?>
+<?php if(lab('counts')!=='hidden'):?><div class="vw s"><?=viewsText($v['views'])?> views</div><?php endif ?>
+<a class="ch_l s" href="<?=getchan($v)?>"><?=e(creatorName($v['author'],$v['mid']))?></a>
 <div class="s_r"><?php stars($v) ?></div></div>
 <?php }
 function cards($list,$small=false){
@@ -40,7 +40,7 @@ function player($v,$size,$part=1){
  global $plain,$low,$view;
  $id=$v['id'];$p=$v['pages'][$part-1]??[];$cid=videoCid($v,$part);
  $config=['part'=>$part,'low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
- ?><div class="viewport <?=$size?>" id="screen" data-video="<?=e(json_encode($config))?>">
+ ?><div class="viewport <?=$size?>" id="screen" data-item="<?=packed($v,$part)?>" data-video="<?=e(json_encode($config))?>">
  <?php if($low):?>
  <video id="simpleVideo" preload="none" playsinline webkit-playsinline<?=!empty($config['preview'])?' poster="'.e($config['preview']).'"':''?>></video>
  <button id="simpleStart" type="button" aria-label="<?=tr('Play video','播放视频')?>"><span></span></button>
@@ -60,9 +60,9 @@ function player($v,$size,$part=1){
  <div id="dmSlot"></div>
  <?php endif ?><?php
 }
-function describe($v){echo '<div class="caption"><a class="ba" href="'.watch($v).'">'.e(nameOf($v)).'</a><div>From: <a href="'.getchan($v).'">'.e($v['author']).'</a></div><div>Uploaded: '.datefmt($v).'</div></div>';}
+function describe($v){echo '<div class="caption"><a class="ba" href="'.watch($v).'">'.e(nameOf($v)).'</a><div>From: <a href="'.getchan($v).'">'.e(creatorName($v['author'],$v['mid'])).'</a></div><div>Uploaded: '.datefmt($v).'</div></div>';}
 function packed($v,$part=1){
- return e(json_encode(['part'=>(int)$part,'title'=>nameOf($v),'id'=>$v['id'],'author'=>$v['author'],'mid'=>$v['mid'],'pic'=>$v['pic']],JSON_INVALID_UTF8_SUBSTITUTE));
+ return e(json_encode(['category'=>(int)($v['cat']??0),'part'=>(int)$part,'title'=>nameOf($v),'id'=>$v['id'],'author'=>$v['author'],'mid'=>$v['mid'],'pic'=>$v['pic']],JSON_INVALID_UTF8_SUBSTITUTE));
 }
 function sidebox($title,$html,$color='#edede9'){
  echo '<div class="wdg"><div style="background:'.$color.'"><span>'.e($title).'</span></div><div>'.$html.'</div></div>';

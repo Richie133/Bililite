@@ -4,6 +4,20 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
+## BitView 2010 and recommendations
+
+Open **TestLii → Switch to BitView 2010** for the 2010 masthead, Spotlight sidebar and matching player. **Switch to Flash** selects the 2010 Flash 8 skin for compatible FLVs. Use the [PC companion guide](console/README.md) for consoles. **Restore classic layout** brings back the original BiliLite layout.
+
+Play a video using the local HTML5 player, then return to Home. Recommendations use viewing activity on this device without signing in. Use the arrow keys and Enter to choose search suggestions. In **TestLii → yt2009 experiments** you can pause learning, clear recommendations or choose online suggestions. [Feature coverage and limitations](YT2009.md) explains the three desktop layouts and their shared options.
+
+Thanks to [AaBb2323](https://github.com/AaBb2323) for providing the BitView source code and [ftde0](https://github.com/ftde0/yt2009) for yt2009.
+
+![2010 homepage with personalized picks](screenshots/bitview-2010.jpg)
+![2010 watch page and HTML5 controls](screenshots/player-2010.jpg)
+![2010 Flash 8 port playing a test clip in Ruffle](screenshots/flash-2010.png)
+
+[Search suggestions](screenshots/suggestions-2010.jpg) · [TestLii settings](screenshots/labs-2010.jpg) · [Classic picks](screenshots/recommended-classic.jpg) · [2009 picks](screenshots/recommended-2009.jpg)
+
 ## QuickList
 
 Click **+** on a thumbnail. Both Classic and BitView show the same QuickList in this browser, separate from Watch Later. Open QuickList to reorder up to 100 entries, sort by title, copy selections to Favorites, remove entries or use **Play all**. The watch sidebar also has Previous and Next. Automatic advance depends on the local HTML5 player receiving the video end event. Official frames and Flash need manual navigation. Browsers can require a click to start playback.

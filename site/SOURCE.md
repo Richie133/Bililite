@@ -112,3 +112,9 @@ The supplied database dumps and backend are excluded.
 BiliLite XL adapts the layout and proportions of xl/index.htm, xl-base and xl-default from [ftde0/yt2009](https://github.com/ftde0/yt2009/tree/fbc68e401c748603c5107290903421cb8e058386/xl). Its BiliLite branding, PHP menu, focus navigation, data sources and player integration are new. The Apache 2.0 license is in YT2009-LICENSE.txt. No upstream bridge SWFs, network scripts or login handlers are used.
 
 The BitView layout uses the supplied masthead, watch, home_modules and my_quicklist templates and CSS as references. Thanks to [AaBb2323](https://github.com/AaBb2323) for the BitView source. QuickList uses browser storage in both BiliLite layouts. No upstream user database or SQL operations are included.
+
+## BitView 2010
+
+BitView source code provided by [AaBb2323](https://github.com/AaBb2323). The 2010 masthead, home and watch layouts adapt the supplied templates and styles for BiliLite. The HTML5 skin uses the 2010 controls CSS and local images, including the play overlay and a rasterized copy of the vector controls. BiliLite supplies the event bindings. The Flash 8 port embeds scaled artwork from that same skin. The supplied backend, database, remote end-screen scripts and account handling are excluded.
+
+The shared experiments adapt features from [ftde0/yt2009](https://github.com/ftde0/yt2009). See YT2009-LICENSE.txt. The repository includes a feature guide in YT2009.md.

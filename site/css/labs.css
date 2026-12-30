@@ -1,0 +1,117 @@
+/* Shared experiments */
+#labs{clear:both;padding-top:20px;font:13px/1.5 Arial,sans-serif}
+#labs p{font:13px/1.5 Arial;margin:8px 0}
+#labs fieldset{border:1px solid #ccc;padding:10px 14px;margin:15px 0;min-width:0}
+#labs legend{font:bold 15px Arial;padding:0 5px}
+#labs label{display:inline-block;width:49%;vertical-align:middle;margin:5px 0}
+#labs select,#labs input{font:13px Arial;max-width:100%;vertical-align:middle}
+#labs button{margin:2px 7px 5px 0;font-size:13px}
+.labJump{float:right;font:bold 13px/22px Arial}
+.layoutChoice form{display:inline-block;margin-right:20px}
+#searchRelated:not(:empty){border-bottom:1px solid #ddd;margin-bottom:10px;padding:6px 0;font-size:13px}
+#searchRelated a{margin-left:12px;display:inline-block;text-overflow:ellipsis;max-width:180px;overflow:hidden;white-space:nowrap;vertical-align:middle}
+.suggestMenu{position:absolute;z-index:9500;background:#fff;color:#111;border:1px solid #888;box-shadow:0 3px 4px #0003;font:14px/20px Arial;box-sizing:border-box}
+.suggestMenu>div{padding:4px 7px;cursor:pointer;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.suggestMenu small{float:right;font-size:11px;color:#777}
+.suggestMenu>div:hover,.suggestMenu>div[aria-selected=true]{background:#d5e5ff;color:#111}
+.because{font:12px/20px Arial;margin:2px 0 8px}
+.because button,.stamp{background:none;border:none;color:#03c;cursor:pointer;font:12px Arial}
+.because button{float:right}
+.replyAvatar{width:32px;height:32px;float:left;margin:0 8px 5px 0}
+#curtain{position:fixed;left:0;top:0;width:100%;height:100%;background:#000;opacity:.88;z-index:901;cursor:pointer;border:0}
+.basicScreen{position:relative}
+.noBanner .creatorBanner{background-image:none!important;background-color:#505861!important}
+.stay .vlControls{visibility:visible!important;opacity:1!important;display:block!important}
+.listResults #vc_videos>.item{display:block;width:100%;margin:0 0 12px 0;float:none;clear:both;padding-bottom:10px;border-bottom:1px solid #eee}
+.listResults #vc_videos .item .th{float:left;width:30%;max-width:172px;padding:0;height:96px;margin-right:12px}
+.listResults #vc_videos .item .ba{font-size:15px;height:auto;line-height:18px;margin-bottom:6px}
+.dark .suggestMenu{background:#1c2634;color:#eef;border-color:#61738b}
+.dark .suggestMenu>div:hover,.dark .suggestMenu>div[aria-selected=true]{background:#39557b;color:white}
+.dark .because button,.dark .stamp{color:#9dc7ff}
+/* BitView 2010 masthead, homepage and watch modules */
+.bv10{color:#333;font:13px Arial,sans-serif}
+.bv10 a{color:#03c}
+.bv10 #masthead-container{margin:0 auto 10px;border-bottom:1px solid #f3f3f3}
+.bv10 #masthead{padding:9px 0 12px;font:13px Arial}
+#masthead-logo{width:110px;float:left;margin-right:10px;line-height:0}
+.bv10 #masthead-utility{float:right;margin:13px 0 0 15px;white-space:nowrap}
+.bv10 #masthead-utility a{padding:0 .55em}
+.bv10 #masthead-utility .upload10{margin-right:60px}
+.bv10 #masthead-search{background:transparent;overflow:hidden;zoom:1;border:none;margin:0;padding:8px 0 0}
+.bv10 #masthead-search button{float:right;margin-left:5px;height:25px;font:bold 12px Arial;padding:0 12px;color:#333;background:#eee;background:linear-gradient(#fff,#ddd);border:1px solid #b0b0b0;border-radius:3px}
+.bv10 #masthead-search div{overflow:hidden;padding:0 5px;background:white;border:1px solid;border-color:#8c8c8c #999 #ccc #8c8c8c}
+.bv10 #masthead-search input{display:block;font:15px/23px Arial;height:23px;border:0;width:100%;padding:0;background:white;color:#111}
+.bv10 #bvExtras{margin:-8px 0 0 0;text-align:right;min-height:22px}
+.bv10 .quick10{float:left;margin:-22px 0 0;font:11px/22px Arial}
+.bv10 #bvExtras .bvPrefs{float:none;display:inline-block;margin-right:12px}
+.bv10 .bottom_wrapper{margin-top:4px}
+#iyt-login-suggest-box .yt-alert{position:relative;margin:5px 0 10px;padding:2px 24px 2px 4px;overflow:hidden;border:1px solid #ccc;background:#eee;background:linear-gradient(#f0f0f0 60%,#d9d9d9);border-radius:3px}
+#iyt-login-suggest-box .yt-alert-content{font:bold 13px Arial;padding:7px 5px;overflow:hidden}
+.signup-promo-message{font-size:1.5em;margin-bottom:10px}
+#iyt-login-suggest-box .yel_btn{display:inline-block;float:none;padding:4px 10px;color:#333;font-size:12px;margin-right:10px}
+#iyt-login-suggest-box span{font:12px Arial}
+#closePromo{position:absolute;right:5px;top:3px;border:0;background:none;color:#777;font:bold 18px Arial}
+.bv10 .homepage-sponsored-video .vtitle{width:130px}
+.bv10 .homepage-block-heading{font:bold 16px/20px Arial}
+.bv10 .homepage-block-heading>a{color:inherit}
+.bv10 .homepage-sponsored-video .vfacets{font:11px/14px Arial}
+.bv10 .homepage-sponsored-video{height:164px}
+.bv10 .videoIconWrapperOuter{padding:3px;border-radius:2px}
+.spotlight10 h3{font:bold 14px Arial;margin:7px 0}
+.spotlight10 p{font:12px/16px Arial;margin:4px 0 11px;color:#555}
+.spotlight10 .normal-size-video{width:100%;float:none;clear:both;margin:0 0 10px;min-height:64px}
+.spotlight10 .videoIconWrapperOuter{width:94px;margin-right:8px}
+.spotlight10 .vfacets{font:11px/13px Arial}
+.bv10 .watchtitle{font:bold 22px/27px Arial;margin:5px 0}
+.bv10 .bvByline{margin:0 0 6px}
+.bv10 .bvByline a{background:#eee;border:1px solid #ccc;padding:4px 7px;border-radius:3px;color:#333}
+.bv10 #vtbl_desc h3{margin:0 0 8px;padding:0 0 6px;color:inherit;background:none!important;border-bottom:1px solid #ccc}
+.bv10 #related{border:0;padding:0;max-height:none;height:auto}
+.bv10 #related img{width:94px;height:54px;background:#eee;padding:2px;border:1px solid #ccc}
+.bv10 #related a{font:13px/16px Arial}
+.bv10 .description{margin:12px 0 15px;border-bottom:1px solid #ccc;font:13px/17px Arial}
+.bv10 .actionbox .actions a,.bv10 .actionbox .actions button{width:23%;margin:0 .5%;background:#eee;background:linear-gradient(#fff,#e0e0e0);border:1px solid #bbb;border-radius:3px;color:#333;font-size:12px;box-sizing:border-box}
+.bv10 .watchViews{font:18px Arial}
+.bv10 .actionbox #share{display:none}
+.bv10 .actionbox #share.open{display:block}
+.bv10 .viewport.full{padding-bottom:61%}
+.bv10.low .viewport.full{padding-bottom:56.25%}
+.bv10 #vtbl.expanded .viewport.full{padding-bottom:59.5%}
+.bv10 #vtbl.expanded #vtbl_pl{width:100%}
+.dark .bv10 #iyt-login-suggest-box .yt-alert,.dark .bv10 #masthead-search div,.dark .bv10 #masthead-search input{background:#26374a;color:#eee}
+.dark .bv10 .spotlight10 p,.dark .bv10 #closePromo{color:#ddd}
+.dark .bv10 .bvByline a,.dark .bv10 .actionbox .actions a,.dark .bv10 .actionbox .actions button{background:#374558;color:#fff}
+@media(max-width:800px){
+ .bv10 #masthead-utility .upload10{margin-right:10px}
+ .bv10 #masthead-utility a{padding:0 .35em}
+ .bv10 #masthead-search{clear:both}
+ .bv10 .quick10{display:none}
+ .bv10 #bvExtras{text-align:left}
+ #labs label{width:100%}
+}
+@media(max-width:540px){
+ .bv10 #masthead-utility{font:12px/22px Arial;white-space:normal;max-width:60%;margin:8px 0 0}
+ .bv10 #masthead-utility .upload10{margin:0}
+ .bv10 #masthead-utility a{padding:0 3px}
+ .bv10 #masthead-logo{margin-right:0;width:30%}
+ .bv10 #masthead-logo img{max-width:100%;height:auto}
+ .signup-promo-message{font-size:16px}
+ .bv10 .homepage-sponsored-video{height:176px}
+ .bv10 .vtitle{width:96%}
+ .bv10 .actionbox .actions a,.bv10 .actionbox .actions button{font-size:11px}
+ .labJump{float:none}
+}
+.dark #masthead-logo img,.dark .bvMark img{background:#fff;border-radius:4px}
+.localRecent{clear:both;margin:9px 0;line-height:20px;font:12px Arial}
+.localRecent a{margin:0 7px;display:inline-block;white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+#captionTools{margin:7px 0;font:13px Arial}
+#ccShow[aria-pressed=true]{color:#fff;background:#333}
+#ccList{max-height:200px;overflow:auto;margin:6px 0}
+#ccList button{display:block;text-align:left;background:none;color:#03c;border:0;padding:4px;line-height:17px}
+.dark #ccList button{color:#9dc7ff}
+.ccLayer{position:absolute;z-index:4;left:2%;right:2%;bottom:17%;text-align:center;pointer-events:none}
+.ccLayer span{font:17px/1.4 Arial;color:white;background:#111;background:rgba(0,0,0,.83);white-space:pre-line}
+.guestProfile{font:12px/24px Arial;color:#777;overflow-wrap:anywhere}
+#labs label input:not([type=checkbox]){display:block;max-width:92%;padding:3px 5px;border:1px solid #aaa}
+#labs #forgetPlayed{white-space:normal}
+.seekShot{position:absolute;bottom:59px;width:128px;height:72px;background:#111 no-repeat;border:2px solid #fff;pointer-events:none;visibility:hidden;z-index:9}

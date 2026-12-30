@@ -32,3 +32,7 @@ Only the verified public profile is transferred. Pairing uses an encrypted tempo
 - For the classic interface keep JavaScript enabled. An older browser may lack current certificate support, MP4 decoding or support for the official embed.
 - Home can show the included catalog even when the host cannot reach Bilibili. Test search, a video and timed comments separately. The public comment feed uses api.bilibili.com or comment.bilibili.com. Video delivery goes directly to the user's browser.
 - If a client ID or secret changes, replace it only in the private server configuration.
+
+## Upgrading to the 2010 layout
+
+Back up any site-specific account settings and local media. Extract the InfinityFree archive directly into the domain's existing htdocs folder. The root must contain index.php, testlii.php and Console8.swf alongside app, css, js and vlPlayer. Replace the old scripts and SWF together. Preserve any host-specific account configuration. Reload TestLii and choose BitView 2010. Use Switch to Flash only on a compatible legacy installation. No database migration or server build is needed.

@@ -51,7 +51,7 @@ check(!flashEnabled()&&!flashReady('unknown',1),'Flash starts off and requires e
 $swf=file_get_contents(__DIR__.'/../site/Console8.swf');
 check(substr($swf,0,4)==="CWS\x08"&&strlen(gzuncompress(substr($swf,8)))+8===unpack('V',substr($swf,4,4))[1],'compiled Flash 8 file header and length');
 $movie=gzuncompress(substr($swf,8));
-foreach(['bv09','bvlogo','bvstart','bvplay','bvpause','bvvolume','bvmute','start','play','pause'] as $asset){
+foreach(['bv10','tenstart','tenplay','tenpause','tenmute','tenvolume','tenknob','bv09','bvlogo','bvstart','bvplay','bvpause','bvvolume','bvmute','start','play','pause'] as $asset){
  check(strpos($movie,$asset."\0")!==false,'Flash 8 contains '.$asset);
 }
 require __DIR__.'/../site/app/previews.php';
@@ -73,3 +73,14 @@ foreach($catalog as $clip){
  if(strpos($body,'og:image')===false||strpos($body,e(publicWatch($clip['id'],1)))===false||!is_file(__DIR__.'/../docs/'.$clip['pic']))throw new RuntimeException('missing share card');
 }
 check(true,'all catalog share cards and covers');
+require __DIR__.'/../site/app/captions.php';
+check(captionSource('//i0.hdslb.com/bfs/subtitle/abc123.json')==='https://i0.hdslb.com/bfs/subtitle/abc123.json','public JSON caption URL');
+check(!captionSource('https://i0.hdslb.com.example.com/bfs/subtitle/a.json')&&!captionSource('https://i0.hdslb.com/bfs/subtitle/../x.json'),'caption source constraint');
+check(captionRows([['from'=>0,'to'=>1.5,'content'=>'Hello'],['from'=>3,'to'=>2,'content'=>'Bad']])===[[0.0,1.5,'Hello']],'caption times checked');
+check(lab('suggest')==='local'&&lab('homeOrder')==='local'&&lab('pause')==='0','local defaults');
+$defaults=$labs;
+$labs=readLabs(['before'=>'2010','words'=>'cat, Game','authors'=>'12345','names'=>'ascii','quality'=>'80','suggest'=>['online']]);
+check(!visibleRow(['date'=>strtotime('2011-01-01')])&&visibleRow(['date'=>strtotime('2010-10-05')]),'old upload cutoff');
+check(!visibleRow(['title'=>'A game'])&&!visibleRow(['mid'=>'12345'])&&visibleRow(['title'=>'Space']),'video and creator exclusions');
+check(creatorName('中文','555')==='UID 555'&&lab('quality')==='80'&&lab('suggest')==='local','creator display and validated settings');
+$labs=$defaults;
