@@ -45,3 +45,21 @@ function danmu($cid,$low) {
  }
  return null;
 }
+
+// Small, timed plain-text sample for the Flash 8 player. Keep the full
+// timeline represented, even on long clips. The SWF never fetches XML.
+function flashNotes($rows){
+ $notes=[];$next=0;
+ foreach($rows as $row){
+  if($row[0]<$next||!preg_match('/^.{1,28}/us',$row[3],$text))continue;
+  $notes[]=intdiv($row[0],100).','.str_replace('|',' ',$text[0]);
+  $next=$row[0]+3500;
+ }
+ $count=count($notes);
+ if($count>60){
+  $sample=[];
+  for($i=0;$i<60;$i++)$sample[]=$notes[(int)round($i*($count-1)/59)];
+  $notes=$sample;
+ }
+ return rawurlencode(implode('|',$notes));
+}

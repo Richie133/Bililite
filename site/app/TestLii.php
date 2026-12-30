@@ -18,7 +18,7 @@
  <?php experiment('blxl',$xl,tr('Switch to BiliLite XL','切换到 BiliLite XL'),tr('Turn off BiliLite XL','关闭 BiliLite XL'));?>
 </div>
 <div class="experiment layoutChoice">
- <div class="layoutPreview"><img src="img/bitlite.png" width="104" height="40" alt="BiliLite"></div>
+ <div class="layoutPreview"><?=bitviewLogo()?></div>
  <h3><?=tr('Site layout','网站布局')?> <small><?=$bv10?'BitView 2010':($bitview?'BitView 2009':tr('Classic','经典'))?></small></h3>
  <p><?=tr('Choose the page design here. Pick your player controls separately below.','选择 BitView 2009 或 2010 版布局。切换布局不会更改播放器设置。')?></p>
  <p class="expNote"><?=tr('BitView source code provided by','BitView 源代码由')?> <a href="https://github.com/AaBb2323" rel="noreferrer">AaBb2323</a><?=tr('.',' 提供。')?></p>
@@ -27,21 +27,25 @@
 </div>
 <div class="experiment" id="players">
 <h3><?=tr('Player style','播放器样式')?></h3>
-<p><?=tr('Choose a year for each player. Automatic follows the site layout.','分别选择播放器年份。自动模式跟随网站布局。')?></p>
+<p><?=tr('Choose a style for each player. Automatic follows the site layout.','分别选择播放器样式。自动模式跟随网站布局。')?></p>
 <form action="testlii.php" method="post" id="playerYears">
 <input type="hidden" name="pref" value="players"><input type="hidden" name="key" value="<?=e($prefKey)?>">
 <?php foreach(['htmlYear'=>['HTML5','blHtmlYear'],'flashYear'=>['Flash 8','blFlashYear']] as $field=>$setting):
- $chosen=$_COOKIE[$setting[1]]??'auto';if(!in_array($chosen,['2009','2010'],true))$chosen='auto'; ?>
+ $chosen=$_COOKIE[$setting[1]]??'auto';if(!in_array($chosen,['2009','2010','nicoMarch','nicoJune','nicoZero'],true))$chosen='auto'; ?>
 <div class="yearRow"><label for="<?=$field?>"><?=$setting[0]?></label>
 <select name="<?=$field?>" id="<?=$field?>">
 <option value="auto" <?=$chosen==='auto'?'selected':''?>><?=tr('Automatic','自动')?> (<?=$bv10?'2010':($bitview?'2009':tr('Classic','经典'))?>)</option>
 <option value="2009" <?=$chosen==='2009'?'selected':''?>>BitView 2009</option>
 <option value="2010" <?=$chosen==='2010'?'selected':''?>>BitView 2010</option>
+<option value="nicoMarch" <?=$chosen==='nicoMarch'?'selected':''?>>Niconico · 2011-03-31</option>
+<option value="nicoJune" <?=$chosen==='nicoJune'?'selected':''?>>Niconico · 2011-06-19</option>
+<option value="nicoZero" <?=$chosen==='nicoZero'?'selected':''?>>Niconico · Zero</option>
 </select></div>
 <?php endforeach ?>
 <button type="submit" class="yel_btn"><?=tr('Save player styles','保存播放器样式')?></button>
 <?php if(arg('saved')==='players'):?><span role="status"><?=tr('Saved.','已保存。')?> <a href="index.php"><?=tr('Home','首页')?></a></span><?php endif ?>
 </form>
+<p class="expNote"><?=tr('For danmu, use the speech bubble in Niconico HTML5 or Show danmu under Flash. Save a default under Timed comments.','Niconico 仿制版的 HTML5 播放器可用气泡按钮切换弹幕，Flash 版可点击下方的“开启弹幕”。可在定时评论设置中保存默认模式。')?></p>
 <p class="expNote"><?=tr('Low CPU and Basic mode use browser controls. Flash requires a compatible FLV.','低功耗与基础模式使用浏览器控件。Flash 需要兼容的 FLV 文件。')?></p>
 </div>
 <div class="experiment"><div class="flashIcon"><img src="<?=$flashSkin==='bv10'?'vlPlayer/skins/2010/img/play.png':($flashSkin==='bv09'?'img/bvplay.png':'vlPlayer/skins/2009HD/img/play.png')?>" alt=""></div>

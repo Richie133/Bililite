@@ -5,6 +5,18 @@
  var simple=d.getElementById('simpleStart'),video=d.getElementById('simpleVideo');
  var button=d.getElementById('official'),bar=d.getElementById('dmBar'),frame,loading=false,pending=null;
  var zh=d.documentElement.lang==='zh-CN',mode=d.getElementById('dmMode'),dm=null;
+ if(mode&&data.danmu)mode.value=data.low&&data.danmu==='scroll'?'fixed':data.danmu;
+ // Share a single part lookup if play and timed comments start together.
+ var waiting=[];
+ function resolvePart(done){
+  waiting.push(done);
+  if(waiting.length>1)return;
+  window.blLookup('kind=part&v='+encodeURIComponent(data.id)+'&p='+data.part,function(r){
+   var callbacks=waiting;waiting=[];
+   if(r&&r.cid)data.cid=r.cid;
+   for(var i=0;i<callbacks.length&&!switched;i++)callbacks[i]();
+  });
+ }
  function originalLink(){
   box.innerHTML='';
   var link=d.createElement('a');link.className='externalVideo';
@@ -23,6 +35,10 @@
   if(button)button.style.display='none';
   if(bar){
    bar.textContent=zh?'请使用官方播放器内的弹幕开关。':'Use the danmu switch inside the Bilibili player.';
+   var listLink=d.createElement('a');
+   listLink.href='console.php?v='+encodeURIComponent(data.id)+'&p='+data.part+'&dm=1#notes';
+   listLink.textContent=zh?'弹幕列表':'Danmu list';
+   bar.appendChild(d.createTextNode(' '));bar.appendChild(listLink);
    d.getElementById('dmPane').className='hidden';
   }
  }
@@ -48,18 +64,16 @@
    play();return;
   }
   if(!video.canPlayType||!video.canPlayType('video/mp4')){official();return;}
-  // Unknown videos and later parts resolve only after the user presses play.
-  if(!data.cid&&d.getElementById('embedPlayer')){
-   loading=true;simple.className='busy';simple.firstChild.textContent='…';
-   window.blLookup('kind=part&v='+encodeURIComponent(data.id)+'&p='+data.part,function(r){
+  if(!data.cid){
+   loading=true;
+   if(simple){simple.className='busy';simple.firstChild.textContent='…';}
+   resolvePart(function(){
     loading=false;
-    if(switched)return;
-    if(!r||!r.cid){official();return;}
-    data.cid=r.cid;start();
+    if(!data.cid){official();return;}
+    start();
    });
    return;
   }
-  if(!data.cid){official();return;}
   loading=true;
   if(simple){simple.className='busy';simple.firstChild.textContent='…';}else inst.obj.addClass('loadingMedia');
   window.blLookup('kind=media&v='+encodeURIComponent(data.id)+'&cid='+encodeURIComponent(data.cid),function(res){
@@ -82,7 +96,7 @@
   }else{
    window.vlpv=2;
    if(!window.jQuery||!window.VLPlayer||!window.VLPSkin){official();return;}
-   inst=new VLPlayer({src:'',preview:data.preview,duration:data.duration,videoUrl:data.url,skin:'vlPlayer/skins/'+(/\bskin-bv10\b/.test(d.body.className)?'2010':'2009HD'),adjust:false,autoplay:false,expand:button?expand:null});
+   inst=new VLPlayer({src:'',preview:data.preview,duration:data.duration,videoUrl:data.url,skin:'vlPlayer/skins/'+(/\bskin-nico(March|June|Zero)\b/.test(d.body.className)?'nico11':/\bskin-bv10\b/.test(d.body.className)?'2010':'2009HD'),adjust:false,autoplay:false,expand:button?expand:null});
    video=inst.videoObj;play=inst.play;inst.play=function(){start();};
    setTimeout(function(){if(!switched&&!inst.obj.hasClass('initialized'))official();},11000);
   }
@@ -102,24 +116,55 @@
  }
  window.blSeek=start;
  if(!mode)return;
- if(!data.cid){
-  mode.disabled=true;d.getElementById('dmListToggle').disabled=true;
-  d.getElementById('dmStatus').textContent=zh?'分集不可用':'Part unavailable';return;
+ // Bind at player creation. Waiting for window.load loses the setting on
+ // slow thumbnail requests or when playback falls back to the official iframe.
+ var dmSwitch=null,previous=data.low?'fixed':'scroll';
+ var controls=box.querySelector('.vlPlayer2010 .vlControlsBar, .nicoPlayer .vlControlsBar');
+ if(controls){
+  dmSwitch=d.createElement('button');dmSwitch.type='button';
+  dmSwitch.className='vlDanmu vlButton vlButtonsRight';
+  if(box.querySelector('.nicoPlayer')){
+   dmSwitch.appendChild(d.createElement('i'));
+  }else dmSwitch.textContent=zh?'弹':'DM';
+  dmSwitch.title=zh?'显示或隐藏弹幕':'Toggle danmu';
+  dmSwitch.setAttribute('aria-label',dmSwitch.title);
+  controls.insertBefore(dmSwitch,controls.querySelector('.vlShadow'));
+  dmSwitch.onclick=function(){
+   mode.value=mode.value==='fixed'||mode.value==='scroll'?'off':previous;
+   activate();
+  };
+ }
+ function sync(){
+  var active=mode.value==='fixed'||mode.value==='scroll';
+  if(active)previous=mode.value;
+  if(dmSwitch)dmSwitch.setAttribute('aria-pressed',active?'true':'false');
  }
  var requested=false,status=d.getElementById('dmStatus'),listBtn=d.getElementById('dmListToggle');
  function activate(){
+  sync();
   if(dm){dm.change();return;}
   if(requested||mode.value==='off')return;
   requested=true;status.textContent=zh?'加载中…':'Loading…';
+  if(!data.cid){
+   resolvePart(function(){
+    requested=false;status.textContent='';
+    if(data.cid){activate();return;}
+    if(mode.value!=='off'){
+     mode.value='off';sync();status.textContent=zh?'分集不可用，请重试':'Part unavailable · Try again';
+    }
+   });
+   return;
+  }
   var script=d.createElement('script');
   script.onload=function(){
    if(switched)return;
-   dm=window.BiliDanmu(video,data,start);dm.change();
+   dm=window.BiliDanmu(video,data,start,sync);dm.change();
   };
-  script.onerror=function(){requested=false;mode.value='off';status.textContent=zh?'请重试':'Try again';};
-  script.src='js/danmu.js?v=30';d.body.appendChild(script);
+  script.onerror=function(){requested=false;mode.value='off';sync();status.textContent=zh?'请重试':'Try again';};
+  script.src='js/danmu.js?v=36';d.body.appendChild(script);
  }
  mode.onchange=activate;
+ activate();
  listBtn.onclick=function(){
   if(mode.value==='off'){mode.value='list';activate();}
   else if(dm)dm.toggle();

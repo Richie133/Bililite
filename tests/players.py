@@ -104,6 +104,63 @@ try:
   t.goto(settings);key=t.locator('#playerYears [name=key]').input_value()
   for h,f in [('2011','auto'),('2009','other')]:
    assert t.request.post(base+'testlii.php',form={'pref':'players','key':key,'htmlYear':h,'flashYear':f}).status==400
+  # 3.6. Live search has separate PHP response-shape checks.
+  t.goto(base+'xl.php')
+  t.click('#xlFind');assert t.evaluate('document.activeElement.id')=='term'
+  t.fill('#term','farming minecraft');t.press('#term','Enter')
+  t.wait_for_selector('.xl-view-default-videolist')
+  assert 'Minecraft farming' in t.locator('.xl-view-default-videolist').first.inner_text()
+  t.locator('.xl-view-default-videolist').first.click();t.click('.xlControls a >> nth=0')
+  assert t.input_value('#term')=='farming minecraft'
+  t.fill('#term','NoMatchInCatalog');t.click('.xlSearch button')
+  assert t.is_visible('.xlEmpty') and t.evaluate('document.activeElement.id')=='term'
+  t.fill('#term','https://www.bilibili.com/video/'+clip+'/?p=2');t.press('#term','Enter')
+  assert 'p=2' in t.locator('.xlPlay').get_attribute('href')
+  t.route('**/data.php?kind=danmu*',lambda r:r.fulfill(json={'rows':[[0,5,16777215,'BiliLite'],[80,1,65535,'Testing scrolling danmu'],[3200,5,16777215,'After seek']]}))
+  for choice,layout in [('2010','2'),('nicoMarch','1'),('nicoJune','2'),('nicoZero','0')]:
+   t.context.add_cookies([dict(url=base,name='blbitview',value=layout),dict(url=base,name='bldark',value='1')])
+   t.goto(settings);styles(choice,choice)
+   if choice=='nicoJune':snap('styles36')
+   t.goto(url)
+   assert t.locator('#watch-headline').count()==int(layout=='2')
+   if layout!='0':
+    assert t.locator('.bvLogo>span').first.evaluate("el=>getComputedStyle(el).filter")=='invert(1)'
+    t.click('#theme');assert t.locator('.bvLogo>span').first.evaluate("el=>getComputedStyle(el).filter")=='none'
+    t.click('#theme')
+   if choice!='2010':assert t.locator('.vlPlayScreen').evaluate('el=>el.offsetWidth===el.parentNode.offsetWidth')
+   t.click('.vlDanmu')
+   assert t.input_value('#dmMode')=='scroll'
+   t.click('.vlPlayScreen')
+   until("document.querySelector('video').currentTime>0.65")
+   assert t.locator('.vlScreen .dmLayer span').count()==2
+   snap(choice+'-dm')
+   if choice!='2010':
+    t.click('.nicoPlayer .vlPlay')
+    t.fill('.ncCompose input','<b>Local</b>');t.press('.ncCompose input','Enter')
+    assert t.locator('.ncDraft').inner_text()=='<b>Local</b>' and not t.locator('.ncDraft b').count()
+    t.click('.nicoPlayer button.ng');t.fill('.ncFilter input','BiliLite');t.click('.applyNg')
+    assert t.locator('#dmRows button').count()==2
+    t.click('.vlMute');assert t.evaluate("document.querySelector('video').volume===0")
+   t.select_option('#dmMode','fixed')
+   t.set_viewport_size({'width':360,'height':735});snap(choice+'-narrow')
+   assert t.is_visible('#dmSlot #dmPane')
+   t.click('#dmRows button:last-child')
+   until("document.querySelector('video').currentTime>=3.2")
+   t.locator('.dmLayer span',has_text='After seek').wait_for()
+   t.click('.vlDanmu');assert t.input_value('#dmMode')=='off' and not t.locator('.dmLayer span').count()
+   t.set_viewport_size({'width':1280,'height':884})
+   t.goto(lan+'flash.php?v=BV17WZ4YsEiX&p=1')
+   assert 'skin='+('bv10' if choice=='2010' else choice) in t.content()
+   assert t.is_visible('.flashOptions a')
+   print('PASS danmu',choice,flush=True)
+  t.context.add_cookies([dict(url=base,name='blLabs',value='%7B%22danmu%22%3A%22fixed%22%7D')])
+  t.goto(url)
+  t.wait_for_selector('.dmLayer span')
+  t.click('#official');assert 'danmaku=1' in t.locator('#screen iframe').get_attribute('src')
+  t.route('**/data.php?kind=part*',lambda r:r.fulfill(json={'cid':'12345'}))
+  t.goto(url+'&p=2')
+  t.wait_for_selector('#dmRows button')
+  assert any('kind=danmu&cid=12345' in r for r in requests)
   assert not errors,errors
   print('PASS mixed styles, ratings, controls and form checks')
   b.close()

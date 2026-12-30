@@ -90,7 +90,7 @@
 .bitview .experiments{font-size:15px}
 .bitview .experiments h2{font-size:17px}
 .dark .bitview{color:#eee}
-.dark .bitview .bvMark,.dark .bitview .loginR img[alt=BiliLite]{background:#fff;border-radius:4px;padding:0 4px}
+
 .dark .bitview .bvPrefs #theme,.dark .bitview .bvPrefs #cpu,.dark .bitview a{color:#9fc8ff}
 .dark .bitview .bvByline span{color:#bdcce1}
 .dark .bitview .bvNav,.dark .bitview #bvMasthead{border-color:#415372}
@@ -193,3 +193,6 @@
 #bvExtras .bvPrefs{line-height:22px}
 #bvExtras .bvPrefs a,#bvExtras #cpu,#bvExtras #theme{font-size:11px}
 @media(max-width:800px){#bvExtras{text-align:left;font-size:0}#bvExtras .bvPrefs{float:none}#bvExtras>a{display:none}}
+.dark .bitview .vc_cats li a,.dark .bitview .vc_cats li a:visited{color:#b1d3ff}
+.dark #bvMasthead .bvSearch button,.dark #masthead-search button{background:#32445d;color:#eef6ff;border-color:#526982}
+.dark .bitview #dmPane .sectionhead{background:#26354b!important;color:#fff}

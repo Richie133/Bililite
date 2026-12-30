@@ -15,7 +15,7 @@ $feedback=['expired'=>'This authorization request expired. Start again in the sa
 <p><a href="https://github.com/Richie133/Bililite/blob/main/SETUP.md">Account setup guide</a></p><?php endif ?>
 <p><b><?=tr('Your library','我的收藏')?></b><br><?=tr('QuickList, ratings, favorites and subscriptions stay in this browser. Posting and following happen on Bilibili.','队列、评分、收藏和订阅只保存在本机。评论和关注需在哔哩哔哩完成。')?></p>
 </div>
-<div class="loginR"><div><div><img src="<?=$brandImage?>" width="108" height="42" alt="BiliLite">
+<div class="loginR"><div><div><?php if($bitview):echo bitviewLogo(108,42);else:?><img src="<?=$brandImage?>" width="108" height="42" alt="BiliLite"><?php endif ?>
 <?php if($identity):?>
 <p><?=avatar($identity,48)?><br><strong><?=e($identity['name'])?></strong></p>
 <p><a href="?view=library"><?=tr('Open My Account','进入我的账号')?></a></p>

@@ -101,7 +101,17 @@
  .bv10 .actionbox .actions a,.bv10 .actionbox .actions button{font-size:11px}
  .labJump{float:none}
 }
-.dark #masthead-logo img,.dark .bvMark img{background:#fff;border-radius:4px}
+/* The blue Lite badge occupies the right 54% of this transparent sprite.
+   Old engines without filters retain a small neutral backing for Bili. */
+.bvLogo{display:inline-block;position:relative;line-height:0;max-width:100%;vertical-align:middle}
+.bvLogo img{display:block;max-width:100%;height:auto}
+.dark .layoutPreview{background:#1d2939;border-color:#43536a}
+.dark .bvLogo{background:#a9b9cb;border-radius:6px}
+@supports (filter:invert(1)) or (-webkit-filter:invert(1)){
+ .dark .bvLogo{background:transparent}
+ .dark .bvLogo>span{display:block;position:absolute;left:0;top:0;width:45.7%;height:100%;background:url(../img/bitlite.png) left top no-repeat;background-size:218.82% 100%;-webkit-filter:invert(1);filter:invert(1);pointer-events:none}
+}
+.dark .bv10 #masthead-container{border-color:#415372}
 .localRecent{clear:both;margin:9px 0;line-height:20px;font:12px Arial}
 .localRecent a{margin:0 7px;display:inline-block;white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 #captionTools{margin:7px 0;font:13px Arial}

@@ -25,7 +25,7 @@ function api($path){
  $isMedia=strpos($path,'player/playurl?')===0;
  $remaining=$isMedia?12000:(int)(1000*($end-microtime(true)));
  if($remaining<500)return null;
- if(!preg_match('~^(?:web-interface/(?:view|search/type|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/(?:playurl|v2|videoshot)|v2/reply)\?[^\s#]+$~D',$path))return null;
+ if(!preg_match('~^(?:web-interface/(?:view|search/type|search/all/v2|search/square|card|index/top/feed/rcmd|ranking/region|archive/related)|player/(?:playurl|v2|videoshot)|v2/reply)\?[^\s#]+$~D',$path))return null;
  if(!function_exists('curl_init')||!empty($GLOBALS['offline']))return null;
  $c=curl_init('https://api.bilibili.com/x/'.$path);
  $s='';
@@ -66,6 +66,28 @@ function feed($p){
 function searchapi($q,$p=1,$channel=false){
  return api('web-interface/search/type?search_type='.($channel?'bili_user':'video').'&keyword='.rawurlencode($q).($p>1?'&page='.$p:''));
 }
+// Combined search separates videos from accounts, shows, ads and other cards.
+function videoGroup($data){
+ if(!is_array($data['result']??null))return null;
+ foreach($data['result'] as $group){
+  if(($group['result_type']??null)!=='video'||!is_array($group['data']??null))continue;
+  return ['result'=>$group['data'],'numPages'=>(int)($data['pageinfo']['video']['pages']??$data['numPages']??1)];
+ }
+ return null;
+}
+function xlSearch($term,$batch){
+ $data=api('web-interface/search/all/v2?keyword='.rawurlencode($term).($batch>1?'&page='.(int)$batch:''));
+ $videos=videoGroup($data);
+ if($videos!==null&&many($videos['result'],1))return $videos;
+ $backup=searchapi($term,$batch);
+ return is_array($backup['result']??null)?$backup:$videos;
+}
+function xlVideoLink($q){
+ if(!preg_match('~^(?:(?:https?://)?(?:(?:www|m)\.)?bilibili\.com/video/)?(BV[a-z0-9]{10}|av[1-9][0-9]{0,17})(?:[/?#].*)?$~iD',$q,$m))return null;
+ $id=(strtolower(substr($m[1],0,2))==='bv'?'BV':'av').substr($m[1],2);
+ $part=preg_match('~[?&]p=([1-9][0-9]{0,3})(?:[&#]|$)~',$q,$page)?(int)$page[1]:1;
+ return [$id,$part];
+}
 function consoleBrowser($agent){
  return preg_match('/\b(?:PLAYSTATION\s*3|PS3|Nintendo Wii(?!\s*U)|Wii(?!\s*U))\b/i',substr($agent,0,512))===1;
 }
@@ -105,12 +127,18 @@ $bv10=($_COOKIE['blbitview']??'')==='2';
 $bitview=$bv10||($_COOKIE['blbitview']??'')==='1';
 // 'auto' preserves previous installations. An explicit choice is independent of page layout.
 function playerSkin($choice,$layout){
+ if(nicoSkin($choice))return $choice;
  if($choice==='2009')return 'bv09';
  if($choice==='2010')return 'bv10';
  return $layout==='2'?'bv10':($layout==='1'?'bv09':'classic');
 }
+function nicoSkin($style){return $style==='nicoMarch'||$style==='nicoJune'||$style==='nicoZero';}
 $htmlSkin=playerSkin($_COOKIE['blHtmlYear']??'auto',$_COOKIE['blbitview']??'0');
 $flashSkin=playerSkin($_COOKIE['blFlashYear']??'auto',$_COOKIE['blbitview']??'0');
+// Keep the original mark and recolor only its dark lettering with the theme.
+function bitviewLogo($width=104,$height=40){
+ return '<span class="bvLogo"><img width="'.$width.'" height="'.$height.'" src="img/bitlite.png" alt="BiliLite"><span aria-hidden="true"></span></span>';
+}
 $brandImage=$bitview?'img/bitlite.png':'img/logo.png';
 function oldChrome(){
  return (bool)preg_match('~\b(?:Chrome|Chromium)/([1-9]|1[0-9]|2[0-5])\.~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512));

@@ -1,11 +1,15 @@
 /* Read-only Bilibili timed comments. ES5, no per-comment timers or HTML. */
-window.BiliDanmu=function(video,data,seek){
+window.BiliDanmu=function(video,data,seek,sync){
  'use strict';
  var d=document,zh=d.documentElement.lang==='zh-CN';
  function by(id){return d.getElementById(id);}
  var mode=by('dmMode'),status=by('dmStatus'),list=by('dmRows'),pane=by('dmPane');
- var layer=d.createElement('div'),host=data.low?by('screen'):d.querySelector('#screen .vlPlayer');
+ // The 2010 skin hides direct children of the player during initialization.
+ // Anchor to the picture, so controls and fullscreen use the same coordinates.
+ var picture=d.querySelector('#screen .vlPlayer2010 .vlScreen, #screen .nicoPlayer .vlScreen');
+ var layer=d.createElement('div'),host=picture||(data.low?by('screen'):d.querySelector('#screen .vlPlayer'));
  layer.className='dmLayer';layer.setAttribute('aria-hidden','true');host.appendChild(layer);
+ var original=null,filter=null,player=d.querySelector("#screen .nicoPlayer");
  var rows=null,dead=false,busy=false,open=false,timer=0,last=-1,cursor=0,lanes=[],page=0;
  var pageSize=data.low?12:24,cap=data.low?2:7,width=0,height=0,playing=false;
  var reduced=(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)||!('transform' in layer.style||'webkitTransform' in layer.style);
@@ -43,9 +47,9 @@ window.BiliDanmu=function(video,data,seek){
  };
  function place(){
   var parent=(window.innerWidth<=780||by('vtbl').className==='expanded')?by('dmSlot'):by('vtbl_desc');
-  if(pane.parentNode!==parent){
+  if(pane.parentNode!==parent||(parent.id==='vtbl_desc'&&d.querySelector('#screen .nicoPlayer')&&parent.firstChild!==pane)){
    if(parent.id==='dmSlot')parent.appendChild(pane);
-   else parent.insertBefore(pane,parent.querySelector('h3'));
+   else parent.insertBefore(pane,d.querySelector('#screen .nicoPlayer')?parent.firstChild:by('qlWatch'));
   }
  }
  function show(yes){
@@ -54,7 +58,7 @@ window.BiliDanmu=function(video,data,seek){
   if(open)currentPage();
  }
  function measure(){
-  width=host.clientWidth;height=Math.max(50,host.clientHeight-54);
+  width=host.clientWidth;height=Math.max(50,host.clientHeight-(picture?16:54));
   cap=data.low?2:Math.max(2,Math.min(7,Math.floor(height/28)));
  }
  function reset(){
@@ -112,9 +116,9 @@ window.BiliDanmu=function(video,data,seek){
    if(dead)return;
    if(!result||!Array.isArray(result.rows)){
     if(mode.value==='off')return;
-    mode.value='off';show(false);msg('Unavailable · Retry','暂不可用，请重试');return;
+    mode.value='off';sync();show(false);msg('Unavailable · Retry','暂不可用，请重试');return;
    }
-   rows=result.rows;
+   original=rows=result.rows;
    if(mode.value!=='off')change();
   });
  }
@@ -123,8 +127,15 @@ window.BiliDanmu=function(video,data,seek){
   reset();
   if(mode.value==='off'){show(false);msg('','');return;}
   if(!rows){load();return;}
+  if(player){
+   var ng=player.getAttribute('data-ng')||'';
+   if(ng!==filter){
+    filter=ng;
+    rows=ng?original.filter(function(row){return row[3].toLowerCase().indexOf(ng)<0;}):original;
+   }
+  }
   if(mode.value==='scroll'&&reduced)mode.value='fixed';
-  show(true);
+  sync();show(true);
   if(!rows.length){msg('No comments','暂无弹幕');return;}
   msg(rows.length+' loaded',rows.length+' 条');tick();
  }
@@ -139,6 +150,7 @@ window.BiliDanmu=function(video,data,seek){
  window.addEventListener('resize',resize,false);
  d.addEventListener('visibilitychange',function(){if(d.hidden)reset();else restart();},false);
  d.addEventListener('fullscreenchange',restart,false);
+ d.addEventListener('webkitfullscreenchange',restart,false);
  playing=!video.paused;
  return {resize:resize,change:change,toggle:function(){show(!open);},stop:function(){dead=true;freeze();reset();}};
 };

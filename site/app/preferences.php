@@ -13,7 +13,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if($pref==='players'){
   if(count($_POST)!==4||strlen($body)>512)rejectRequest();
   $settings=['blHtmlYear'=>$_POST['htmlYear']??'','blFlashYear'=>$_POST['flashYear']??''];
-  foreach($settings as $value)if(!in_array($value,['auto','2009','2010'],true))rejectRequest();
+  foreach($settings as $value)if(!in_array($value,['auto','2009','2010','nicoMarch','nicoJune','nicoZero'],true))rejectRequest();
   foreach($settings as $name=>$value)setcookie($name,$value,$cookieOptions+['expires'=>time()+86400*90]);
   header('Location: index.php?view=testlii&saved=players#players',true,303);exit;
  }

@@ -87,3 +87,14 @@ $labs=$defaults;
 check(playerSkin('2010','0')==='bv10'&&playerSkin('2009','2')==='bv09','explicit player overrides layout');
 check(playerSkin('auto','0')==='classic'&&playerSkin('auto','1')==='bv09'&&playerSkin('auto','2')==='bv10','automatic player follows layout');
 check(playerSkin([], '2')==='bv10'&&playerSkin('unknown', null)==='classic','malformed preferences fall back safely');
+
+$videos=videoGroup(['result'=>[['result_type'=>'bili_user','data'=>[1]],['result_type'=>'video','data'=>[2]]],'pageinfo'=>['video'=>['pages'=>12]]]);
+check($videos===['result'=>[2],'numPages'=>12]&&videoGroup(['result'=>[]])===null,'XL extracts only the video group and its page count');
+check(xlVideoLink('https://www.bilibili.com/video/BV17WZ4YsEiX/?p=2')===['BV17WZ4YsEiX',2]&&xlVideoLink('av123')===['av123',1]&&xlVideoLink('https://example.com/video/av123')===null,'XL video links preserve part and restrict the host');
+$long=[];
+for($i=0;$i<600;$i++)$long[]=[$i*4000,1,0,str_repeat('弹',28)];
+check(strlen(flashNotes($long))<20000&&substr_count(rawurldecode(flashNotes($long)),'|')===59,'bounded Flash notes across long videos');
+check(flashNotes([[0,5,1,'a|&b']])==='0%2Ca%20%26b','Flash note text cannot inject fields');
+foreach(['nicoMarch','nicoJune','nicoZero'] as $choice){
+ check(playerSkin($choice,'2')===$choice&&strpos($movie,$choice."\0")!==false,'HTML and Flash Niconico style '.$choice);
+}

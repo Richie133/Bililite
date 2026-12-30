@@ -39,7 +39,7 @@ function moduleBox($key,$label,$icon,$color,$rows){
 function player($v,$size,$part=1){
  global $plain,$low,$view,$bv10;
  $id=$v['id'];$p=$v['pages'][$part-1]??[];$cid=videoCid($v,$part);
- $config=['part'=>$part,'low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
+ $config=['danmu'=>$view==='watch'?lab('danmu'):'off','part'=>$part,'low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
  ?><div class="viewport <?=$size?>" id="screen" data-item="<?=packed($v,$part)?>" data-video="<?=e(json_encode($config))?>">
  <?php if($low):?>
  <video id="simpleVideo" preload="none" playsinline webkit-playsinline<?=!empty($config['preview'])?' poster="'.e($config['preview']).'"':''?>></video>

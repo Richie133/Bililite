@@ -23,5 +23,5 @@ require __DIR__.'/app/previews.php';
 <body id="embedPlayer" class="low">
 <?php player($v,'embedded',$part); ?>
 <a class="embedCredit" target="_blank" rel="noopener noreferrer" href="index.php<?=linkto(['view'=>'watch','v'=>$id,'p'=>$part])?>">BiliLite &#8599;</a>
-<script src="js/site.js?v=31"></script><script src="js/watch.js?v=31"></script>
+<script src="js/site.js?v=31"></script><script src="js/watch.js?v=36"></script>
 </body></html>

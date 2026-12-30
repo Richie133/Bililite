@@ -51,3 +51,8 @@ a:focus,a:hover,button:focus,input:focus,.xl-view-menuitem:focus,.xl-view-menuit
  .xl-view-default-videolist small,.xl-view-default-videolist b{font-size:10px}.xl-view-browsethumb-title{font-size:13px}
  .xlControls a{font-size:12px}
 }
+
+.xlEmpty{margin:12% 6%;font-size:85%;line-height:1.5;text-align:center}
+.xlEmpty a{display:inline-block;padding:.35em .7em;margin:.3em;background:#174870;border-radius:5px}
+.xl-view-default-videolist.noCover .xl-view-browsethumb-title,.xl-view-default-videolist.noCover small{left:3%;width:94%}
+.xl-view-default-videolist.noCover small{width:70%}

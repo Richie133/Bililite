@@ -120,3 +120,13 @@ BitView source code provided by [AaBb2323](https://github.com/AaBb2323). The 201
 The shared experiments adapt features from [ftde0/yt2009](https://github.com/ftde0/yt2009). See YT2009-LICENSE.txt. The repository includes a feature guide in YT2009.md.
 
 The 2010 toolbar, expander, byline, related videos and homepage grid/list switch adapt the supplied BitView watch and homepage modules. Local sprite sheets watch2010.png, master2010.png and home2010.png come from master_watch5-vfl155666, master-vflHTXKF3 and iyt-vfl105649 respectively. Thanks to [AaBb2323](https://github.com/AaBb2323) for the BitView source. The 2010 thumbs map the source rating threshold to BiliLite's private browser ratings. Public Bilibili statistics remain separate.
+
+## Niconico references for BiliLite 3.6
+
+The Niconico choices are independent BiliLite implementations. They use VLPlayer and the existing Flash 8 media path. No archived SWF, account client or remote executable is bundled. The following are Wayback capture dates.
+
+- [March 31, 2011](https://web.archive.org/web/20110331080157/http://www.nicovideo.jp/swf/player/nicoplayer.swf) · SWF 10, Flex metadata dated March 29.
+- [June 19, 2011](https://web.archive.org/web/20110619035812/http://www.nicovideo.jp/swf/player/nicoplayer.swf) · SWF 10, Flex metadata dated June 15.
+- [Zero](https://web.archive.org/web/20221112120229/https://www.nicovideo.jp/swf/player_zero/nicoplayer.swf) · SWF 11, captured November 12, 2022.
+
+Both 2011 loaders refer to external view and controller files, including `nicoplayer_template.swf` and `nicoplayer_view_controller.swf`. I could not recover the matching visual templates. The controls use the [Harajuku and Zero screenshots](https://www.itmedia.co.jp/news/articles/1311/27/news127.html) as references. The shared 2011 transport, June seek readout and player sizing are approximations. The HTML5 composer previews text on the viewer's device. Posting to Niconico is unsupported.

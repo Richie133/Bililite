@@ -107,3 +107,12 @@
 .vlPlayer2010.loadingMedia .vlPlayScreen{opacity:.4}
 .vlPlayer2010.full{width:100%;height:100%}
 @media(max-width:490px){.vlPlayer2010 .vlPopOut,.vlPlayer2010 .vlExpand{display:none}}
+
+.vlPlayer2010 .vlScreen .dmLayer{display:block;bottom:5px;z-index:2;pointer-events:none;text-align:left}
+.vlPlayer2010 .dmLayer span{left:0}
+.vlPlayer2010 .vlControlsBar button.vlDanmu{font:bold 11px/24px Arial,sans-serif;width:32px;color:#364654;background:linear-gradient(#fff,#dcdcdc)}
+.vlPlayer2010 .vlControlsBar button.vlDanmu[aria-pressed=true]{color:#035879;background:#c2edff;box-shadow:inset 0 2px 3px #73acbc}
+@media(max-width:345px){.vlPlayer2010 .vlSound:hover .vlSoundBar,.vlPlayer2010 .vlSound:focus-within .vlSoundBar{width:28px}}
+.dark .vlPlayer2010 button.vlPlayScreen{background-color:transparent!important}
+.dark .vlPlayer2010 .vlControlsBar button.vlDanmu{color:#253746!important}
+.dark .vlPlayer2010 .vlControlsBar button.vlDanmu[aria-pressed=true]{background:#c2edff!important}

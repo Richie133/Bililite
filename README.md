@@ -4,6 +4,21 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
+## BiliLite 3.6
+
+**TestLii → Player style** now includes Niconico March 31, 2011, June 19, 2011 and Zero. Pick separate HTML5 and Flash 8 styles and save. The two 2011 choices share a compact transport. June adds a target time above the HTML5 seek bar and a lighter progress indicator. Zero puts a blue timeline above the buttons. These are recreations. See the [archive notes](site/SOURCE.md#niconico-references-for-bililite-36).
+
+![June Niconico controls and live Bilibili danmu on the dark 2010 page](screenshots/nico-june.jpg)
+
+[March](screenshots/nico-march.jpg) · [Zero](screenshots/nico-zero.jpg) · [Flash in Ruffle](screenshots/nico-flash.png) · [Player settings](screenshots/testlii-36.jpg)
+
+- On a standard HTML5 watch page, click the speech bubble in Niconico or **DM** in BitView 2010. Choose **Fixed**, **Scrolling** or **List only** below the player. The TestLii preference applies before playback. Niconico's **NG** filter hides matching text for this page. **Preview** displays a private test message.
+- With a compatible FLV, choose **Show danmu** below the Flash movie. This reloads the clip with a sample of up to 60 timed comments. Niconico adds a scrolling option and an in-player **DM** switch once the sample is loaded. BitView 2010 Flash uses fixed text. Public comments depend on Bilibili availability.
+- XL search supports keywords, video IDs and Bilibili video links with part numbers. It tries two public search endpoints, then offers catalog matches or a retry link.
+- The [2009](screenshots/dark-2009.jpg) and [2010](screenshots/dark-2010.jpg) mastheads adapt to dark mode. The 2010 play button also keeps the poster visible.
+
+![XL search results](screenshots/xl-search.jpg)
+
 ## BitView 2010 and recommendations
 
 Open **TestLii → Player style**. Choose **BitView 2009** or **BitView 2010** separately for HTML5 and Flash 8, then select **Save player styles**. A saved year stays in effect when you switch between Classic, BitView 2009 and BitView 2010. Choose **Automatic** for either player to make it follow the layout again. These settings last 90 days in this browser.
@@ -68,7 +83,7 @@ Only `embed.php` permits external framing. The opt-in Flash container restricts 
 
 ## Watch with danmu
 
-1. Open a watch page. Set **Danmu** below the video to **Scrolling**, **Fixed** or **List only**. It starts off, so opening a page makes no comment request.
+1. Open a watch page. Set **Danmu** below the video to **Scrolling**, **Fixed** or **List only**. The default is Off. To load comments automatically, save your preferred mode in TestLii under Timed comments.
 2. Click a comment in the list to jump to its timestamp. **Current time** takes the list back to the current position. Use **Danmu list** to hide the panel.
 3. Choose **Off** to clear the overlay and stop drawing. Use Bilibili to post a comment.
 

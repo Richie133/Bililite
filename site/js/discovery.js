@@ -266,8 +266,4 @@ if(opt.shortcuts==='1')d.addEventListener('keydown',function(e){
 },false);
 if(by('popPlayer'))by('popPlayer').onclick=function(){return !w.open(this.href,'bililitePlayer','width=640,height=390,resizable=yes');};
 if(opt.shareFirst==='local'&&by('blVideoURL'))by('share').insertBefore(by('blVideoURL').parentNode,by('videoURL').parentNode);
-w.addEventListener('load',function(){
- var mode=by('dmMode');if(!mode||mode.disabled||!mode.onchange||opt.danmu==='off')return;
- mode.value=config.low&&opt.danmu==='scroll'?'fixed':opt.danmu;mode.onchange();
-},false);
 })(document,window);

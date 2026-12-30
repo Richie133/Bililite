@@ -1,7 +1,7 @@
 <?php defined('BL') or exit;?>
 <div id="masthead-container">
 <div id="masthead">
-<a id="masthead-logo" href="index.php"><img src="img/bitlite.png" width="104" height="40" alt="BiliLite"></a>
+<a id="masthead-logo" href="index.php"><?=bitviewLogo()?></a>
 <div id="masthead-utility">
  <a href="?view=videos"><?=tr('Browse','浏览')?></a>
  <a href="https://member.bilibili.com/platform/upload/video/frame" class="upload10"><?=tr('Upload','投稿')?></a>

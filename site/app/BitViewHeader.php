@@ -1,6 +1,6 @@
 <?php defined('BL') or exit; ?>
 <div id="bvMasthead">
- <a class="bvMark" href="index.php"><img width="104" height="40" src="img/bitlite.png" alt="BiliLite"></a>
+ <a class="bvMark" href="index.php"><?=bitviewLogo()?></a>
  <form id="masthead-search" class="bvSearch" action="index.php" method="get">
   <input type="hidden" name="view" value="search">
   <input class="bvTerm" type="text" aria-label="<?=tr('Search videos or paste a video link','搜索视频或粘贴视频链接')?>" name="q" maxlength="120" value="<?=e($q)?>">
