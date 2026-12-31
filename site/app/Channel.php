@@ -2,7 +2,7 @@
 require __DIR__.'/colors.php';
 $mid=arg('mid');$hint=substr(arg('name'),0,160);
 if(!digits($mid)){echo '<p>Choose a creator from <a href="?view=channels">Channels</a>.</p>';return;}
-$vs=array_values(array_filter($catalog,function($v)use($mid){return $v['mid']===$mid;}));
+$vs=array_values(array_filter($era?eraPool():$catalog,function($v)use($mid){return $v['mid']===$mid;}));
 $profile=api('web-interface/card?mid='.$mid);
 $info=$profile['card']??[];
 if((string)($info['mid']??'')!==$mid)$info=[];
@@ -18,6 +18,7 @@ $pic=$vs[0]['face']??'';
 $face=thumb($info['face']??'',true);
 $local=is_file(__DIR__.'/../faces/'.$mid.'.jpg')?'faces/'.$mid.'.jpg':'';
 $face=$face?:($local?:$pic);
+if($era){require __DIR__."/EraChannel.php";return;}
 [$hue,$saturation]=lab('neutral')||lab('defaultFace')?[208,20]:avatarPalette(($plain||$low)?'':$face,$mid);
 $pattern=abs(crc32($mid))%3;
 ?>

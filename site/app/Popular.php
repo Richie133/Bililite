@@ -31,8 +31,9 @@ function homeTabs($label,$icon=''){
  <a id="trendsTab" href="?view=home&amp;feed=trending" aria-pressed="<?=$trending?'true':'false'?>"><span><?=tr('Trending','热门')?></span></a><?php
 }
 function homeSelection($homeFeed,$popular,$order,$trending){
- if($trending)return array_slice($popular,0,8);
- if($order!=='local')return array_slice($homeFeed,0,8);
+ $size=!empty($GLOBALS['miku'])?15:8;
+ if($trending)return array_slice($popular,0,$size);
+ if($order!=='local')return array_slice($homeFeed,0,$size);
  // Start with recent popular uploads from different categories.
  $seen=[];$selected=[];$rest=[];
  foreach($popular as $row){
@@ -40,5 +41,5 @@ function homeSelection($homeFeed,$popular,$order,$trending){
   else $rest[]=$row;
   $seen[$row['cat']]=true;
  }
- return array_slice(array_merge($selected,$rest,$homeFeed),0,8);
+ return array_slice(array_merge($selected,$rest,$homeFeed),0,$size);
 }

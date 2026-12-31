@@ -17,13 +17,25 @@
  <p><?=tr('Use the TV layout with arrow keys and Enter. Choose HTML5 or Flash 8 under Flash Player.','电视布局支持方向键和回车键。在下方选择 HTML5 或 Flash 8。')?> <a href="xl.php"><?=tr('Preview XL','预览 XL')?></a></p>
  <?php experiment('blxl',$xl,tr('Switch to BiliLite XL','切换到 BiliLite XL'),tr('Turn off BiliLite XL','关闭 BiliLite XL'));?>
 </div>
-<div class="experiment layoutChoice">
+<div class="experiment layoutChoice" id="layouts">
  <div class="layoutPreview"><?=bitviewLogo()?></div>
- <h3><?=tr('Site layout','网站布局')?> <small><?=$bv10?'BitView 2010':($bitview?'BitView 2009':tr('Classic','经典'))?></small></h3>
- <p><?=tr('Choose the page design here. Pick your player controls separately below.','选择 BitView 2009 或 2010 版布局。切换布局不会更改播放器设置。')?></p>
+ <h3><?=tr('Site layout','网站布局')?> <small><?=$miku?'MikuFans 2009':($bili10?'Bilibili 2010':($bv10?'BitView 2010':($bitview?'BitView 2009':tr('Classic','经典'))))?></small></h3>
+ <p><?=tr('Choose the page design here. Pick your player controls separately below.','选择页面布局。切换布局不会更改播放器设置。')?></p>
  <p class="expNote"><?=tr('BitView source code provided by','BitView 源代码由')?> <a href="https://github.com/AaBb2323" rel="noreferrer">AaBb2323</a><?=tr('.',' 提供。')?></p>
  <?php experiment('blbitview',$bitview&&!$bv10,tr('Switch to BitView 2009','切换到 BitView 2009'),tr('Restore classic layout','恢复经典布局'));?>
  <?php experiment('blbitview',$bv10,tr('Switch to BitView 2010','切换到 BitView 2010'),tr('Restore classic layout','恢复经典布局'),'2');?>
+</div>
+<div class="experiment layoutChoice">
+ <div class="layoutPreview"><img alt="MikuFans" width="102" src="img/era/miku.png"></div>
+ <h3>MikuFans · 2009</h3>
+ <p><?=tr('July 2009 archive layout with the five-column video wall and member center.','2009 年 7 月的五列视频墙、互动中心和会员空间。')?></p>
+ <?php experiment('blbitview',$miku,tr('Switch to MikuFans 2009','切换到 MikuFans 2009'),tr('Restore classic layout','恢复经典布局'),'miku');?>
+</div>
+<div class="experiment layoutChoice">
+ <div class="layoutPreview"><img alt="Bilibili" width="102" src="img/era/top-logo.gif"></div>
+ <h3>Bilibili · 2010 <?=tr('Autumn','秋季版')?></h3>
+ <p><?=tr('October 2010 archive layout with the maple leaf header and illustrated sections.','2010 年 10 月的枫叶页眉、分区插画与排行榜。')?></p>
+ <?php experiment('blbitview',$bili10,tr('Switch to Bilibili 2010','切换到 Bilibili 2010'),tr('Restore classic layout','恢复经典布局'),'bili10');?>
 </div>
 <div class="experiment" id="players">
 <h3><?=tr('Player style','播放器样式')?></h3>

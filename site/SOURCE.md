@@ -138,3 +138,9 @@ The [Harajuku and Zero screenshots](https://www.itmedia.co.jp/news/articles/1311
 ## Trending
 
 The public [Bilibili popular list](https://api.bilibili.com/x/web-interface/popular?pn=1&ps=20) supplies the first 20 entries. The fallback in `app/popular.json` stores selected metadata, short English labels and BiliLite category mappings from December 30, 2026. Its 320 × 180 covers are supplied by Bilibili and the respective creators. This package contains no video streams.
+
+## MikuFans and Bilibili archive layouts
+
+The archive layouts are BiliLite reconstructions. Credit for the period identity, illustrations and artwork in img/era goes to MikuFans, Bilibili and the original artists. The MikuFans wordmark is cropped from a [period screenshot](https://i0.hdslb.com/bfs/article/b9c8eec9cd065ed9712ece4756b70fd7db298a22.jpg). The 2010 logo and template graphics come from the [bilibili.us archive](https://web.archive.org/web/20101001045011/http://bilibili.us/) and the paths in its [stylesheet](https://web.archive.org/web/20101005085015/http://bilibili.us/templets/style/public.css). The later surviving DedeCMS navigation and search sprites approximate the earlier MikuFans template. No archived scripts are loaded. Rights to third-party marks and artwork remain with their owners.
+
+The additional 17 metadata entries in app/eraCatalog.json and their scaled covers come from the Bilibili public popular and ranking lists and their respective uploaders. No video or audio files were added. See [archive notes and source pages](https://github.com/Richie133/Bililite/blob/main/ARCHIVES.md) for the scope of the reconstruction.

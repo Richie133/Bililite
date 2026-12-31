@@ -1,0 +1,320 @@
+/* MikuFans, July 2009 and bilibili beta2, autumn 2010. Desktop dimensions follow the archived templates. */
+body.era{margin:0;padding:0;color:#333;background:white;font:12px Arial,SimSun,sans-serif}
+.era .wrapper{width:960px;margin:auto;max-width:98%}
+.era .bottom_wrapper{padding:0;font-size:12px;clear:both}
+.era a{color:#345161;text-decoration:none}
+.era a:hover{color:#e64d84;text-decoration:underline}
+.era .eraHead{position:relative;z-index:3}
+.era .eraLogo{display:inline-block;margin:8px 0 0 6px}
+.era .eraLogo img{border:0;display:block}
+.rlink{float:right;width:167px;padding:13px 0}
+.rlink a{display:inline-block;width:46%;line-height:21px}
+.rlink a:before,.eraList li:before{content:'› ';color:#9ab6c1}
+#eraNav{clear:both;margin-top:4px;line-height:30px;border:1px solid #dedede;background:#f6f6f6;background:linear-gradient(#fff,#f2f2f2 60%,#fff)}
+#eraNav a{display:inline-block;color:#111;padding:0 17px}
+#eraNav a:hover{color:#d53572}
+.eraSearch{background:#f7f7f7;line-height:33px;border-bottom:1px solid #eee;padding:0 7px}
+.eraSearch form{float:right;position:relative;margin:0}
+.eraSearch input,.eraSearch select,.eraSearch button{vertical-align:middle;box-sizing:border-box;font:12px Arial,sans-serif;border:1px solid #cbd4d8;background:white;border-radius:0;height:22px;padding:0 3px}
+.eraSearch input{width:211px}
+.eraSearch button,.era .eraLogin{background:#e8f2f7;background:linear-gradient(#fff,#e8eff2);color:#296584;padding:0 12px}
+.eraSearch button:before{content:'⚲ ';color:#5097bf}
+.era .eraTools{text-align:right;clear:both;color:#666;line-height:26px;font-size:12px}
+.eraTools a,.eraTools button{margin:0 3px}
+.eraTools button{background:none;border:none;padding:0;color:inherit;font:inherit}
+.eraTools button:hover{text-decoration:underline}
+.eraBullet{float:left;padding-left:44px;background:url(../img/era/arrowb.gif) no-repeat 0 center}
+.era .eraBullet a{color:#777}
+.era .qlMobile{display:none}
+.eraLeft{float:left;width:700px;max-width:73%}
+.eraRight{float:right;width:250px;max-width:26.2%}
+.era .eraBox{margin-bottom:10px;border:1px solid #d3d9dc;background:white;overflow:hidden}
+.era .eraBox h3,.era .eraTitle,.era .pagehead,.era .sectionhead,.era .vc_cats>div,.era .spaceName{margin:0;background:#f5f7f7;background:linear-gradient(white,#f0f3f4);color:#295365;border:0;border-bottom:1px solid #d5dfe2;font:bold 13px/26px Arial,SimSun,sans-serif;padding:0 9px}
+.era .eraBox h3 span{float:right;font-size:12px;font-weight:normal}
+.era .eraBox p,.era .boardRow{padding:9px;margin:0;line-height:1.85;overflow-wrap:anywhere}
+.era .eraTitle,.era .pagehead,.era .spaceName{border:1px solid #d5dfe2;margin-bottom:10px;font-weight:normal}
+.era .eraUser{padding:15px 9px;border-bottom:1px dotted #ccc}
+.era .eraLogin{border:1px solid #ccc;display:inline-block;text-align:center;line-height:23px;margin-right:6px;padding:0 6px}
+.eraFaces{padding:9px;overflow:hidden}
+.eraFaces a{display:block;float:left;width:23%;margin:9px 1% 0;text-align:center;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.eraFaces img{border:1px solid #ddd;padding:2px}
+.era .eraList{padding:6px 10px;margin:0;list-style:none}
+.eraList li{line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eraList small{font:11px/24px Arial;color:#888;float:right;margin-left:5px}
+.era .eraList a{color:#40464a}
+.era .madTitle,.miku09 .eraPicks{padding:0 10px;background:#f6fbfc;background:linear-gradient(#e6ebeb,#fff 28%,#fff 70%,#ecf0ef);border:1px solid #cad6d6;border-radius:5px;line-height:29px;height:29px;font-size:14px;font-weight:bold;color:#17aabb;margin-bottom:9px}
+.era .madTitle a,.era .eraPicks .madLabel{color:#009faf;font:bold italic 16px/29px SimSun,sans-serif}
+.era .madTitle i,.eraPicks i{font:italic 12px Arial;color:#30a4b1}
+.era .eraPicks .madLabel:before{content:'☆ ';color:#7e979b}
+.era #picksTab,.era #trendsTab{color:#555;font-size:12px;font-weight:400;margin-left:10px;display:inline-block;background:none;border:none;padding:0}
+.era .eraPicks a[aria-pressed=true]{color:#e64b83!important;font-weight:bold!important}
+.era .eraGrid{position:relative;overflow:hidden}
+.era .pickTools{position:absolute;right:7px;top:5px;z-index:2;background:none;line-height:20px;font-size:11px;padding:0;margin:0;border:none}
+.era .pickTools button{margin-left:5px}
+.era .eraGrid .v_v_bx{display:block;padding:0;margin:0;width:100%;clear:both;overflow:hidden}
+.era .eraGrid .v_v_bx>.item{display:block;clear:none;position:relative;float:left;margin:0;padding:0 1%;width:18%;height:112px;text-align:center;box-sizing:content-box;overflow:hidden}
+.era .eraGrid .item .th{margin:0 auto 4px;position:relative;width:106px;height:61px;padding:0;background:none;max-width:100%;border:none}
+.era .eraGrid .th .vid_th{border:1px solid #ddd;border-radius:0;padding:2px}
+.era .eraGrid .th:hover .vid_th{border-color:#888}
+.era .eraGrid .item .ba{display:block;color:#222;font:12px/17px Arial,SimSun,sans-serif;overflow:hidden;height:34px;overflow-wrap:anywhere;margin:0}
+.era .eraGrid .item .ba:hover{color:#ff0080}
+.era .eraGrid .s_r,.era .eraGrid .item .vw,.era .eraGrid .item .ch_l,.era .eraGrid .th_t{display:none}
+.era .eraFoot{clear:both;text-align:center;padding:23px 0 30px;margin-top:14px;border-top:1px solid #e6e6e6;color:#888;line-height:2}
+.eraFoot p{margin:5px 0}
+/* Autumn */
+body.bili10{background:#fff url(../img/era/header_bg_fall.gif) no-repeat left top;font-family:"Lucida Grande",Arial,Helvetica,Verdana,sans-serif}
+.bili10:before{position:absolute;content:"";top:130px;width:100%;height:400px;background:url(../img/era/html-bg.png) repeat-x}
+.bili10 .wrapper{width:980px;position:relative}
+.bili10 .eraHead{height:155px;margin-bottom:15px;background:url(../img/era/bilibili.png) no-repeat right top}
+.bili10 .eraLogo{margin:10px 0 0}
+.bili10 .eraTools{position:absolute;left:0;right:0;top:132px;line-height:21px}
+.bili10 #eraNav{position:absolute;left:0;top:100px;margin:0;width:650px;height:31px;border:0;background:url(../img/era/num-left-bg.png) no-repeat;overflow:hidden}
+.bili10 #eraNav:after{content:"";background:url(../img/era/num-right-bg.png) no-repeat;position:absolute;top:0;right:0;width:12px;height:40px}
+.bili10 #eraNav div{background:url(../img/era/num-bg.png) repeat-x;height:40px;width:630px;margin-left:8px}
+.bili10 #eraNav a{padding:0 12px 0 27px;line-height:35px;position:relative;margin-right:9px;background:no-repeat 0 6px;font-size:14px;color:#686868;letter-spacing:1px}
+.bili10 #eraNav a:after{content:"";position:absolute;right:0;top:4px;width:3px;height:30px;background:url(../img/era/num_bg_fgf.gif)}
+.bili10 #eraNav a:hover{background-position:3px 7px;color:#ff753e;text-decoration:none}
+html[lang=en] .bili10 #eraNav a{letter-spacing:0;font-size:12px;margin-right:4px;padding-right:9px}
+.bili10 #eraNav .ei-home{background-image:url(../img/era/icon_home.gif)}
+.bili10 #eraNav .ei-douga{background-image:url(../img/era/icon_douga.gif)}
+.bili10 #eraNav .ei-mc{background-image:url(../img/era/icon_mc.gif)}
+.bili10 #eraNav .ei-game{background-image:url(../img/era/icon_game.gif)}
+.bili10 #eraNav .ei-happy{background-image:url(../img/era/icon_happy.gif)}
+.bili10 #eraNav .ei-jh{background-image:url(../img/era/icon_jh.gif)}
+.bili10 #eraNav .ei-xinp{background-image:url(../img/era/icon_xinp.gif)}
+.bili10 .eraSearch{position:absolute;top:20px;right:5px;width:277px;height:40px;background:url(../img/era/soso-qiu.png) no-repeat;border:none;padding:0}
+.bili10 .eraSearch select{display:none}
+.bili10 .eraSearch form{float:none}
+.bili10 .eraSearch input{float:left;width:179px;margin:8px 0 0 36px;background:none;border:none;font:bold 16px Arial;color:#579d19;height:24px}
+.bili10 .eraSearch button{border:0;padding:0;float:left;text-indent:-999em;overflow:hidden;background:url(../img/era/soso-bt-qiu.png) no-repeat;width:57px;height:40px}
+.bili10 .eraSearch button:hover{background-position:-60px 0}
+.bili10 .eraLeft{width:720px;max-width:73.5%;background:url(../img/era/m-left-right-bg.gif) no-repeat right top}
+.bili10 .eraGrid{margin-bottom:10px}
+.bili10 .eraGrid .v_v_bx>.item{height:128px;text-align:left;padding:0 1.3%;width:17.4%;margin-bottom:10px}
+.bili10 .eraGrid .item .th{width:124px;height:94px;margin:0 0 1px}
+.bili10 .eraGrid .th .vid_th{padding:1px;border-color:#eee}
+.bili10 .eraGrid .item .ba{position:absolute;left:8%;top:74px;width:83%;max-width:120px;line-height:18px;height:18px;color:white;white-space:nowrap;background:#333 url(../img/era/span-bg.png);background-color:rgba(0,0,0,.6);padding-left:2px}
+.bili10 .eraGrid .item .ch_l,.bili10 .eraGrid .item .vw:last-of-type,.bili10 .eraGrid .item .vw:nth-last-child(3){display:block;border-left:2px solid #9eb3ff;padding-left:3px;font:12px/16px Arial;color:#666}
+.bili10 .eraGrid .item .vw:nth-last-child(3){color:#e60;font-size:11px}
+.bili10 .eraGrid .item .ch_l:before{content:'Up主: ';color:#777}
+.bili10 #recommended,.bili10 .listHot{padding-left:68px}
+.bili10 #recommended .item,.bili10 .listHot .item{width:20%;padding:0 2.5%}
+.bili10 #recommended .ba,.bili10 .listHot .ba{left:11%;width:78%}
+.bili10 .eraPicks{position:absolute;left:0;top:0;width:64px;height:136px;background:url(../img/era/ryi.gif) no-repeat left top;padding:0;text-align:center}
+.bili10 #picksTab,.bili10 #trendsTab{display:inline-block;margin:0 7px 0 0;font-size:12px}
+html[lang=en] .bili10 #picksTab{font-size:10px;overflow-wrap:anywhere;line-height:14px}
+.bili10 .pickTools{position:absolute;top:0;right:2%;left:auto;width:auto}
+.bili10 .pickTools button{float:none;margin:0;display:block;width:100%;font-size:11px}
+.bili10 .pickTools span,.bili10 .pickTools a{display:none}
+.era .eraBanner{display:block;width:690px;max-width:98%;height:55px;background:no-repeat left top}
+.eraBanner span{display:none}
+.eraBanner i{display:block;float:right;margin:8px 15px 0 0;width:80px;height:35px;background:url(../img/era/more-bg.gif) no-repeat}
+.era .eb-douga{background-image:url(../img/era/douga.gif)}
+.era .eb-music{background-image:url(../img/era/music.gif)}
+.era .eb-game{background-image:url(../img/era/game.gif)}
+.era .eb-happy{background-image:url(../img/era/happy.gif)}
+.bili10 .eraHot,.bili10 .eraNew{display:block;background:url(../img/era/dy-hot.gif) no-repeat left top;height:53px}
+.bili10 .eraNew{background-image:url(../img/era/newdouga.gif)}
+.eraRank{border-bottom:1px solid #eee;margin-bottom:10px;height:140px;overflow:hidden}
+.rankTop{height:75px;position:relative;line-height:20px;color:#8b8b8b}
+.rankImg{float:left;margin-right:8px;width:84px;height:68px;background:url(../img/era/ht-img-bg.png) no-repeat}
+.rankImg img{margin:5px;width:74px;height:56px;object-fit:cover}
+.rankNumber{position:absolute;right:0;top:0}
+.rankTop b{color:#e60;font:12px Georgia}
+.rankTop span{display:block;padding-top:5px;white-space:nowrap;overflow:hidden}
+.eraRank>a{display:block;font-weight:bold;color:#267699;line-height:18px;max-height:36px;overflow:hidden}
+.eraRank p{font-size:12px;color:#888;line-height:16px;margin:2px 0}
+.bili10 .eraFoot{background:url(../img/era/foot_bottom_bg.gif) repeat-x}
+.era .eraTools #cpu,.era .eraTools #theme{position:static;padding:0;margin:0 3px;font:inherit;color:inherit;background:none!important;box-shadow:none;border:none;height:auto;line-height:inherit;display:inline;text-shadow:none;min-width:0}
+.era .eraSort{line-height:29px;border-bottom:1px solid #ccc;margin-bottom:10px}
+.eraSort a{padding:3px 8px}
+.eraSort .sel,.eraSort a:hover{background:#669cc1;color:#fff}
+.eraCats{padding:7px}
+.eraCats a{display:inline-block;min-width:50%;line-height:23px}
+.eraWall{overflow:hidden}
+.eraEntry{box-sizing:border-box;min-height:110px;padding:7px;overflow:hidden;border-bottom:1px dotted #bbb;overflow-wrap:anywhere}
+.eraEntry>a{float:left;margin-right:9px}
+.eraPic{float:left;width:126px;margin-right:12px}
+.eraPic img,.eraTable img{border:1px solid #aaa;background:#fff;padding:2px;width:120px;height:90px;object-fit:cover;max-width:92%}
+.era .entryTitle a{font-weight:bold;color:#037aa9;line-height:20px}
+.era .entryMeta{font-size:11px;line-height:20px;color:#888}
+.era .entryText{line-height:17px;max-height:34px;overflow:hidden;color:#555}
+.bili10 .listHot{background:url(../img/era/list_hot.gif) no-repeat;background-size:65px 130px}
+.bili10 .eraEntry{float:left;width:47%;height:151px;border-bottom:1px solid #dbdbdb;border-right:1px solid #dbdbdb;margin:0 1% 8px;padding:5px}
+.bili10 .entryTitle{background:#f5f5f5;height:40px;overflow:hidden}
+.bili10 .entryTitle a{font-weight:normal}
+.bili10 .entryMeta{height:19px;overflow:hidden;line-height:19px}
+.bili10 .entryText{clear:both;padding:4px 0}
+.era .spaceName{font-size:19px;line-height:44px}
+.era .spaceInfo{float:left;text-align:center}
+.era-channel .eraLeft{float:right}
+.era .spaceInfo input{max-width:95%}
+.era .boardRow{border-bottom:1px dotted #ccc}
+.era .boardRow h2{font: bold 15px/24px Arial,sans-serif}
+.era .tagCloud a{display:inline-block;margin-right:10px;font-size:14px}
+.eraRankTitle{text-align:center;color:#378eda}
+.eraTable{width:100%;table-layout:fixed;text-align:center;border-collapse:collapse}
+.eraTable td,.eraTable th{border:1px solid #ddd;padding:6px;word-wrap:break-word}
+.eraTable th{font:bold 16px Arial;background:#d9e7f1}
+.eraTable thead th{background:#72c0f7}
+.eraTable th:first-child{width:6%}
+.eraTable td{vertical-align:top}
+.era .watchtitle{text-align:center;font:bold 19px/26px Arial,sans-serif;padding:5px 0;margin:0;border-bottom:1px solid #ccc}
+.era .eraBy{text-align:center;color:#888;line-height:26px;margin-bottom:6px}
+.era #vtbl_pl{float:none;margin:0 auto;width:100%;max-width:960px}
+.era #vtbl .viewport{border-radius:0}
+.era .eraDiscussion{float:left;width:68%}
+.era #vtbl_desc{width:31%}
+.era #vtbl_desc h3,.era #vtbl_desc .creator,.era .actions button,.era .actions a,.era .comtabs button{font-size:14px}
+.era .description,.era .actionbox,.era .vc_cats,.era .wdg>div,.era .loginR>div,.era .vc_cats>div,.era .sectionhead{border-radius:0;background:#f8fafb;border-color:#d5dfe2}
+.era .vc_cats li,.era .vc_cats>div,.era .profileTabs,.era .help,.era .experiments p,.era .loginL p{font:13px/1.7 Arial,sans-serif}
+.era .experiments h2,.era .loginL h3,.era .experiments h3{font-size:16px}
+.era .experiments p{margin:6px 0}
+.era .help,.era .experiments,.era .loginL{padding:10px;border:1px solid #d3d9dc}
+.era .loginL{min-height:230px}
+.era .experiment{border-color:#d3d9dc}
+.era .layoutPreview img{max-width:97%;height:auto}
+.era.plain .eraGrid .item{height:auto;min-height:52px}
+.era.plain .eraGrid .item .ba{position:static;white-space:normal;height:36px;background:none;color:inherit}
+.era.plain #recommended{min-height:130px}
+.era.plain .eraEntry{min-height:70px;height:auto}
+.era.plain .eraGrid .item .ch_l{display:none}
+.era .eraGrid .qlButton,.era .eraPic .qlButton{width:18px;height:18px;font-size:14px;line-height:15px}
+@media (hover:hover) and (pointer:fine){
+ .era .qlThumb[aria-pressed=false]{opacity:0}
+ .era [data-queue]:hover .qlThumb,.era .qlThumb[aria-pressed=false]:focus{opacity:1}
+}
+.dark body.era,.dark .era .eraBox,.dark .era .entryTitle,.dark .era .eraFoot,.dark .era .eraHead,.dark .era .eraSort,.dark .era .eraTable th,.dark .era .eraTable td,.dark .era .eraBox h3,.dark .era .eraTitle,.dark .era .madTitle,.dark .era .eraPicks,.dark .era .eraSearch,.dark .era #eraNav,.dark .era #eraNav div,.dark .era .eraLogin,.dark .era .spaceName{color:#ddd;background:#1c2431;border-color:#465065}
+.dark .bili10:before,.dark .bili10 #eraNav:after{display:none}
+.dark .era .eraLeft{background:none}
+.dark .era .eraLogo{background:#fff}
+.dark .era a,.dark .era #eraNav a,.dark .era .eraGrid .item .ba,.dark .era #picksTab,.dark .era #trendsTab,.dark .era .eraTools{color:#afdafa}
+.dark .era .eraList a,.dark .era .eraGrid .item .ch_l,.dark .era .entryText,.dark .era .entryMeta,.dark .era .eraBy{color:#d4e1ee}
+.dark .bili10 .eraGrid .item .ba{background:#18202d}
+.dark .bili10 .eraSearch input{border:1px solid #556}
+.dark .bili10 .eraSearch button{background:url(../img/era/soso-bt-qiu.png) no-repeat!important}
+.dark .era .eraBanner,.dark .eraHot,.dark .eraNew{background-color:#edf3fc}
+@media(max-width:980px){
+ .era .eraHead .eraTools{position:static;line-height:24px;text-align:center}
+ .era .eraBullet{display:none}
+ .bili10 .eraHead{height:auto;padding-top:132px;background-position:right -2px;margin-bottom:9px}
+ .bili10 .eraLogo{position:absolute;top:0}
+ .era .hotTags{white-space:nowrap;overflow:hidden}
+ .era .pickTools span,.era .pickTools a,.era .madLabel i{display:none}
+ .era .rankNumber{width:30px}
+ .bili10 .eraEntry{width:96%}
+}
+@media(max-width:780px){
+ .era .eraLeft,.era .eraRight,.era .eraDiscussion,.era #vtbl_desc{width:100%;max-width:none;float:none;background:none}
+ .era .eraRight{clear:both;margin:10px 0}
+ .era .eraRight:after{content:"";display:block;clear:both}
+ .era .eraFaces a{max-width:88px}
+ .era .eraRank{height:auto;min-height:84px}
+ .era .rankTop{float:left;width:230px;max-width:57%;margin-right:6px}
+ .era .rankNumber{display:none}
+ .era .eraSearch form{float:none;text-align:center}
+ .era .eraSearch input{width:48%}
+ .era .eraSearch select{max-width:28%}
+ .era .hotTags{display:none}
+ .era .eraGrid .v_v_bx>.item{width:23%}
+ .bili10 .eraGrid .v_v_bx>.item{width:22.4%}
+ .era .eraTools{margin:6px 0}
+ .era .eraRankTitle{font-size:17px}
+ .era .eraTable td,.era .eraTable th{padding:3px;font-size:12px}
+ .era .eraTable img{height:auto;width:88%}
+ .era .eraHead #eraNav{margin-top:2px;width:100%;height:auto;position:static;background:#f7f7f7;border:1px solid #ddd;box-sizing:border-box;line-height:25px}
+ .era .eraHead #eraNav div{background:none;margin:0;width:auto;height:auto;text-align:center}
+ .era .eraHead #eraNav a{font-size:12px;padding:0 7px;background-image:none;margin:0;letter-spacing:0;line-height:28px;color:#212121}
+ .era .eraHead #eraNav a:after,.era .eraHead #eraNav:after{display:none}
+ .bili10 .eraHead{padding-top:98px;background-size:195px auto}
+ .bili10 .eraHead .eraSearch{position:relative;top:auto;right:auto;margin:4px auto 0}
+ .bili10 .eraSearch input{width:179px}
+ .bili10 .eraSearch form{text-align:left}
+ .bili10 .eraLogo img{width:172px}
+ .era .rlink{width:43%;text-align:right}
+ .miku09 .eraLogo{max-width:50%}
+ .miku09 .eraLogo img{max-width:100%}
+ .era .eraPic{width:28%;margin-right:7px}
+ .era .eraPic img{height:77px}
+ .era .spaceInfo{text-align:left}
+}
+@media(max-width:590px){
+ .era .eraGrid .v_v_bx>.item,.bili10 .eraGrid .v_v_bx>.item{width:31.3%;padding:0 1%}
+ .bili10 #recommended .item,.bili10 .listHot .item{width:46%;padding:0 2%}
+ .bili10 .eraGrid .item .ba,.bili10 #recommended .ba,.bili10 .listHot .ba{left:4%;width:90%}
+ .bili10 .eraGrid .item .th{height:86px}
+ .bili10 .eraGrid .item .ba,.bili10 #recommended .ba{top:66px}
+ .era .eraBanner{background-size:480px auto;height:42px}
+ .era .eraBanner i{margin:3px 2px 0 0}
+ .era .eraPicks .madLabel{font-size:12px}
+ .miku09 .eraPicks{padding-left:6px}
+ .era .pickTools{right:2px}
+ .era .pickTools button{font-size:11px}
+ .era .eraGrid .item .ba{font-size:11px}
+ .era .eraTable td{overflow-wrap:anywhere}
+ .bili10 .eraLogo img{width:136px}
+ .bili10 .eraLogo{margin-top:22px}
+ .era .rankTop{max-width:49%}
+ .era .rankTop span{font-size:10px}
+ .era .rankImg{margin-right:2px;width:67px;background:none}
+ .era .rankImg img{margin:3px;width:63px}
+ .era .eraBox p,.era .eraSort a{padding:4px}
+ .era .eraSearch button{padding:0 5px}
+ .era .eraHead #eraNav a{padding:0 6px}
+ .era .vc_l,.era .vc_r{max-width:100%;box-sizing:border-box}
+ .era .eraRight .eraCats a{min-width:33%}
+ .era .rlink{font-size:10px}
+ .era .loginL{min-height:0}
+}
+@media(max-width:420px){
+ .era .eraPicks .madLabel{display:none}
+ .bili10 .eraHead{background-size:167px auto}
+ .era .eraGrid .item .th{height:57px}
+ .bili10 .eraGrid .item .th{height:83px}
+ .era .eraHead #eraNav a{padding:0 4px}
+}
+.era .ratingrow #watch-like,.era .ratingrow #watch-unlike{border:1px solid #ccc;background:#eee;color:#465b6c;padding:4px 14px;font-weight:bold}
+.era .ratingrow button[aria-pressed=true]{background:#cdeaab!important;color:#173300!important}
+.bili10 #eraNav .ei-rank{width:25px;height:30px;padding:0;margin:0;vertical-align:top;background:url(../img/era/moh.gif) no-repeat 0 5px}
+.bili10 #eraNav .ei-rank:after{display:none}
+.bili10 #recommended{padding-top:22px}
+.bili10 #recommended .eraPicks{top:0;left:0;width:100%;text-align:left;padding-left:70px;box-sizing:border-box;height:136px;line-height:18px}
+.bili10 #recommended .v_v_bx{position:relative}
+.era .eraGrid .qlButton.qlThumb[aria-pressed=false]{opacity:0}
+.era .eraGrid .th:hover .qlThumb[aria-pressed=false],.era .eraGrid .qlThumb[aria-pressed=false]:focus{opacity:1}
+@media(pointer:coarse){.era .eraGrid .qlButton.qlThumb[aria-pressed=false]{opacity:1}}
+@media(min-width:781px){
+ .miku09 #eraNav{background:#fafafa url(../img/era/nav-bg.gif) repeat-x;height:32px;border:0}
+ .miku09 .eraSearch{background:#fafafa url(../img/era/search-d.gif) repeat-x;height:38px;line-height:36px}
+ html[lang=zh-CN] .miku09 .eraSearch input{background:url(../img/era/search-bg.gif) no-repeat;padding-left:56px;width:216px;border:none;height:23px}
+ html[lang=zh-CN] .miku09 .eraSearch button{background:url(../img/era/search-bg.gif) right top no-repeat;border:none;text-indent:-9999px;width:67px}
+ .era .eraGrid .v_v_bx>.item{margin:0}
+}
+@media(max-width:780px){.bili10 .eraHead #eraNav .ei-rank{background:url(../img/era/moh.gif) no-repeat 0 2px}}
+.dark .era .description,.dark .era .actionbox,.dark .era .vc_cats,.dark .era .wdg>div,.dark .era .loginR>div,.dark .era .vc_cats>div,.dark .era .sectionhead{color:#eee;background:#1c2431!important;border-color:#465065}
+.dark .miku09 .eraSearch input{background:#111!important;border:1px solid #555!important;padding:0 6px!important}
+.eraHeadline{overflow:hidden;margin-bottom:7px}
+.eraUploader{float:right;width:240px;margin-right:7px;line-height:20px;overflow:hidden}
+.eraUploader hr{border:0;border-bottom:1px solid #eee}
+.eraUploader .upFace{background:url(../img/era/face_frame.png) no-repeat;float:left;width:77px;height:81px;margin-right:5px}
+.upFace img{margin:2px}
+.spaceMore{float:right;padding-left:18px;background:url(../img/era/sps-bg.gif) no-repeat left center}
+.eraHeadlineMain{width:710px;max-width:73%;background:url(../img/era/a_bt_bg.gif) no-repeat 0 3px}
+.eraHeadlineMain .watchtitle{font:bold 26px/32px "Microsoft YaHei",SimHei,sans-serif;color:#888;border:none;text-align:left;padding:0 0 0 44px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.eraHeadlineMain .eraBy{position:relative;text-align:left;padding:0 0 7px 44px;background:url(../img/era/titlesos_bg.gif) no-repeat left bottom}
+.eraHeadlineMain #eraFav,.eraHeadlineMain #eraEmbed{background:url(../img/era/s1.png) no-repeat;display:inline-block;vertical-align:middle;text-indent:-999px;overflow:hidden;width:24px;height:24px;margin:0 4px}
+.eraHeadlineMain #eraFav[aria-pressed=true]{outline:2px solid #9bc85d}
+.eraHeadlineMain #eraEmbed{background-image:url(../img/era/f1.png)}
+.era #vtbl{clear:both}
+.bili10 #vtbl{background:url(../img/era/c-bg.gif) no-repeat center top}
+.eraTags{padding:6px;margin-bottom:10px}
+.eraIntro{padding:15px;font-size:14px;background:#f5f5f5;overflow-wrap:anywhere;margin-bottom:10px}
+.eraIntro p{margin:0;max-height:62px;overflow:hidden}
+.eraIntro p.all{max-height:none}
+.dark .eraIntro{background:#223043}
+@media(max-width:970px){
+ .eraHeadlineMain{max-width:none;width:100%}
+ .eraHeadlineMain .watchtitle{font-size:18px;line-height:23px;white-space:normal}
+ .eraHeadlineMain .eraBy{line-height:19px;padding-left:44px}
+ .eraUploader{display:none}
+}

@@ -2,12 +2,17 @@
 defined('BL') or exit;
 $channels=$view==='channels';$cat=(int)arg('c');$live=arg('live')==='1';
 $cats=$channels?[0=>'All Channels',1=>'Animators',138=>'Comedians',21=>'Directors',4=>'Gamers',188=>'Tech Creators',3=>'Musicians',202=>'Reporters',211=>'Food Creators']:$categories;
+if($era&&!$channels)$cats=[0=>tr('All videos','全部视频')]+eraCats()+$cats;
 if(!isset($cats[$cat]))$cat=0;
 $tabs=$channels?['views'=>'Most Viewed','alpha'=>'By Name','replies'=>'Most Discussed','likes'=>'Top Rated']:['date'=>'Newest','views'=>'Most Viewed','replies'=>'Most Discussed','likes'=>'Top Rated'];
 if(!$channels)$tabs['oldest']='Oldest';
 $sort=arg('sort',!$channels&&lab('oldFirst')?'oldest':'views');if(!isset($tabs[$sort]))$sort='views';
 $period=(int)arg('days');if(!in_array($period,[0,1,7,30]))$period=0;
 $opts=['view'=>$view,'sort'=>$sort,'days'=>$period,'c'=>$cat,'q'=>$q,'live'=>(int)$live];
+if($era){
+ $catalogForBrowse=eraPool();
+ if(arg('f')==='title'&&!$channels)$opts['f']='title';
+}else $catalogForBrowse=$catalog;
 $lost=false;$rows=[];$results=[];$next=false;$remote=false;
 if($q!==''){
  $data=searchapi($q,$page,$channels);$next=($data['numPages']??0)>$page;$remote=is_array($data);$lost=!$remote;
@@ -25,11 +30,12 @@ if($q!==''){
    $fromVideos=(bool)$results;
   }
  }else $results=many($data['result']??[]);
- if(!$results&&$page===1)$results=array_filter($catalog,function($v)use($q,$channels){return stripos($v['author'].(' '.$v['title'].' '.$v['en']),$q)!==false;});
+ if(!$results&&$page===1)$results=array_filter($catalogForBrowse,function($v)use($q,$channels){return stripos($v['author'].(' '.$v['title'].' '.($v['en']??'')),$q)!==false;});
+ if(isset($opts['f']))$results=array_filter($results,function($v)use($q){return stripos($v['title'].' '.($v['en']??''),$q)!==false;});
 }elseif($cat){
  $results=many(api("web-interface/ranking/region?rid=$cat&day=3"));
  $remote=(bool)$results;$lost=!$remote;
- if(!$results)$results=array_filter($catalog,function($v)use($cat){return $v['cat']==$cat;});
+ if(!$results)$results=$era?eraSection($catalogForBrowse,$cat):array_filter($catalogForBrowse,function($v)use($cat){return $v['cat']==$cat;});
 }elseif($live||$period){
  $results=feed($page);$remote=(bool)$results;$lost=!$remote;$next=$remote&&$page<100;
  if(!$results)$results=$catalog;
@@ -40,6 +46,7 @@ if($channels){foreach($results as $r)if($r['mid']!=='')$rows[$r['mid']]=$r;}
 else $rows=$results;
 usort($rows,function($a,$b)use($sort){if($sort==='oldest')return $a['date']<=>$b['date'];return $sort==='alpha'?strcasecmp($a['author'],$b['author']):(($b['fans']??$b[$sort])<=>($a['fans']??$a[$sort]));});
 if(!$remote){$next=count($rows)>16*$page;$rows=array_slice($rows,($page-1)*16,16);}
+if($era){require __DIR__.'/EraBrowse.php';return;}
 ?>
 <div class="vc_l"><div class="vc_cats"><div><?=tr('Categories','分类')?></div><ul>
 <?php foreach($cats as $k=>$label):?><li><a href="<?=linkto(['view'=>$view,'c'=>$k,'sort'=>$sort])?>"><?=$k===$cat?'<b>'.e($label).'</b>':e($label)?></a></li><?php endforeach ?>

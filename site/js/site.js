@@ -44,7 +44,7 @@ function lookup(url,cb){
 window.blLookup=lookup;
 // A public iframe does not use preferences, history, ratings or the library.
 if(by('embedPlayer'))return;
-on('[data-pref]',function(x){var k=attr(x,'pref');if(k==='blplain'||k==='blcn'){preference(k,d.cookie.indexOf(k+'=1')===-1?'1':'0');location.reload();}});
+on('[data-pref]',function(x){var k=attr(x,'pref');if(k==='blplain'||k==='blcn'){preference(k,(k==='blcn'?zh:d.cookie.indexOf(k+'=1')!==-1)?'0':'1');location.reload();}});
 on('[data-show]',function(x){var y=by(attr(x,'show'));y.className=y.className.indexOf('hidden')<0?y.className+' hidden':y.className.replace('hidden','');});
 on('[data-more]',function(x){var y=by(attr(x,'more'));y.className=y.className?'':'all';});
 on('[data-tab]',function(x){each('[data-tab]',function(y){y.className=y===x?'chosen':'';by(attr(y,'tab')).className=y===x?'':'hidden';});});

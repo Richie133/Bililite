@@ -11,6 +11,19 @@ function add(parent,tag,cls,text){
  parent.appendChild(n);return n;
 }
 function link(parent,cls,text,url){var a=add(parent,'a',cls,text);a.href=url;return a;}
+if(by('eraPoll')){
+ var votes=by('eraPoll').elements.vote,ballot=get('bl2.eraPoll','');
+ for(var vi=0;vi<votes.length;vi++){
+  votes[vi].checked=ballot===votes[vi].value;
+  votes[vi].onchange=function(){if(this.checked)set('bl2.eraPoll',this.value);};
+ }
+}
+if(by('eraFav'))by('eraFav').onclick=function(e){
+ e.preventDefault();
+ var fav=d.querySelector('.actions [data-store="favorites"]');
+ if(fav){fav.click();this.setAttribute('aria-pressed',fav.getAttribute('aria-pressed'));this.title=fav.textContent;}
+};
+if(by('eraEmbed')&&by('embedShortcut'))by('eraEmbed').onclick=function(e){e.preventDefault();by('embedShortcut').click();};
 function idOK(x){return x&&typeof x.id==='string'&&/^(BV[A-Za-z0-9]{10}|av[1-9][0-9]{0,17})$/.test(x.id)&&typeof x.title==='string'&&typeof x.author==='string';}
 function validImage(s){return typeof s==='string'&&/^(covers\/BV[a-zA-Z0-9]{10}\.jpg|https:\/\/i\d{1,2}\.hdslb\.com\/bfs\/[a-zA-Z0-9_./-]+@320w_180h_1c\.jpg)$/.test(s);}
 var config=JSON.parse(by('discovery').getAttribute('data-config')),opt=config.options,items=config.items,
@@ -122,9 +135,10 @@ function recommend(){
   rows=choices();if(offset>=rows.length)offset=0;
   bar.textContent='';
   bar.className=(!trending&&local&&recent.length)?'pickTools because':'pickTools';
-  if(rows.length>8){
+  var count=config.era==='miku'?15:(config.era==='bili10'?4:8);
+  if(rows.length>count){
    var more=add(bar,'button','',trending?(zh?'更多热门':'More trending'):(zh?'换一批':'More picks'));
-   more.type='button';more.onclick=function(){offset+=8;show();};
+   more.type='button';more.onclick=function(){offset+=count;show();};
   }
   if(trending){
    add(bar,'span','',live?(zh?'哔哩哔哩热门':'Popular on Bilibili'):(zh?'已保存的热门视频':'Saved popular videos'));
@@ -133,7 +147,7 @@ function recommend(){
   }else if(local)add(bar,'span','',zh?'近期热门视频':'Popular new uploads');
   if(!rows.length)add(bar,'span','',zh?' 暂无匹配的视频。':' No matching videos.');
   target.textContent='';
-  rows.slice(offset,offset+8).forEach(function(v){draw(target,v);});
+  rows.slice(offset,offset+count).forEach(function(v){draw(target,v);});
   if(config.bv)add(target,'div','cl');
   if(w.blQueueBind)w.blQueueBind(target);
  }
@@ -165,7 +179,7 @@ function recommend(){
 }
 if(config.page==='home')recommend();
 function recentLinks(){
- var host=by('modules')||d.querySelector('.vc_r'),channel=d.querySelector('[data-channel]'),visits=get('bl34.visits',[]);
+ var host=by('modules')||d.querySelector('.vc_r, .eraLeft'),channel=d.querySelector('[data-channel]'),visits=get('bl34.visits',[]);
  if(!Array.isArray(visits))visits=[];
  if(channel&&opt.visited==='1'&&opt.pause!=='1'){
   var uid=channel.getAttribute('data-channel');

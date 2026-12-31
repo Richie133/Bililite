@@ -27,8 +27,9 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   setcookie('blLabs',$reset?'':$raw,$cookieOptions+['expires'=>$reset?1:time()+86400*90]);
   header('Location: index.php?view=testlii&saved=1#labs',true,303);exit;
  }
- if(count($_POST)!==3||strlen($body)>512||!in_array($pref,['blflash','blcompact','blbitview','blxl'],true)||!in_array($val,$pref==='blbitview'?['0','1','2']:['0','1'],true))rejectRequest();
+ if(count($_POST)!==3||strlen($body)>512||!in_array($pref,['blflash','blcompact','blbitview','blxl'],true)||!in_array($val,$pref==='blbitview'?['0','1','2','miku','bili10']:['0','1'],true))rejectRequest();
  setcookie($pref,$val,$cookieOptions+['expires'=>time()+86400*90]);
+ if($pref==='blbitview'&&$val!=='0'&&($_COOKIE['blxl']??'')==='1')setcookie('blxl','0',$cookieOptions+['expires'=>time()+86400*90]);
  if($pref==='blxl'&&$val==='1'){header('Location: xl.php',true,303);exit;}
  header('Location: index.php?view=testlii&saved=1',true,303);exit;
 }

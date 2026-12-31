@@ -37,6 +37,11 @@ if($q!==''&&preg_match('~^(?:(?:https?://)?(?:(?:www|m)\.)?bilibili\.com/video/)
 if($view==='watch'&&!vid($id))$view='videos';
 if($view==='search')$view=arg('f')==='channels'?'channels':'videos';
 $routes=['quicklist'=>'QuickList','testlii'=>'TestLii','home'=>'Home','videos'=>'Browse','channels'=>'Browse','community'=>'Community','channel'=>'Channel','watch'=>'Watch','login'=>'Login','library'=>'Library','help'=>'Help'];
+if($era){
+ require __DIR__.'/app/Era.php';
+ $routes['home']='EraHome';
+ foreach(eraPages() as $key=>$label)$routes[$key]='EraPages';
+}
 if(!isset($routes[$view]))$view='home';
 $homeFeed=array_values(array_filter($catalog,function($v){return visibleRow($v,false);}));
 $order=lab('homeOrder');
@@ -59,7 +64,7 @@ $nav=['home'=>tr('Home','首页'),'videos'=>tr('Videos','视频'),'channels'=>tr
 $active=$view==='watch'?'videos':($view==='channel'?'channels':$view);
 $basicWatch=$view==='watch'&&(arg('compat')==='1'||(arg('compat')!=='0'&&oldChrome()));
 if(oldChrome())$low=true;
-$usePlayer=!$basicWatch&&in_array($view,['home','watch','community','channel']);
+$usePlayer=!$basicWatch&&in_array($view,$era?['watch','community']:['home','watch','community','channel'],true);
 
 require __DIR__.'/app/previews.php';
 $watchPart=partNumber(arg('p','1'))?:1;
@@ -74,11 +79,11 @@ if(!empty($watchData['pages'])&&$watchPart>count($watchData['pages']))$watchPart
 <title>BiliLite - <?=e($watchData?nameOf($watchData):($nav[$active]??ucfirst($view)))?></title>
 <?php if($view==='home'||$watchData)pageCard($watchData,$watchPart); ?>
 <link rel="stylesheet" href="css/m.css"><link rel="stylesheet" href="css/lite.css?v=37"><link rel="stylesheet" href="css/edition.css?v=33"><link rel="stylesheet" href="css/playback.css?v=31">
-<?php if($bitview):?><link rel="stylesheet" href="css/bitview.css?v=36"><?php endif ?><?php if($basicWatch):?><link rel="stylesheet" href="css/basic.css"><?php endif ?><link rel="stylesheet" href="css/quicklist.css?v=33"><link rel="stylesheet" href="css/labs.css?v=37"><?php if((nicoSkin($htmlSkin)&&$usePlayer&&!$low)||($view==='watch'&&flashEnabled()&&nicoSkin($flashSkin))):?><link rel="stylesheet" href="vlPlayer/skins/nico11/skin.css?v=37"><?php endif;if($htmlSkin==='bv10'&&$usePlayer&&!$low):?><link rel="stylesheet" href="vlPlayer/skins/2010/skin.css?v=36"><?php endif ?><?php if($bv10):?><link rel="stylesheet" href="css/ten.css?v=35"><?php endif ?></head>
-<body class="<?=trim('skin-'.$htmlSkin.' '.($bv10?'bv10 ':'').(lab('stay')?'stay ':'').(lab('noBanner')?'noBanner ':'').(lab('list')||($bv10&&$q!=='')?'listResults ':'').($bitview?('bitview '.($compact?'bvCompact ':'')):'').($plain?'plain ':'').($low?'low':''))?>">
+<?php if($bitview):?><link rel="stylesheet" href="css/bitview.css?v=36"><?php endif ?><?php if($basicWatch):?><link rel="stylesheet" href="css/basic.css"><?php endif ?><link rel="stylesheet" href="css/quicklist.css?v=33"><link rel="stylesheet" href="css/labs.css?v=37"><?php if((nicoSkin($htmlSkin)&&$usePlayer&&!$low)||($view==='watch'&&flashEnabled()&&nicoSkin($flashSkin))):?><link rel="stylesheet" href="vlPlayer/skins/nico11/skin.css?v=37"><?php endif;if($htmlSkin==='bv10'&&$usePlayer&&!$low):?><link rel="stylesheet" href="vlPlayer/skins/2010/skin.css?v=36"><?php endif ?><?php if($bv10):?><link rel="stylesheet" href="css/ten.css?v=35"><?php endif ?><?php if($era):?><link rel="stylesheet" href="css/era.css?v=38"><?php endif ?></head>
+<body class="<?=trim(($era?'era '.($miku?'miku09 ':'bili10 ').'era-'.$view.' ':'').'skin-'.$htmlSkin.' '.($bv10?'bv10 ':'').(lab('stay')?'stay ':'').(lab('noBanner')?'noBanner ':'').(lab('list')||($bv10&&$q!=='')?'listResults ':'').($bitview?('bitview '.($compact?'bvCompact ':'')):'').($plain?'plain ':'').($low?'low':''))?>">
 <div class="wrapper<?=$view==='watch'&&((!$basicWatch&&!$low&&nicoSkin($htmlSkin))||(flashEnabled()&&nicoSkin($flashSkin)))?' ncWrapper':''?>">
-<?php if($bv10)require __DIR__.'/app/Header2010.php';else require __DIR__.($bitview?'/app/BitViewHeader.php':($compact?'/app/Compact.php':'/app/Header.php'));
-if(!lab('noDoodles')&&!$bitview&&$view==='home'&&($_COOKIE['blny27']??'')!=='hide')require __DIR__.'/app/Banner.php';?>
+<?php if($era)require __DIR__.'/app/EraHeader.php';elseif($bv10)require __DIR__.'/app/Header2010.php';else require __DIR__.($bitview?'/app/BitViewHeader.php':($compact?'/app/Compact.php':'/app/Header.php'));
+if(!lab('noDoodles')&&!$bitview&&!$era&&$view==='home'&&($_COOKIE['blny27']??'')!=='hide')require __DIR__.'/app/Banner.php';?>
 <?php if($bitview):?><div id="bvExtras"><?php require __DIR__.'/app/BitViewTools.php';?><a href="?view=channels">Channels</a> &nbsp; <a href="?view=community">Community</a></div><?php endif ?>
 <?php if($bv10):?><a class="quick10" href="?view=quicklist">QuickList <span class="qlCount"></span></a><?php endif ?>
 <?php if(lab('shows')):?><a class="showsLink" href="?view=videos&amp;q=系列">Shows</a><?php endif ?>
@@ -88,16 +93,16 @@ if(!lab('noDoodles')&&!$bitview&&$view==='home'&&($_COOKIE['blny27']??'')!=='hid
 <?php if($view==='home'&&!$homeFeed)echo '<p class="notice">No videos match your filters. <a href="?view=testlii#labs">Change filters</a></p>';else require __DIR__.'/app/'.$routes[$view].'.php';?>
 <div class="cl"></div>
 </main>
-<footer><form action="index.php" method="get"><input type="hidden" name="view" value="search"><input type="search" aria-label="Search videos" name="q" class="search_bar"> <input type="submit" class="search_button" value="<?=tr('Search','搜索')?>"></form>
+<?php if($era):eraFooter();else:?><footer><form action="index.php" method="get"><input type="hidden" name="view" value="search"><input type="search" aria-label="Search videos" name="q" class="search_bar"> <input type="submit" class="search_button" value="<?=tr('Search','搜索')?>"></form>
 <div class="footcols"><div><b>About BiliLite</b><br><?php if(sharePagesReady()):?><a href="<?=e(cardRoot())?>">Share BiliLite</a> &nbsp; <?php endif ?><a href="?view=help">About &amp; privacy</a> &nbsp; <a href="#" id="resetBanner">Show 2027 banner</a><br><a href="https://www.bilibili.com/">Bilibili</a> &nbsp; <a href="https://github.com/MidLii/MidLii">MidLii source</a> &nbsp; <a href="?view=testlii">TestLii</a></div>
 <div><b>Help &amp; Info</b><br><a href="?view=help">Help Center</a><br><a href="console.php">PS3 / Wii</a> &nbsp; <a href="?view=login">Account sign-in</a><br><a href="#" data-pref="blplain"><?=$plain?'Show thumbnails':'Text only'?></a> &nbsp; <a href="#" data-pref="blcn"><?=tr('中文','English')?></a></div>
-<div><b>Your Account</b><br><a href="?view=quicklist">QuickList</a> &nbsp; <a href="?view=library">Favorites</a> &nbsp; <a href="?view=library&amp;tab=subs">Subscriptions</a><br><a href="?view=library&amp;tab=history">Watch history</a> &nbsp; <a href="?view=login">Sign In</a></div></div></footer>
+<div><b>Your Account</b><br><a href="?view=quicklist">QuickList</a> &nbsp; <a href="?view=library">Favorites</a> &nbsp; <a href="?view=library&amp;tab=subs">Subscriptions</a><br><a href="?view=library&amp;tab=history">Watch history</a> &nbsp; <a href="?view=login">Sign In</a></div></div></footer><?php endif ?>
 </div>
 <?php require __DIR__.'/app/Discovery.php';?>
-<script src="js/site.js?v=35"></script>
+<script src="js/site.js?v=38"></script>
 <script src="js/quicklist.js?v=33"></script>
-<script src="js/discovery.js?v=37"></script>
-<?php if($view==='channel'&&!lab('neutral')&&!lab('defaultFace')&&!$plain&&!$low):?><script src="js/palette.js?v=27"></script><?php endif ?>
+<script src="js/discovery.js?v=38"></script>
+<?php if($view==='channel'&&!$era&&!lab('neutral')&&!lab('defaultFace')&&!$plain&&!$low):?><script src="js/palette.js?v=27"></script><?php endif ?>
 <?php if($view==='watch'):?><script src="js/share.js?v=35"></script><?php endif ?>
 <?php if($view==='watch'&&lab('captions')!=='off'):?><script defer src="js/captions.js?v=34"></script><?php endif ?>
 <?php if($usePlayer):?>

@@ -4,6 +4,15 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
+## BiliLite 3.8
+
+Open **TestLii → Site layout** for **MikuFans 2009** or **Bilibili 2010 Autumn**. Both have their own homepage, search, categories, watch pages, ranking, member spaces and directories. Change the layout again in TestLii. [Archive research, historical references and differences](ARCHIVES.md).
+
+| MikuFans 2009 | Bilibili 2010 Autumn |
+| --- | --- |
+| ![MikuFans homepage](screenshots/mikuhome.jpg) | ![Bilibili autumn homepage](screenshots/bili10home.jpg) |
+| ![MikuFans watch page](screenshots/mikuwatch.jpg) | ![Bilibili autumn watch page](screenshots/bili10watch.jpg) |
+
 ## BiliLite 3.7
 
 Select **Trending** next to Recommendations on the Classic, BitView 2009 or BitView 2010 home page. It follows Bilibili’s popular ranking. **More trending** cycles through the results. By default, recommendations favor new popular uploads across categories and adapt to local playback history. TestLii’s manual sort options still apply.

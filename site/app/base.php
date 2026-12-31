@@ -127,6 +127,9 @@ $xl=($_COOKIE['blxl']??'')==='1';
 function earlyBrowser(){
  return preg_match('~(?:MSIE[ /][1-4](?:\.|;|$)|Microsoft Internet Explorer [1-4]|Firefox/[12]\.|^Mozilla/1\.0 .*Windows)~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512))===1;
 }
+$miku=($_COOKIE['blbitview']??'')==='miku';
+$bili10=($_COOKIE['blbitview']??'')==='bili10';
+$era=$miku||$bili10;
 $bv10=($_COOKIE['blbitview']??'')==='2';
 $bitview=$bv10||($_COOKIE['blbitview']??'')==='1';
 // 'auto' preserves previous installations. An explicit choice is independent of page layout.
@@ -158,8 +161,9 @@ function preparedVideo($id,$part){
  return '';
 }
 $low=($_COOKIE['blcpu']??'')==='1';
-$plain=($_COOKIE['blplain']??'')==='1';$cn=($_COOKIE['blcn']??'')==='1';
+$plain=($_COOKIE['blplain']??'')==='1';$cn=($_COOKIE['blcn']??($era&&!$xl?'1':''))==='1';
 $catalog=json_decode(file_get_contents(__DIR__.'/catalog.json'),true);$byid=[];
+if($era)$catalog=array_merge($catalog,json_decode(file_get_contents(__DIR__.'/eraCatalog.json'),true)?:[]);
 foreach($catalog as &$v){
  $v['pic']='covers/'.$v['id'].'.jpg';$f='faces/'.$v['mid'].'.jpg';$v['face']=is_file(__DIR__.'/../'.$f)?$f:'';
  $byid[$v['id']]=$v;

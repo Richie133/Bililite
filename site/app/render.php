@@ -23,7 +23,7 @@ function card($v,$small=false){
 </div><?php else:?><span class="qlInline" data-queue="<?=packed($v)?>"></span><?php endif ?>
 <a href="<?=watch($v)?>" title="<?=e($v['title'])?>" class="ba"><?=e(nameOf($v))?></a>
 <?php if($small&&!lab('noTimes')): ?><div class="s vw"><?=datefmt($v)?></div><?php endif ?>
-<?php if(lab('counts')!=='hidden'):?><div class="vw s"><?=viewsText($v['views'])?> views</div><?php endif ?>
+<?php if(lab('counts')!=='hidden'):?><div class="vw s"><?=viewsText($v['views'])?> <?=!empty($GLOBALS['era'])?tr('views','次播放'):'views'?></div><?php endif ?>
 <a class="ch_l s" href="<?=getchan($v)?>"><?=e(creatorName($v['author'],$v['mid']))?></a>
 <div class="s_r"><?php stars($v) ?></div></div>
 <?php }
