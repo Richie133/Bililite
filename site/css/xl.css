@@ -56,3 +56,24 @@ a:focus,a:hover,button:focus,input:focus,.xl-view-menuitem:focus,.xl-view-menuit
 .xlEmpty a{display:inline-block;padding:.35em .7em;margin:.3em;background:#174870;border-radius:5px}
 .xl-view-default-videolist.noCover .xl-view-browsethumb-title,.xl-view-default-videolist.noCover small{left:3%;width:94%}
 .xl-view-default-videolist.noCover small{width:70%}
+.xlStage #screen,.xlStage #screen>.vlPlayer{height:100%;width:100%;padding:0;overflow:hidden}
+.xlStage .biPlayer .vlControlsBar{height:3vw;min-height:26px}
+.xlStage .biPlayer .vlControlsBar button{width:3.6vw;min-width:28px}
+.xlStage .biPlayer .biTime{font-size:1.13vw}
+.xlStage .biPlayer:focus,.xlStage video:focus{outline:4px solid #46daff;outline-offset:-4px}
+.xlStage:focus-within{border-color:#46daff}
+.xlStage iframe{position:absolute;top:0;left:0}
+.xlControls a,.xlControls select{padding:.45em .65em;vertical-align:middle;font:70% Arial}
+.xlControls select{background:#164162;color:white;border:1px solid #47799e}
+.xlControls small{display:none}
+.xlControls select:focus{outline:3px solid #39dbff}
+.xlFoot{white-space:nowrap;overflow:hidden}
+.xlFoot span{max-width:34%}
+.xlStage .biLayer{font-family:Arial,sans-serif}
+.xlStage .biPlayer .vlPreview{background-size:contain}
+.xlStage iframe.flashFrame{height:100%}
+.xlStage #screen.playing{position:relative}
+#xlFull{font:70% Arial;padding:.45em .65em;border:0;vertical-align:middle;color:white;background:#164162;border-radius:5px;cursor:pointer}
+.xlMax .xlStage{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1000}
+.xlControls{white-space:nowrap}
+@media(max-width:680px){.xlControls{white-space:normal}}

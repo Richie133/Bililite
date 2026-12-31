@@ -1,0 +1,117 @@
+/* Bilibili archive conversions. Size the picture independently of the toolbars. */
+#biStage{display:flex;width:100%;margin:8px 0 0;box-sizing:border-box;border:1px solid #c8cdd1;box-shadow:0 1px 4px #0002;background:#fafafa;color:#333;font:12px Arial,"Microsoft Yahei",sans-serif}
+#biStage *{box-sizing:border-box}
+.biMain{flex:1;min-width:0}
+#biAside{width:28.5%;position:relative;border-left:1px solid #ccc;background:#fff;text-align:left}
+.biWide #biAside{display:none}
+.biInfo,.biHead,.biTools{display:flex;align-items:center;padding:0 9px;height:32px;white-space:nowrap}
+.biInfo{background:#f2f4f5;font-size:13px;justify-content:space-between;border-bottom:1px solid #dedede}
+.biInfo a{font:11px Arial;color:#427699;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+.biTools{height:35px;justify-content:space-between}
+.biTools input{vertical-align:middle}
+.biTools input[type=checkbox]{accent-color:#02a5dc}
+#biFilter{margin:0 0 0 7px;width:54%;border:1px solid #d5d9dc;padding:3px;color:#444;background:#fff;font:12px Arial}
+.biHead{height:24px;background:#f5f5f5;color:#666;border:solid #e6e6e6;border-width:1px 0}
+.biHead span{width:50px}
+#biDock{position:absolute;inset:91px 0 0;top:91px;right:0;bottom:0;left:0}
+#biOpen{display:block;margin:16px auto;font-size:13px;color:#1678b0;background:white;border:1px solid #ccc;padding:5px 10px;cursor:pointer}
+#biDock #dmPane{border:0;border-radius:0;margin:0;height:100%;background:#fff}
+#biDock .sectionhead{position:absolute;left:0;bottom:31px;right:0;padding:0 7px;line-height:20px;font-size:11px;color:#63717c;background:#fafafa;border-top:1px solid #eee}
+#biDock #dmRows{position:absolute;top:0;bottom:52px;width:100%;max-height:none;overflow:auto}
+#biDock #dmRows button{font:12px/22px Arial,"Microsoft Yahei",sans-serif;background:white;border:0;border-radius:0;padding:0 9px;color:#333;cursor:pointer}
+#biDock #dmRows span{min-width:50px;color:#849098}
+#biDock #dmRows button.biCurrent,#biDock #dmRows button:hover,#biDock #dmRows button:focus{background:#dbf3ff;color:#007dac}
+#biDock .dmPages{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-evenly;padding:4px;background:#f4f4f4}
+#biDock .dmPages button{padding:3px;font:11px Arial;border:1px solid #ccc;background:white;color:#366481}
+#biStage #screen.viewport{width:100%;height:0;border:0;border-radius:0;margin:0;padding:0 0 calc(56.25% + 68px)}
+#biStage.bi-pad #screen,#biStage.bi-pad2 #screen,#biStage.bi-blue #screen,#biStage.bi-mukio #screen{padding-bottom:calc(56.25% + 54px)}
+#biStage.bi-pad .biInfo,#biStage.bi-pad2 .biInfo,#biStage.bi-mukio .biInfo,.bi-pad .biCompose,.bi-pad2 .biCompose,.bi-mukio .biCompose{background:linear-gradient(#fff,#d7d7d7)}
+#biStage.bi-pad,#biStage.bi-pad2{border-radius:5px;overflow:hidden}
+.biPlayer{background:#000;color:#333;font:12px Arial,sans-serif;text-align:left;display:flex;flex-direction:column}
+.biPlayer *{box-sizing:border-box}
+.biPlayer .vlScreen{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:black;cursor:pointer}
+.biPlayer video,.biPlayer .vlPreview,.biLayer{display:block;position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}
+.biPlayer .vlPreview{background:no-repeat center / cover;pointer-events:none}
+.biPlayer.started .vlPreview,.biPlayer.started .vlPlayScreen{display:none}
+.biPlayer button{display:block;background:transparent;border:none;color:inherit;margin:0;padding:0;cursor:pointer;border-radius:0;box-shadow:none;line-height:normal;min-width:0}
+.biPlayer button:focus-visible,.biPlayer button:focus{outline:2px solid #00a1d6;outline-offset:-2px}
+.biPlayer button i{display:block;width:100%;height:100%;background:transparent no-repeat center;font:16px/24px Arial}
+.biPlayer .vlPlayScreen{position:absolute;right:5%;bottom:7%;width:62px;height:48px;border-radius:8px;color:white;background:rgba(0,0,0,.65);box-shadow:0 1px 3px #0006}
+.biPlayer .vlPlayScreen i{font:26px/48px Arial;text-align:center;padding-left:4px}
+.biPlayer.bi-v3 .vlPlayScreen{background:none;box-shadow:none}
+.biPlayer.bi-v3 .vlPlayScreen i{background-size:contain}
+.biPlayer.bi-pad .vlPlayScreen,.biPlayer.bi-pad2 .vlPlayScreen,.biPlayer.bi-mukio .vlPlayScreen{bottom:50%;right:50%;margin:0 -30px -24px 0}
+.biPlayer .vlControlsBar{display:flex;align-items:center;position:relative;flex:none;background:#fff;height:34px;width:100%;padding:0 4px;color:#555}
+.biPlayer .vlControlsBar button{flex:none;width:31px;height:100%}
+.biPlayer .vlControlsBar button:hover i,.biPlayer .vlControlsBar button[aria-pressed=true].biLoop i{filter:brightness(.7) sepia(1) saturate(6) hue-rotate(155deg)}
+.biPlayer .vlControlsBar button:hover{background:#0000000c}
+.biPlayer .vlProgressAll,.biPlayer .vlVolumeBar{display:flex;align-items:center;position:relative;flex:1;height:100%;min-width:10px;margin:0 6px;cursor:pointer}
+.biPlayer .vlVolumeBar{flex:none;width:50px}
+.biPlayer .biRail{height:5px;position:relative;background:#dce2e5;width:100%;border-radius:3px}
+.biPlayer .biBuffer,.biPlayer .biFill{position:absolute;height:100%;top:0;left:0;border-radius:inherit;background:#b7c7ce}
+.biPlayer .biFill{background:#00a1d6}
+.biPlayer .biFill i{position:absolute;right:-4px;top:50%;margin-top:-5px;height:10px;width:10px;border-radius:50%;background:#fff;border:1px solid #b9c5cb;box-shadow:0 1px 2px #0003}
+.biPlayer input[type=range]{position:absolute;top:0;left:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.biPlayer .vlProgressAll:focus-within,.biPlayer .vlVolumeBar:focus-within{outline:2px solid #029aca}
+.biTime{font:12px Arial;white-space:nowrap;padding:0 5px;font-variant-numeric:tabular-nums}
+.biTarget{position:absolute;bottom:100%;margin-left:-22px;padding:5px 7px;color:white;background:#222;border-radius:3px;pointer-events:none}
+.biPlayer.bi-pad .vlControlsBar,.biPlayer.bi-pad2 .vlControlsBar,.biPlayer.bi-mukio .vlControlsBar,.biPlayer.bi-blue .vlControlsBar{height:24px;background:linear-gradient(#fff,#ddd);padding:0}
+.biPlayer.bi-blue .vlControlsBar{background:#e2e2e2}
+.bi-pad .vlControlsBar button,.bi-pad2 .vlControlsBar button,.bi-mukio .vlControlsBar button,.bi-blue .vlControlsBar button{width:24px}
+.biPlayer .vlControlsBar button.vlPlay{width:36px}
+.bi-pad .vlControlsBar button,.bi-pad2 .vlControlsBar button{border-right:1px solid #ccc}
+.bi-pad .biFill,.bi-pad2 .biFill,.bi-mukio .biFill{background:linear-gradient(#ff9dba,#f56b90)}
+.biPlayer.bi-v3 .vlControlsBar{background:#1d1e21;color:#fff}
+.bi-v3 .vlControlsBar button i{filter:invert(1)}
+.bi-v3 .biRail{background:#777}
+.biPlayer .biCompose{display:flex;align-items:center;flex:none;height:34px;padding:4px 5px;gap:4px;background:#f3f5f7;border-top:1px solid #ddd}
+.bi-pad .biCompose,.bi-pad2 .biCompose,.bi-mukio .biCompose,.bi-blue .biCompose{height:30px;padding:3px}
+.biCompose input{min-width:0;flex:1;height:100%;border:1px solid #cdd3d6;padding:0 7px;background:white;color:#333;font-size:12px}
+.biCompose button.biMode{width:44px;height:24px;color:#44515a;font:bold 14px Arial}
+.biCompose button.biSend{background:#00a1d6;color:white;width:70px;height:100%;font:13px Arial;border-radius:2px}
+.biStyle{position:absolute;bottom:8px;left:6px;background:#ffffffed;z-index:12;padding:6px;box-shadow:0 1px 7px #0004;border-radius:3px}
+.biStyle select,.biStyle input{vertical-align:middle;height:27px;margin:0 3px;max-width:100px;font:13px Arial}
+.biStyle input{width:44px}
+.biLayer{overflow:hidden;pointer-events:none;z-index:2}
+.biLayer span{display:block;position:absolute;left:0;white-space:nowrap;text-shadow:1px 1px 1px #000,-1px -1px 1px #000,1px -1px 1px #000,-1px 1px 1px #000;font:bold 25px/1.16 Arial,"Microsoft Yahei",sans-serif;overflow:hidden;text-overflow:ellipsis;color:white}
+.biLayer span.biInk{text-shadow:1px 1px white,-1px -1px white}
+.biLayer span.biMine{box-shadow:inset 0 0 0 1px #57d6ef;padding:0 3px}
+.biPlayer .ccLayer{bottom:78px}
+.biPlayer.biSmall .vlVolumeBar,.biPlayer.biTiny .biLoop,.biPlayer.biTiny .vlExpand,.biTiny .biTime span+span{display:none}
+.biSmall .vlControlsBar button{width:26px}
+.biTiny .biTime{font-size:0}.biTiny .biTime span{font-size:11px}
+.biPlayer.full{width:100vw!important;height:100vh!important}
+@media(max-width:780px){
+ #biStage{display:block}#biAside{width:100%;height:250px;border:0;border-top:1px solid #ddd}
+ .biInfo,.biTools{width:50%;float:left;height:36px}.biInfo b{display:none}.biInfo a{font-size:12px}
+ .biHead{clear:both}#biDock{top:60px}.biTools{padding:0 5px}
+ #biDock .dmPages button{padding:4px 12px}
+}
+.viewport>.vlPlayer.biPlayer{display:flex}
+.biTools label{white-space:nowrap}
+#biMatch{width:30%;margin-left:4px;background:#fff;color:#333;border:1px solid #cbd6de;font:12px Arial;padding:2px}
+#biFilter{min-width:0;flex:1}
+@media(max-width:780px){.biTools{width:70%}.biInfo{width:30%}}
+.biPlayer .vlPlayScreen i{font-family:Arial,sans-serif}
+.biPlayer.bi-pad .vlPlay,.biPlayer.bi-pad2 .vlPlay{background:linear-gradient(#fff,#ddd)}
+.biPlayer.bi-pad .vlPlay:hover,.biPlayer.bi-pad2 .vlPlay:hover{background:linear-gradient(#aaa,#333)}
+.biPlayer:not(.bi-v3) .vlPlayScreen i{font-size:0}
+.biPlayer:not(.bi-v3) .vlPlayScreen i:after{content:"";display:inline-block;border:13px solid transparent;border-left:20px solid white;margin:11px 0 0 13px}
+/* MikuFans PAD1 reconstruction. The 2009 embed occupied 950 by 500. */
+#biStage.bi-miku{max-width:950px;margin:8px auto 0;border:1px solid #8e989a;border-radius:4px;background:#dedede;box-shadow:0 1px 2px #0002}
+#biStage.bi-miku .biInfo{background:linear-gradient(#fff,#efefef 45%,#d9d9d9 50%,#ebebeb);border-bottom:1px solid #999}
+#biStage.bi-miku .biInfo b{color:#344746;font-size:12px}
+#biStage.bi-miku .biInfo a{color:#087e79;font-weight:bold}
+#biStage.bi-miku .biTools{background:#f6f6f6}
+#biStage.bi-miku .biHead{background:linear-gradient(#f9ffff,#d1e9e7);border-top:1px solid #afc5c4;border-bottom:1px solid #99b4b1;color:#264947}
+.biPlayer.bi-miku .vlPlayScreen{border:1px solid #b1fff3;background:linear-gradient(#396562dc,#102b2ad9);box-shadow:0 1px 5px #1238}
+.biPlayer.bi-miku .vlPlayScreen i:after{border-left-color:#97f6e9}
+.biPlayer.bi-miku .biFill{background:linear-gradient(#9dfff3,#20b3a8 55%,#087b74)}
+.biPlayer.bi-miku .vlVolumeBar .biFill{background:linear-gradient(#ffccde,#da668f)}
+.biPlayer.bi-miku .vlControlsBar,.biPlayer.bi-miku .biCompose{background:linear-gradient(#fff,#eee 48%,#dcdcdc 50%,#ececec)}
+.biPlayer.bi-miku .biCompose input{border:1px inset #bbb}
+.biPlayer.bi-miku .biSend{background:linear-gradient(#fff,#a2e9e0);border:1px solid #689f9a;color:#0d4943;font-weight:bold}
+.biPlayer.bi-miku .biSend:hover{background:#c7fff8}
+@media(min-width:980px){
+ #biStage.bi-miku:not(.biWide) #screen.viewport{padding-bottom:498px}
+}

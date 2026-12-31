@@ -4,6 +4,14 @@ A lightweight PHP front end for Bilibili on older computers, based on the classi
 
 ![Classic player showing timed comments and a timestamped list](screenshots/danmu.png)
 
+## BiliLite 3.9
+
+**TestLii → Player style & playback** restores the 19 Bilibili builds from 2010–2019 and adds **MikuFans 2009 · PAD1** for HTML5 and Flash 8. Choose the playback mode and its matching style, then select **Save player styles**. The player works independently of the site layout. Automatic uses MikuFans on the 2009 MikuFans layout and the June 2010 PAD skin on Bilibili Autumn in HTML5.
+
+![MikuFans PAD1 reconstruction with sample timed comments](screenshots/mikufans-player.jpg)
+
+The 2009 SWF is missing. This reconstruction uses the archived embed dimensions and early PAD controls. HTML5 is recommended. Flash 8 requires compatible FLV media. Flash 10 offers the 19 historical SWFs for preservation. Old dependencies and retired services can prevent them from playing. [Details and sources](ARCHIVES.md#players).
+
 ## BiliLite 3.8
 
 Open **TestLii → Site layout** for **MikuFans 2009** or **Bilibili 2010 Autumn**. Both have their own homepage, search, categories, watch pages, ranking, member spaces and directories. Change the layout again in TestLii. [Archive research, historical references and differences](ARCHIVES.md).

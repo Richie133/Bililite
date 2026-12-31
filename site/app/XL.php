@@ -25,11 +25,13 @@ $start=($remote?(($page-1)%4):($page-1))*5;
 $next=$page<100&&($next||count($items)>$start+5);
 $opts=['sort'=>$mode,'page'=>$page,'q'=>$q];
 function xlurl($params){return 'xl.php'.linkto($params+$GLOBALS['opts']);}
-$clip=null;$isFlash=false;$src='';
+$clip=null;$isFlash=false;$xlBili=false;$src='';
 if($id!==''){
  $clip=$part===1&&isset($byid[$id])?$byid[$id]:getvideo($id);
  $isFlash=flashEnabled()&&flashReady($id,$part);
- if(!$isFlash&&arg('play')==='1'){
+ $xlBili=!$isFlash&&archiveChoice($htmlSkin)&&!$low&&!oldChrome()&&!consoleBrowser($_SERVER['HTTP_USER_AGENT']??'')&&!defined('BL_LAN')&&arg('compat')!=='1';
+ if($xlBili){require_once __DIR__.'/render.php';$view='watch';}
+ if(!$isFlash&&!$xlBili&&arg('play')==='1'){
   if((oldChrome()||!defined('BL_LAN'))&&preparedVideo($id,$part))$src=preparedVideo($id,$part);
   elseif(defined('BL_LAN')&&is_file(dirname(__DIR__,2).'/console/input/'.$id.'-'.$part.'.mp4'))$src='media/'.$id.'-'.$part.'.mp4';
   elseif(defined('BL_LAN'))$src=preparedVideo($id,$part);
@@ -40,14 +42,14 @@ if($id!==''){
 <html lang="<?=$cn?'zh-CN':'en'?>"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?=$clip?e(nameOf($clip)).' - ':''?>BiliLite XL</title>
-<link rel="stylesheet" href="css/xl.css?v=36"></head>
+<link rel="stylesheet" href="css/xl.css?v=39"><?php if($xlBili):?><link rel="stylesheet" href="vlPlayer/skins/bili/skin.css?v=39"><?php endif ?></head>
 <body><div class="xl-view-site-browse_site">
 <a class="xl-view-default-logo" href="xl.php"><img src="img/xl.png" alt="BiliLite XL"></a>
 <div class="xl-view-default-browse-buttons">
 <?php foreach($menu as $key=>$label):?><a class="xl-view-menuitem<?=$mode===$key&&$q===''?' active':''?>" href="xl.php?sort=<?=$key?>"><?=$label?></a><?php endforeach ?>
 <a id="xlFind" class="xl-view-menuitem special<?=$q!==''?' active':''?>" href="#term"><?=tr('Search','搜索')?></a>
-<a class="xl-view-menuitem" href="testlii.php">TestLii</a>
-<a class="xl-view-menuitem" href="<?=$xl?'testlii.php#xlSetting':(defined('BL_LAN')?'console.php?layout=standard':'index.php?layout=standard')?>"><?=tr('Exit XL','退出 XL')?></a>
+<a class="xl-view-menuitem" href="index.php?view=testlii#players">TestLii</a>
+<a class="xl-view-menuitem" href="<?=$xl?'index.php?view=testlii#xlSetting':(defined('BL_LAN')?'console.php?layout=standard':'index.php?layout=standard')?>"><?=tr('Exit XL','退出 XL')?></a>
 </div>
 <div class="xl-view-default-video-container">
 <form action="xl.php" method="get" class="xlSearch"><input id="term" type="text" name="q" maxlength="120" value="<?=e($q)?>" aria-label="Search"><button type="submit"><?=tr('Search','搜索')?></button></form>
@@ -71,19 +73,29 @@ if($id!==''){
 </div>
 <?php else:?>
 <div class="xlStage">
-<?php if($isFlash):flashFrame($id,$part);
+<?php if($xlBili):player($clip,'full',$part,true);
+ elseif($isFlash):flashFrame($id,$part);
 elseif($src):?><video id="xlMovie" controls autoplay playsinline src="<?=e($src)?>"><a href="<?=e($src)?>">MP4</a></video>
 <?php elseif(oldChrome()&&arg('play')==='1'):?><a class="fail" href="console.php<?=linkto(['v'=>$id,'p'=>$part,'compat'=>1])?>">Basic player</a>
 <?php elseif(arg('play')==='1'):?><iframe title="Bilibili" frameborder="0" allowfullscreen src="<?=e(embed($id,$part))?>"></iframe>
 <?php else:?><a class="xlPlay" href="<?=xlurl(['v'=>$id,'p'=>$part,'play'=>1])?>"><?php if(!$plain&&$clip['pic']):?><img src="<?=e($clip['pic'])?>" alt=""><?php endif ?><strong>&#9654; <?=tr('Play','播放')?></strong></a>
 <?php endif ?></div>
-<div class="xlControls"><a href="<?=xlurl([])?>">&#9664; <?=tr('Back','返回')?></a>
-<a href="testlii.php"><?=flashEnabled()?'Flash 8':'HTML5'?> &#9662;</a>
+<div class="xlControls"><a id="xlBack" href="<?=xlurl([])?>">&#9664;&#xfe0e; <?=tr('Back','返回')?></a>
+<?php if($xlBili||$src):?><button id="xlFull" type="button"><?=tr('Fullscreen','全屏')?></button><?php endif ?>
+<a href="index.php?view=testlii#players"><?=runtimeName()?> &#9662;</a>
+<?php if($isFlash||$xlBili):?><a href="<?=xlurl(['v'=>$id,'p'=>$part,'player'=>'html','compat'=>1,'play'=>1])?>"><?=tr('Basic','基础')?></a><?php endif ?>
 <?php if($part>1):?><a href="<?=xlurl(['v'=>$id,'p'=>$part-1])?>">P<?=$part-1?></a><?php endif ?>
 <?php if(!empty($clip['pages'][$part])):?><a href="<?=xlurl(['v'=>$id,'p'=>$part+1])?>">P<?=$part+1?></a><?php endif ?>
+<?php if($xlBili):?><span id="dmBar"><select id="dmMode" aria-label="Danmu"><option value="off"><?=tr('Danmu off','关弹幕')?></option><option value="scroll"><?=tr('Scrolling','滚动')?></option><option value="fixed"><?=tr('Fixed','固定')?></option><option value="list"><?=tr('List only','仅列表')?></option></select> <small id="dmStatus" role="status"></small></span><?php endif ?>
 <a href="console.php<?=linkto(['v'=>$id,'p'=>$part,'dm'=>1])?>#notes"><?=tr('Danmu','弹幕')?></a>
-<a href="<?=e(original($id,$part))?>">Bilibili</a></div>
+<?php if(!$xlBili):?><a href="<?=e(original($id,$part))?>">Bilibili</a><?php endif ?></div>
 <?php if(flashEnabled()&&!$isFlash):?><div class="xlHint">No FLV available. Using HTML5.</div><?php endif ?>
 <?php endif ?></div>
-<div class="xlFoot"><?=tr('Arrows to move','方向键选择')?> &nbsp; &#183; &nbsp; <?=tr('Enter to select','回车确认')?> <span><?=$clip?e($clip['author']):tr('Page ','第 ').$page?></span></div>
-</div><script src="js/xl.js?v=36"></script></body></html>
+<div class="xlFoot"><?=$clip?tr('OK · Play / pause   |   ← → 10s   |   ↓ Controls','确认键 播放/暂停　左右 快进/退　下 设置'):tr('Arrows to move · Enter to select','方向键选择 · 回车确认')?> <span><?=$clip?e($clip['author']):tr('Page ','第 ').$page?></span></div>
+</div>
+<?php if($xlBili):?>
+<script src="js/site.js?v=35"></script><script src="js/jquery.js"></script><script src="vlPlayer/main19.js?v=31"></script>
+<script src="vlPlayer/skins/bili/skin.js?v=39"></script><script src="vlPlayer/skins/bili/comments.js?v=39"></script><script src="js/watch.js?v=39"></script>
+<?php endif ?>
+<?php if($isFlash):?><script src="js/flash-check.js"></script><?php endif ?>
+<script src="js/xl.js?v=39"></script></body></html>

@@ -37,9 +37,14 @@ function moduleBox($key,$label,$icon,$color,$rows){
  <div><?php cards($rows,true);?></div></div><?php
 }
 function player($v,$size,$part=1,$separate=false){
- global $plain,$low,$view,$bv10;
+ global $plain,$low,$view,$bv10,$htmlSkin;
  $id=$v['id'];$p=$v['pages'][$part-1]??[];$cid=videoCid($v,$part);
  $config=['danmu'=>$view==='watch'?lab('danmu'):'off','part'=>$part,'low'=>$low,'id'=>$id,'cid'=>(string)$cid,'preview'=>$plain?'':$v['pic'],'duration'=>seconds($p['duration']??$v['duration']),'url'=>original($id,$part),'embed'=>embed($id,$part)];
+ if(!$low&&archiveChoice($htmlSkin)){
+  $config['archive']=archiveBuilds()[$htmlSkin];
+  if($view==='watch')$config['danmu']=archiveDm();
+  if(!defined('BL_LAN')&&($local=preparedVideo($id,$part)))$config['local']=$local;
+ }
  ?><div class="viewport <?=$size?>" id="screen" data-item="<?=packed($v,$part)?>" data-video="<?=e(json_encode($config))?>">
  <?php if($low):?>
  <video id="simpleVideo" preload="none" playsinline webkit-playsinline<?=!empty($config['preview'])?' poster="'.e($config['preview']).'"':''?>></video>

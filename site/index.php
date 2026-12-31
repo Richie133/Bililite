@@ -8,7 +8,7 @@ require __DIR__.'/app/base.php';
 $compact=($_COOKIE['blcompact']??'')==='1';
 if(arg('view')==='testlii'){
  require __DIR__.'/app/preferences.php';
- if(defined('BL_LAN')||consoleBrowser($_SERVER['HTTP_USER_AGENT']??'')){
+ if(smartTV()||defined('BL_LAN')||consoleBrowser($_SERVER['HTTP_USER_AGENT']??'')){
   header('Referrer-Policy: same-origin');
   require __DIR__.'/app/ConsoleSettings.php';
   exit;
@@ -79,7 +79,7 @@ if(!empty($watchData['pages'])&&$watchPart>count($watchData['pages']))$watchPart
 <title>BiliLite - <?=e($watchData?nameOf($watchData):($nav[$active]??ucfirst($view)))?></title>
 <?php if($view==='home'||$watchData)pageCard($watchData,$watchPart); ?>
 <link rel="stylesheet" href="css/m.css"><link rel="stylesheet" href="css/lite.css?v=37"><link rel="stylesheet" href="css/edition.css?v=33"><link rel="stylesheet" href="css/playback.css?v=31">
-<?php if($bitview):?><link rel="stylesheet" href="css/bitview.css?v=36"><?php endif ?><?php if($basicWatch):?><link rel="stylesheet" href="css/basic.css"><?php endif ?><link rel="stylesheet" href="css/quicklist.css?v=33"><link rel="stylesheet" href="css/labs.css?v=37"><?php if((nicoSkin($htmlSkin)&&$usePlayer&&!$low)||($view==='watch'&&flashEnabled()&&nicoSkin($flashSkin))):?><link rel="stylesheet" href="vlPlayer/skins/nico11/skin.css?v=37"><?php endif;if($htmlSkin==='bv10'&&$usePlayer&&!$low):?><link rel="stylesheet" href="vlPlayer/skins/2010/skin.css?v=36"><?php endif ?><?php if($bv10):?><link rel="stylesheet" href="css/ten.css?v=35"><?php endif ?><?php if($era):?><link rel="stylesheet" href="css/era.css?v=38"><?php endif ?></head>
+<?php if($bitview):?><link rel="stylesheet" href="css/bitview.css?v=36"><?php endif ?><?php if($basicWatch):?><link rel="stylesheet" href="css/basic.css"><?php endif ?><link rel="stylesheet" href="css/quicklist.css?v=33"><link rel="stylesheet" href="css/labs.css?v=39"><?php if((nicoSkin($htmlSkin)&&$usePlayer&&!$low)||($view==='watch'&&flashEnabled()&&nicoSkin($flashSkin))):?><link rel="stylesheet" href="vlPlayer/skins/nico11/skin.css?v=37"><?php endif;if($htmlSkin==='bv10'&&$usePlayer&&!$low):?><link rel="stylesheet" href="vlPlayer/skins/2010/skin.css?v=36"><?php endif ?><?php if($bv10):?><link rel="stylesheet" href="css/ten.css?v=35"><?php endif ?><?php if(archiveChoice($htmlSkin)&&$usePlayer&&!$low):?><link rel="stylesheet" href="vlPlayer/skins/bili/skin.css?v=39"><?php endif ?><?php if($era):?><link rel="stylesheet" href="css/era.css?v=39"><?php endif ?></head>
 <body class="<?=trim(($era?'era '.($miku?'miku09 ':'bili10 ').'era-'.$view.' ':'').'skin-'.$htmlSkin.' '.($bv10?'bv10 ':'').(lab('stay')?'stay ':'').(lab('noBanner')?'noBanner ':'').(lab('list')||($bv10&&$q!=='')?'listResults ':'').($bitview?('bitview '.($compact?'bvCompact ':'')):'').($plain?'plain ':'').($low?'low':''))?>">
 <div class="wrapper<?=$view==='watch'&&((!$basicWatch&&!$low&&nicoSkin($htmlSkin))||(flashEnabled()&&nicoSkin($flashSkin)))?' ncWrapper':''?>">
 <?php if($era)require __DIR__.'/app/EraHeader.php';elseif($bv10)require __DIR__.'/app/Header2010.php';else require __DIR__.($bitview?'/app/BitViewHeader.php':($compact?'/app/Compact.php':'/app/Header.php'));
@@ -99,15 +99,16 @@ if(!lab('noDoodles')&&!$bitview&&!$era&&$view==='home'&&($_COOKIE['blny27']??'')
 <div><b>Your Account</b><br><a href="?view=quicklist">QuickList</a> &nbsp; <a href="?view=library">Favorites</a> &nbsp; <a href="?view=library&amp;tab=subs">Subscriptions</a><br><a href="?view=library&amp;tab=history">Watch history</a> &nbsp; <a href="?view=login">Sign In</a></div></div></footer><?php endif ?>
 </div>
 <?php require __DIR__.'/app/Discovery.php';?>
-<script src="js/site.js?v=38"></script>
+<script src="js/site.js?v=39"></script>
 <script src="js/quicklist.js?v=33"></script>
-<script src="js/discovery.js?v=38"></script>
+<script src="js/discovery.js?v=39"></script>
 <?php if($view==='channel'&&!$era&&!lab('neutral')&&!lab('defaultFace')&&!$plain&&!$low):?><script src="js/palette.js?v=27"></script><?php endif ?>
 <?php if($view==='watch'):?><script src="js/share.js?v=35"></script><?php endif ?>
 <?php if($view==='watch'&&lab('captions')!=='off'):?><script defer src="js/captions.js?v=34"></script><?php endif ?>
 <?php if($usePlayer):?>
-<?php if(!$low):?><script src="js/jquery.js"></script><script src="vlPlayer/main19.js?v=31"></script><script src="vlPlayer/skins/<?=nicoSkin($htmlSkin)?'nico11':($htmlSkin==='bv10'?'2010':'2009HD')?>/skin.js?v=37"></script><?php endif ?>
-<script src="js/watch.js?v=37"></script>
+<?php if(!$low):?><script src="js/jquery.js"></script><script src="vlPlayer/main19.js?v=31"></script><script src="vlPlayer/skins/<?=archiveChoice($htmlSkin)?'bili':(nicoSkin($htmlSkin)?'nico11':($htmlSkin==='bv10'?'2010':'2009HD'))?>/skin.js?v=39"></script><?php endif ?>
+<?php if(archiveChoice($htmlSkin)&&$view==='watch'&&!$low):?><script src="vlPlayer/skins/bili/comments.js?v=39"></script><?php endif ?>
+<script src="js/watch.js?v=39"></script>
 <?php endif ?>
 <?php if($usePlayer&&!$low&&!$plain&&lab('storyboard')):?><script src="js/storyboard.js?v=34"></script><?php endif ?>
-</body></html>
+<?php if($view==='watch'&&flashEnabled()):?><script src="js/flash-check.js"></script><?php endif ?></body></html>

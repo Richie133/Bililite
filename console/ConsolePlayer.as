@@ -6,6 +6,7 @@ class ConsolePlayer {
  static var connection:NetConnection;
  static var output:Sound;
  static var bitview:Boolean;
+ static var miku:Boolean;
  static var ten:Boolean;
  static var nico:Boolean;
  static var zero:Boolean;
@@ -39,6 +40,11 @@ class ConsolePlayer {
   l._x=x;l._y=y;return l;
  }
  static function icon(mc:MovieClip,name:String){
+  if(miku&&name=="start"){
+   box(mc,14,10,84,56,0x153532,77);box(mc,15,11,82,1,0x96F9EE,100);
+   mc.beginFill(0x88F4E4);mc.moveTo(46,23);mc.lineTo(69,38);mc.lineTo(46,53);mc.endFill();
+   return;
+  }
   if(nico){
    mc.clear();
    if(name!="start"&&(!zero||mc!=playBtn)){
@@ -272,11 +278,12 @@ class ConsolePlayer {
   stream=new NetStream(connection);stream.setBufferTime(2);
   movie=_root.screen;movie.attachVideo(stream);movie.smoothing=false;
   output=new Sound();
-  ten=String(_root.skin)=="bv10";
+  miku=String(_root.skin)=="biliMiku";
+  ten=miku||String(_root.skin)=="bv10";
   zero=String(_root.skin)=="nicoZero";june=String(_root.skin)=="nicoJune";
   nico=zero||june||String(_root.skin)=="nicoMarch";
   hideNotes=false;
-  scrolling=nico&&String(_root.motion)=="scroll";
+  scrolling=(nico||miku)&&String(_root.motion)=="scroll";
   bitview=String(_root.skin)=="bv09";
   if(bitview){
    brand=layer("wordmark",9,255,34);
@@ -293,7 +300,7 @@ class ConsolePlayer {
    for(var line:Number=0;line<30;line++)box(bar,0,10+line,640,1,0xFAFAFA-0x010101*Math.floor(line*1.45),100);
    box(bar,38,10,1,30,0xBDBDBD,100);box(bar,152,10,1,30,0xBDBDBD,100);
    buffer=layer("downloaded",21,0,361);box(buffer,0,0,640,9,0x9ACBCB,100);
-   progress=layer("progress",22,0,361);box(progress,0,0,640,9,0x09DBE3,100);
+   progress=layer("progress",22,0,361);box(progress,0,0,640,9,miku?0x28B6AA:0x09DBE3,100);
    knob=layer("knob",23,0,358);icon(knob,"knob");
    var seek10:MovieClip=layer("rail",24,0,357);box(seek10,0,0,640,15,0,0);
    seek10.onRelease=function(){
@@ -301,11 +308,16 @@ class ConsolePlayer {
    };
    playBtn=layer("transport",15,2,371);muteBtn=layer("muteControl",16,40,371);icon(muteBtn,"volume");
    box(bar,79,23,64,4,0x999999,100);
-   volumeBar=layer("volumeLevel",25,79,383);box(volumeBar,0,0,64,4,0x09DBE3,100);
+   volumeBar=layer("volumeLevel",25,79,383);box(volumeBar,0,0,64,4,miku?0xE7709B:0x09DBE3,100);
    var adjust:MovieClip=layer("adjust",26,79,372);box(adjust,0,0,64,28,0,0);
    adjust.onRelease=function(){ConsolePlayer.output.setVolume(Math.round(100*this._xmouse/64));
     ConsolePlayer.icon(ConsolePlayer.muteBtn,ConsolePlayer.output.getVolume()>0?"volume":"mute");ConsolePlayer.refresh();};
    clock=label("counter",13,155,375,132,13);clock.textColor=0x222222;
+   if(miku){
+    var mark:TextField=label("padmark",29,367,374,199,14);
+    mark.textColor=0x10685F;mark.text="MikuFans  /  PAD1   2009";
+    box(bar,0,10,640,1,0xFFFFFF,100);
+   }
    var replay:MovieClip=layer("restart",17,578,371);
    box(replay,0,0,62,29,0xCCCCCC,60);box(replay,21,6,3,16,0x333333,100);
    replay.beginFill(0x333333);replay.moveTo(24,14);replay.lineTo(40,6);replay.lineTo(40,22);replay.endFill();

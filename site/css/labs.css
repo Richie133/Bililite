@@ -154,3 +154,9 @@
 .dark button.qlButton.qlThumb{background:#34455b!important;color:#fff!important;border-color:#9caabd}
 .dark button.qlButton.qlThumb[aria-pressed=true]{background:#a0cd5b!important;color:#132800!important}
 .dark .pickTools button{background:transparent!important;color:#9dc7ff!important}
+#playerYears .yearRow select{max-width:210px}
+#players #playerYears .yearRow{display:block;margin:7px 0}
+#players #playerYears label{min-width:102px}
+@media(max-width:430px){#players #playerYears label{display:block;margin:0 0 3px}#players #playerYears select{max-width:95%}}
+.tenStage{position:relative;width:100%;height:0;padding-bottom:51.58%;overflow:hidden;background:#000}
+.tenStage iframe.flashFrame,.bitview .tenStage iframe.flashFrame{position:absolute;top:0;left:0;width:100%;height:100%}

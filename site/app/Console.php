@@ -93,6 +93,6 @@ if($id!==''){
 Page <?=$page?> &middot; <?=$live?'Live':'Catalog'?>
 <?php if($next&&$page<100):?><a href="console.php<?=linkto(['q'=>$q,'page'=>$page+1])?>">Next</a><?php endif ?>
 </div><?php endif ?>
-<p class="foot">Player: <?=arg('compat')==='1'?'Basic':(flashEnabled()?'Flash 8':'Standard')?> &middot; <a href="testlii.php">TestLii settings</a>
+<p class="foot">Player: <?=arg('compat')==='1'?'Basic':(runtimeName())?> &middot; <a href="testlii.php">TestLii settings</a>
 <?php if(!defined('BL_LAN')):?><a href="index.php?layout=standard">Main site</a><?php endif ?></p>
-</div></body></html>
+</div><?php if(flashEnabled()):?><script src="js/flash-check.js"></script><?php endif ?></body></html>

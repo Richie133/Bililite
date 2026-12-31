@@ -32,10 +32,14 @@ $follow=digits($v['mid'])?'https://space.bilibili.com/'.$v['mid']:$src;
 <span><?=datefmt($v)?></span></div>
 <?php endif ?>
 <?php $useFlash=arg('compat')!=='1'&&flashEnabled()&&flashReady($v['id'],$part);
-$nico=$useFlash?nicoSkin($flashSkin):(!$basicWatch&&!$low&&nicoSkin($htmlSkin));
-if($nico)require __DIR__.'/Nico.php';?>
+$nico=$useFlash?(runtimeName()==='Flash 8'&&nicoSkin($flashSkin)):(!$basicWatch&&!$low&&nicoSkin($htmlSkin));
+$bili=!$useFlash&&!$basicWatch&&!$low&&archiveChoice($htmlSkin);
+$ten=$useFlash&&runtimeName()==='Flash 10';
+if($ten){echo '<div class="tenStage">';flashFrame($id,$part);echo '</div>';}
+elseif($bili)require __DIR__.'/Bili.php';
+elseif($nico)require __DIR__.'/Nico.php';?>
 <div id="vtbl"><div id="vtbl_pl">
-<?php if(!$nico){
+<?php if(!$nico&&!$bili&&!$ten){
 if($useFlash)flashFrame($v['id'],$part);
 elseif($basicWatch)require __DIR__.'/BasicPlayer.php';
 else player($v,'full',$part);
@@ -48,10 +52,10 @@ if($era):?></div>
 <?php endif;
 if($bv10){
  require __DIR__.'/Watch2010.php';
- if(!$nico&&!$basicWatch&&!$useFlash)danmuBar();
+ if(!$nico&&!$bili&&!$basicWatch&&!$useFlash)danmuBar();
 }
 if(!$basicWatch||$useFlash):?><p class="smallprint"><a href="index.php<?=linkto(['view'=>'watch','v'=>$id,'p'=>$part,'compat'=>1])?>"><?=tr('Basic player for older browsers','旧版浏览器基础播放器')?></a></p><?php endif ?><?php
-if(flashEnabled()&&arg('compat')!=='1'):?><p class="smallprint"><?=!$useFlash?tr('No FLV for this part. Using HTML5.','此分集无 FLV，正在使用 HTML5。'):''?> <a href="?view=testlii">TestLii</a></p><?php endif ?>
+if(flashEnabled()&&arg('compat')!=='1'):?><p class="smallprint"><?php if($useFlash):?><a href="<?=linkto(['view'=>'watch','v'=>$id,'p'=>$part,'player'=>'html','layout'=>'standard'])?>"><?=tr('Use HTML5 for this video','本视频使用 HTML5')?></a> · <?php endif ?><?=!$useFlash?tr('No FLV for this part. Using HTML5.','此分集无 FLV，正在使用 HTML5。'):''?> <a href="?view=testlii">TestLii</a></p><?php endif ?>
 <?php if(!$useFlash&&lab('captions')!=='off'&&videoCid($v,$part)):?>
 <div id="captionTools" data-id="<?=e($v['id'])?>" data-cid="<?=videoCid($v,$part)?>" data-auto="<?=(int)(lab('captions')==='auto')?>">
 <button id="ccShow" aria-pressed="false">CC</button> <button id="ccRead"><?=tr('Transcript','字幕文本')?></button> <span id="ccStatus" role="status"></span><div id="ccList" class="hidden"></div></div>

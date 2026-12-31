@@ -1,0 +1,19 @@
+body,#tv{background:#08192d;color:white;font:1.65vw/1.4 Arial,sans-serif}
+#tv{width:86%;margin:3% auto;padding:0}
+#tv h2,#tv h3,#tv .experiment,#tv .experiments,#tv .vc_r,#tv p,#tv small,#tv h1{float:none;width:auto;color:white;background:transparent;font-size:inherit;line-height:1.45}
+#tv .experiment{background:#163451;border:1px solid #335675;margin:1em 0;padding:1em}
+#tv h1,#tv h2,#tv h3{font-size:1.25em}
+#tv a{color:#93e3ff}
+#tv button,#tv select,#tv label,#tv .expToggle{font:1em Arial;padding:.45em}
+#tv #players label{display:inline-block;width:9em}
+#tv #players select{width:16em;background:white;color:#112743}
+#tv #playerYears button{margin:.6em 0}
+#tv :focus{outline:4px solid #ffbd40;outline-offset:3px}
+#tv{max-width:1240px;width:86%;margin:3% auto}
+#tv form,#tv.tvBit form{background:#10253d;border:1px solid #315373;color:#fff;padding:.5em;box-sizing:border-box}
+#tv .head,#tv .tab,#tv a:focus,#tv a:hover{background:#10253d;color:#d2f1ff}
+#tv #playerYears label{color:#fff;text-align:left}
+#tv #playerYears select,#tv #playerYears button{font:1em Arial}
+#tv #playerYears button{background:#b73368;color:white;border:1px solid #fa84ac;border-radius:5px}
+#tv .experiments{max-width:none}
+#tv .experiment{box-sizing:border-box}

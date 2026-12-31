@@ -27,3 +27,11 @@ Official Bilibili services handle account creation, recovery, following and comm
 ## Local checks
 
 Run php tests/check.php and python tests/eras.py from the project root with PHP, Playwright and Chromium installed. PHP and CHROME can specify executable paths. The latter starts a loopback server with upstream requests disabled and exercises both layouts, form switching, the return to Classic, desktop/mobile navigation, language, theme, votes, embed controls, and five XML feeds.
+
+## Players
+
+The [July 2009 MikuFans watch page](https://web.archive.org/web/20090715080555/http://mikufans.cn/html/anime/2009/0624/1.html) embeds PAD1.swf with vid=21881811 at 950 × 500. We could not recover this SWF. Its BiliLite player is a reconstruction using early PAD symbols, a silver and teal toolbar and a timed comments panel. The Flash 8 version adapts BiliLite's compact 640 × 400 FLV transport.
+
+The [October 2010 PADplayer.swf](https://web.archive.org/web/20101005090912id_/http://bilibili.us/PADplayer.swf) matches PADplayer_20100601.swf from [MikuFan039's archive](https://github.com/MikuFan039/BilibiliFlashPlayer). Both have SHA-256 92a2aedb956fbfd595b68907305671adb655868b141e61ba5628346b5afa990c. The HTML5 versions use recovered artwork with reconstructed controls. The Flash 10 menu serves the archived movies themselves. Auxiliary libraries are available upstream.
+
+Run python tests/archive_players.py with FFmpeg, Playwright, PHP and Chromium installed. The test exercises the 20 HTML5 options using a local clip and sample comments, verifies Flash 10 responses by digest, and checks the Flash 8 selection and missing-plugin recovery.

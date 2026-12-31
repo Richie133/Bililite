@@ -8,13 +8,13 @@ function dmRows($xml,$cid,$limit) {
      !preg_match('~<chatid>\s*'.preg_quote($cid,'~').'\s*</chatid>~',$xml) ||
      strpos($xml,'</i>')===false || stripos($xml,'<!DOCTYPE')!==false) return null;
  $rows=[];$offset=0;$seen=0;
- $pattern='~<d\s+p="([0-9]{1,7}(?:\.[0-9]{1,8})?),([1-6]),\d{1,3},(\d{1,8}),[^"<>]{1,192}"\s*>([^<]{1,1024})</d>~';
+ $pattern='~<d\s+p="([0-9]{1,7}(?:\.[0-9]{1,8})?),([1-6]),(\d{1,3}),(\d{1,8}),[^"<>]{1,192}"\s*>([^<]{1,1024})</d>~';
  while ($seen++<10000 && preg_match($pattern,$xml,$m,PREG_OFFSET_CAPTURE,$offset)) {
   $offset=$m[0][1]+strlen($m[0][0]);
-  $text=html_entity_decode($m[4][0],ENT_QUOTES|ENT_XML1|ENT_SUBSTITUTE,'UTF-8');
+  $text=html_entity_decode($m[5][0],ENT_QUOTES|ENT_XML1|ENT_SUBSTITUTE,'UTF-8');
   $text=trim(preg_replace('/[\x00-\x1f\x7f]+/',' ',$text));
   if (!preg_match('/^.{1,80}/us',$text,$clean))continue;
-  $rows[]=[(int)round(1000*(float)$m[1][0]),(int)$m[2][0],min(16777215,(int)$m[3][0]),$clean[0]];
+  $rows[]=[(int)round(1000*(float)$m[1][0]),(int)$m[2][0],min(16777215,(int)$m[4][0]),$clean[0],max(12,min(64,(int)$m[3][0]))];
  }
  usort($rows,static function($a,$b){return $a[0]<=>$b[0];});
  // Spread the sample over the entire timeline, including the final minutes.

@@ -26,6 +26,7 @@
   if(switched)return;
   switched=true;
   if(dm)dm.stop();
+  if(d.getElementById('biStage'))d.getElementById('biStage').className+=' biWide';
   if(d.getElementById('ncStage'))d.getElementById('ncStage').className+=' ncOfficial';
   if(video){video.onerror=null;try{video.pause();video.removeAttribute('src');video.load();}catch(ignore){}}
   box.innerHTML='';
@@ -40,13 +41,13 @@
    listLink.href='console.php?v='+encodeURIComponent(data.id)+'&p='+data.part+'&dm=1#notes';
    listLink.textContent=zh?'弹幕列表':'Danmu list';
    bar.appendChild(d.createTextNode(' '));bar.appendChild(listLink);
-   d.getElementById('dmPane').className='hidden';
+   if(d.getElementById('dmPane'))d.getElementById('dmPane').className='hidden';
   }
  }
  if(button)button.onclick=official;
  function expand(){
   var el=d.getElementById('vtbl');
-  if(el){el.className=el.className?'':'expanded';inst.obj.toggleClass('expanded');$('#ncStage').toggleClass('ncWide');if(dm)dm.resize();}
+  if(el){el.className=el.className?'':'expanded';inst.obj.toggleClass('expanded');$('#ncStage').toggleClass('ncWide');$('#biStage').toggleClass('biWide');$(window).trigger('resize');if(dm)dm.resize();}
  }
  function litePlay(){
   video.controls=true;simple.className='hidden';
@@ -63,6 +64,9 @@
   if(started){
    if(pending!==null&&video.readyState){video.currentTime=pending;pending=null;}
    play();return;
+  }
+  if(data.local&&!simple){
+   started=true;video.onerror=official;inst.changeURL(data.local);play();return;
   }
   if(!video.canPlayType||!video.canPlayType('video/mp4')){official();return;}
   if(!data.cid){
@@ -97,7 +101,7 @@
   }else{
    window.vlpv=2;
    if(!window.jQuery||!window.VLPlayer||!window.VLPSkin){official();return;}
-   inst=new VLPlayer({src:'',preview:data.preview,duration:data.duration,videoUrl:data.url,skin:'vlPlayer/skins/'+(/\bskin-nico(March|June|Zero)\b/.test(d.body.className)?'nico11':/\bskin-bv10\b/.test(d.body.className)?'2010':'2009HD'),adjust:false,autoplay:false,expand:button?expand:null});
+   inst=new VLPlayer({src:'',preview:data.preview,duration:data.duration,videoUrl:data.url,skin:'vlPlayer/skins/'+(data.archive?'bili':/\bskin-nico(March|June|Zero)\b/.test(d.body.className)?'nico11':/\bskin-bv10\b/.test(d.body.className)?'2010':'2009HD'),adjust:false,autoplay:false,expand:button?expand:null});
    video=inst.videoObj;play=inst.play;inst.play=function(){start();};
    setTimeout(function(){if(!switched&&!inst.obj.hasClass('initialized'))official();},11000);
   }
@@ -120,6 +124,10 @@
  // Bind at player creation. Waiting for window.load loses the setting on
  // slow thumbnail requests or when playback falls back to the official iframe.
  var dmSwitch=null,previous=data.low?'fixed':'scroll';
+ if(data.archive){
+  dm=window.BiliComments(video,data,start);
+  return;
+ }
  var controls=box.querySelector('.vlPlayer2010 .vlControlsBar, .nicoPlayer .vlControlsBar');
  if(controls){
   dmSwitch=d.createElement('button');dmSwitch.type='button';

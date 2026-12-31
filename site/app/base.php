@@ -2,6 +2,7 @@
 // BiliLite. Adapted from the MidLii page structure and Syugen's lookup model.
 defined('BL') or exit;
 require_once __DIR__.'/labs.php';
+require_once __DIR__.'/players.php';
 date_default_timezone_set('Asia/Shanghai');
 function arg($k,$default=''){return isset($_GET[$k])&&is_string($_GET[$k])?trim($_GET[$k]):$default;}
 function e($s){return htmlspecialchars((string)$s, ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
@@ -123,7 +124,7 @@ function avatar($v,$size=64){
 }
 function tr($a,$b){return $GLOBALS['cn']?$b:$a;}
 // Preferences select fixed, local templates only.
-$xl=($_COOKIE['blxl']??'')==='1';
+$xl=($_COOKIE['blxl']??(smartTV()?'1':'0'))==='1';
 function earlyBrowser(){
  return preg_match('~(?:MSIE[ /][1-4](?:\.|;|$)|Microsoft Internet Explorer [1-4]|Firefox/[12]\.|^Mozilla/1\.0 .*Windows)~i',substr($_SERVER['HTTP_USER_AGENT']??'',0,512))===1;
 }
@@ -134,13 +135,18 @@ $bv10=($_COOKIE['blbitview']??'')==='2';
 $bitview=$bv10||($_COOKIE['blbitview']??'')==='1';
 // 'auto' preserves previous installations. An explicit choice is independent of page layout.
 function playerSkin($choice,$layout){
- if(nicoSkin($choice))return $choice;
+ if($choice==='classic'||$choice==='biliMiku'||nicoSkin($choice))return $choice;
  if($choice==='2009')return 'bv09';
  if($choice==='2010')return 'bv10';
+ if($layout==='miku')return 'biliMiku';
  return $layout==='2'?'bv10':($layout==='1'?'bv09':'classic');
 }
 function nicoSkin($style){return $style==='nicoMarch'||$style==='nicoJune'||$style==='nicoZero';}
 $htmlSkin=playerSkin($_COOKIE['blHtmlYear']??'auto',$_COOKIE['blbitview']??'0');
+if($bili10&&($_COOKIE['blHtmlYear']??'auto')==='auto')$htmlSkin='bili20100601';
+$flash10=flashBuild($_COOKIE['blTenYear']??'')?:'bili20181010';
+if(archiveChoice($_COOKIE['blHtmlYear']??''))$htmlSkin=$_COOKIE['blHtmlYear'];
+if(arg('player')==='html'&&($_COOKIE['blflash']??'')==='10')$htmlSkin=$flash10;
 $flashSkin=playerSkin($_COOKIE['blFlashYear']??'auto',$_COOKIE['blbitview']??'0');
 // Keep the original mark and recolor only its dark lettering with the theme.
 function bitviewLogo($width=104,$height=40){
@@ -170,11 +176,15 @@ foreach($catalog as &$v){
 }
 unset($v);
 $categories=[1=>'Film & Animation',223=>'Autos & Vehicles',3=>'Music',217=>'Pets & Animals',234=>'Sports',160=>'Travel & Events',4=>'Gaming',21=>'People & Blogs',138=>'Comedy',5=>'Entertainment',202=>'News & Politics',155=>'Howto & Style',36=>'Education',188=>'Science & Technology',250=>'Nonprofits & Activism',211=>'Food'];
-function flashEnabled(){return ($_COOKIE['blflash']??'')==='1';}
+function flashEnabled(){return runtimeName()!=='HTML5';}
 function flashReady($id,$part){
- return vid($id)&&partNumber((string)$part)&&(defined('BL_LAN')||is_file(__DIR__.'/../media/'.$id.'-'.$part.'.flv'));
+ return vid($id)&&partNumber((string)$part)&&(runtimeName()==='Flash 10'||defined('BL_LAN')||is_file(__DIR__.'/../media/'.$id.'-'.$part.'.flv'));
 }
 function flashFrame($id,$part){
+ if(runtimeName()==='Flash 10'){
+  echo '<iframe class="flashFrame" title="Bilibili Flash 10" frameborder="0" scrolling="no" src="flash10.php'.linkto(['v'=>$id,'p'=>$part]).'"></iframe>';
+  return;
+ }
  echo '<iframe class="flashFrame" title="BiliLite Flash 8" frameborder="0" scrolling="no" src="flash.php'.linkto(['v'=>$id,'p'=>$part]).'"></iframe>';
 }
 function discoveryItem($v){

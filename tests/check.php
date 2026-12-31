@@ -16,7 +16,7 @@ function item($time,$mode,$text) {
 $head='<i><chatid>111</chatid>';
 $xml=$head.item(2.345,1,'second').item(0,5,'first &amp; only').item(1,7,'unsupported').item(4,4,'last').'</i>';
 $rows=dmRows($xml,'111',600);
-check($rows===[[0,5,16777215,'first & only'],[2345,1,16777215,'second'],[4000,4,16777215,'last']],'sorted timestamps, entities and mode filtering');
+check($rows===[[0,5,16777215,'first & only',25],[2345,1,16777215,'second',25],[4000,4,16777215,'last',25]],'sorted timestamps, entities and mode filtering');
 check(dmRows($xml,'222',600)===null,'mismatched video rejected');
 check(dmRows('<!DOCTYPE i>'.$xml,'111',600)===null,'document types rejected');
 check(dmRows(substr($xml,0,-5),'111',600)===null,'incomplete response rejected');

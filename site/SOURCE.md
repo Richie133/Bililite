@@ -144,3 +144,57 @@ The public [Bilibili popular list](https://api.bilibili.com/x/web-interface/popu
 The archive layouts are BiliLite reconstructions. Credit for the period identity, illustrations and artwork in img/era goes to MikuFans, Bilibili and the original artists. The MikuFans wordmark is cropped from a [period screenshot](https://i0.hdslb.com/bfs/article/b9c8eec9cd065ed9712ece4756b70fd7db298a22.jpg). The 2010 logo and template graphics come from the [bilibili.us archive](https://web.archive.org/web/20101001045011/http://bilibili.us/) and the paths in its [stylesheet](https://web.archive.org/web/20101005085015/http://bilibili.us/templets/style/public.css). The later surviving DedeCMS navigation and search sprites approximate the earlier MikuFans template. No archived scripts are loaded. Rights to third-party marks and artwork remain with their owners.
 
 The additional 17 metadata entries in app/eraCatalog.json and their scaled covers come from the Bilibili public popular and ranking lists and their respective uploaders. No video or audio files were added. See [archive notes and source pages](https://github.com/Richie133/Bililite/blob/main/ARCHIVES.md) for the scope of the reconstruction.
+
+## BiliLite 3.9 · TestLii and smart TVs
+
+Upload the extracted site to a PHP 8 host with cURL and zlib. Upload the contents so index.php is directly inside htdocs.
+The 19 archived movies are stored individually in vlPlayer/skins/bili/movies.
+Flash 10 checks the selected file against its SHA-256 digest before serving it.
+The HTML5 controls use separate local assets and
+do not need a browser plugin. No video files or user credentials are bundled.
+
+Open `index.php?view=testlii#players`, choose Playback, choose a style in
+the matching row, and save. Settings are per browser. To try a TV layout
+directly, use `xl.php`. Recognized smart TV browsers open XL automatically
+unless the viewer has turned XL off. Low CPU, Basic and older console paths
+keep their simpler controls. On a TV, press Down from the video to reach
+Fullscreen and playback settings. Back returns to the list.
+
+The asset source is [MikuFan039/BilibiliFlashPlayer](https://github.com/MikuFan039/BilibiliFlashPlayer/tree/f28f70e5102be1169d4bd8760229a0d1b8587763).
+The manifest identifies the 19 archived players in PADplayer, play and play_v3.
+For the auxiliary libraries see the source archive. The files and
+artwork belong to their respective owners. Check distribution rights before
+publishing them.
+
+The HTML5 choices in `vlPlayer/skins/bili/builds.json` map builds to their
+original filenames and recovered bitmap and vector symbols. The early PAD
+controls, Mukio embedded toolbar and FlexLite icons are adapted to VLPlayer.
+Six shared presentation families cover the 19 builds. Several releases have
+identical recovered controls. Sizes, panel layout, typography, some graphics,
+dynamic effects and behavior are reconstructed. The builds do not run ActionScript
+in HTML5. This is not a pixel-verified replica of each original application.
+
+Public danmu uses BiliLite's existing public XML lookup, retaining time, mode,
+color and font size for text modes 1 through 6. Rendering uses the video clock.
+Data is bounded to 2 MiB, 10,000 scanned rows and a 2,400-row timeline sample.
+Busy lanes can omit overlays. Advanced scripts and user identifiers are excluded.
+Send inserts a local comment for this page until reload, with a 100-entry limit.
+It never posts to Bilibili. Public streams and comments depend on upstream
+availability. When playback switches to the official iframe, its controls apply.
+
+Flash 8 keeps Console8.swf and the existing prepared FLV or LAN setup.
+Flash 10 loads the selected unmodified SWF with the part and content IDs.
+The Flash 10 programs depend on retired endpoints, Flex libraries, domain
+checks and browser bridges. Local file and danmaku parameters are best effort.
+JavaScript bridge access is
+disabled. Flash testing belongs on an isolated legacy setup. Missing plugins
+trigger HTML5 recovery where browser detection is available. For a stalled
+plugin use the HTML5 link or Basic in XL.
+
+### MikuFans 2009
+
+The 950 × 500 PAD1 embed survives in the July 2009 page. Its SWF has not been recovered.
+The HTML5 reconstruction uses early PAD controls, timed comments, filtering and local posting.
+The Flash 8 version uses BiliLite's compact FLV player and timed text.
+Under Automatic, MikuFans selects this reconstruction and Bilibili Autumn selects the June 2010 PAD skin in HTML5.
+See [archive notes](https://github.com/Richie133/Bililite/blob/main/ARCHIVES.md#players).

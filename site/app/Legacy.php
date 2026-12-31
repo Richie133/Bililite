@@ -25,7 +25,7 @@ function oldLink($args){return 'legacy.php'.linkto($args);}
 <?php if(defined('BL_LAN')&&is_file(dirname(__DIR__,2).'/console/input/'.$id.'-'.$part.'.mp4')):?>
 <p><a href="media/<?=$id?>-<?=$part?>.mp4">Open local MP4 in a media player</a></p>
 <?php endif ?>
-<?php if(flashEnabled()&&flashReady($id,$part)):?><p><a href="flash.php<?=linkto($args)?>">Open Flash 8 player</a></p><?php endif ?>
+<?php if(flashEnabled()&&flashReady($id,$part)):?><p><a href="<?=runtimeName()==='Flash 10'?'flash10.php':'flash.php'?><?=linkto($args)?>">Open <?=runtimeName()?> player</a></p><?php endif ?>
 <?php if(arg('play')==='1'):
  $stream=mediaURL($id,videoCid($v,$part));?>
 <p><?php if($stream):?><a href="<?=e($stream)?>">Open MP4 in a media player</a><?php else:?>No public MP4 available.<?php endif ?></p>
